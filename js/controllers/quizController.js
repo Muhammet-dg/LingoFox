@@ -34,6 +34,13 @@ function selectCategory(categoryKey, categoryLabel, direction = 'forward') {
     currentCategory = categoryKey;
     currentCategoryLabel = categoryLabel;
 
+    // Dokunulan butona anında dinamik neon patlama & basılma efekti (Tactile feedback)
+    const btn = document.querySelector(`.category-btn[data-cat="${categoryKey}"]`);
+    if (btn) {
+        btn.classList.add('btn-level-burst');
+        setTimeout(() => btn.classList.remove('btn-level-burst'), 450);
+    }
+
     const sectionsView = document.getElementById("sectionsView");
     if (sectionsView) {
         sectionsView.className = `view cat-${categoryKey}`;
@@ -43,7 +50,10 @@ function selectCategory(categoryKey, categoryLabel, direction = 'forward') {
         LevelMap.render(categoryKey, categoryLabel, startQuiz);
     }
 
-    switchView("active", "sectionsView", direction);
+    // Kısa bir mikro-gecikmeyle (50ms) dokunma hissiyatı hissettirip akıcı sayfa geçişini başlat
+    setTimeout(() => {
+        switchView("active", "sectionsView", direction);
+    }, 50);
 }
 
 /**

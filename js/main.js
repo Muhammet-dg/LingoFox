@@ -78,6 +78,9 @@ function cleanupActiveScreen() {
 
     // 3. Kilitli arayüz sınıflarını (.answered, disabled) ve açık modalları sıfırla
     try {
+        if (typeof QuantumNexus !== 'undefined' && typeof QuantumNexus.pause === 'function') {
+            QuantumNexus.pause();
+        }
         document.querySelectorAll('.answered').forEach(el => el.classList.remove('answered'));
         document.querySelectorAll('.quiz-option-btn, .option-btn').forEach(btn => {
             btn.removeAttribute('disabled');
@@ -120,37 +123,52 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
         }
     }
 
-    if (fromView && fromView !== toView) {
-        fromView.classList.remove('active');
-        fromView.classList.add(direction === 'forward' ? 'slide-out-left' : 'slide-out-right');
+    if (!fromView || fromView === toView) {
+        toView.classList.remove('hidden');
+        toView.classList.add('active');
+        document.body.classList.remove('view-transitioning');
+        window.scrollTo(0, 0);
+        return;
     }
+
+    const isForward = (direction === 'forward');
+    const exitClass = isForward ? 'page-slide-exit-forward' : 'page-slide-exit-backward';
+    const enterClass = isForward ? 'page-slide-enter-forward' : 'page-slide-enter-backward';
+
+    // 1. Çıkış yapan ekranı pürüzsüzce dışarı kaydır
+    fromView.classList.remove('active');
+    fromView.classList.add(exitClass);
+
+    // 2. Giriş yapan ekranı HEMEN görünür kıl ve eş zamanlı içeri akıt (Sıfır bekleme/gecikme)
+    toView.classList.remove('hidden');
+    toView.classList.add(enterClass);
+    toView.classList.add('active');
+
+    // Sayfayı her geçişte en üste al
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
     setTimeout(() => {
         if (fromView && fromView !== toView) {
             fromView.classList.add('hidden');
-            fromView.classList.remove('slide-out-left', 'slide-out-right');
+            fromView.classList.remove(exitClass, 'slide-out-left', 'slide-out-right', 'page-slide-exit-forward', 'page-slide-exit-backward');
         }
-        toView.classList.remove('hidden');
-        toView.classList.add(direction === 'forward' ? 'slide-in-right' : 'slide-in-left');
-
-        toView.offsetHeight; // Force reflow
-        toView.classList.add('active');
-        toView.classList.remove('slide-in-right', 'slide-in-left');
+        toView.classList.remove(enterClass, 'slide-in-right', 'slide-in-left', 'page-slide-enter-forward', 'page-slide-enter-backward');
         document.body.classList.remove('view-transitioning');
-
-        // Sayfayı her geçişte en üste al
-        window.scrollTo(0, 0);
 
         // Re-trigger stagger animations for menuView items on every navigation back
         if (toId === 'menuView') {
-            const animatedEls = toView.querySelectorAll('.menu-hero-compact, .tab-segmented-control, .level-chips-scroll, .category-btn, .dictionary-menu-btn, .practice-card, .arcade-card');
+            const animatedEls = toView.querySelectorAll('.menu-hero-compact, .tab-segmented-control, .level-chips-scroll, .category-btn, .dictionary-menu-btn, .practice-card, .arcade-card, .quantum-nexus-container');
             animatedEls.forEach(el => {
                 el.style.animation = 'none';
                 el.offsetHeight; // reflow
                 el.style.animation = '';
             });
+
+            if (typeof QuantumNexus !== 'undefined' && typeof QuantumNexus.resume === 'function') {
+                QuantumNexus.resume();
+            }
         }
-    }, 280);
+    }, 300);
 }
 
 // --- BACK TO MAIN MENU ---
@@ -523,6 +541,11 @@ window.addEventListener("DOMContentLoaded", () => {
     initTabs();
     initLevelChips();
     initStreak();
+
+    // 🌌 3D Holografik Kuantum Leksikon Matrisi Başlat
+    if (typeof QuantumNexus !== 'undefined') {
+        QuantumNexus.init();
+    }
 
     // 🔓 Gamified CEFR Seviye & Kilit İlerlemesini Yükle
     if (typeof LevelProgressService !== 'undefined') {

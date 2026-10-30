@@ -331,25 +331,34 @@
                     </div>
                 </button>
 
-                <!-- Dekoratif Animasyonlu Alan (kalan boş alanı doldurur) -->
-                <div class="menu-ambient-scene" aria-hidden="true">
-                    <div class="ambient-orbit ambient-orbit-1"></div>
-                    <div class="ambient-orbit ambient-orbit-2"></div>
-                    <div class="ambient-mascot">
-                        <span class="ambient-mascot-glow"></span>
-                        <span class="ambient-mascot-emoji">🦊</span>
+                <!-- Quantum Lexicon Holographic Nexus (Çağın Ötesinde Nöral Dil Matrisi) -->
+                <div class="menu-ambient-scene quantum-nexus-container" id="quantumNexusContainer" aria-label="Quantum Lexicon Engine">
+                    <!-- Siber Köşe Nişangahları (HUD Reticles) -->
+                    <span class="hud-corner hud-corner-tl"></span>
+                    <span class="hud-corner hud-corner-tr"></span>
+                    <span class="hud-corner hud-corner-bl"></span>
+                    <span class="hud-corner hud-corner-br"></span>
+                    <div class="hud-scanline"></div>
+
+                    <!-- HUD Telemetri Üst Barı -->
+                    <div class="quantum-hud-topbar">
+                        <div class="hud-status-badge">
+                            <span class="hud-live-dot"></span>
+                            <span class="hud-engine-label">QUANTUM SYNAPSE // ACTIVE</span>
+                        </div>
+                        <div class="hud-telemetry-meta">
+                            <span class="hud-node-count">3004 NODES</span>
+                            <span class="hud-coherence">99.8% SYNC</span>
+                        </div>
                     </div>
-                    <span class="ambient-word w1">hello</span>
-                    <span class="ambient-word w2">learn</span>
-                    <span class="ambient-word w3">dream</span>
-                    <span class="ambient-word w4">journey</span>
-                    <span class="ambient-word w5">brave</span>
-                    <span class="ambient-word w6">smile</span>
-                    <span class="ambient-spark s1"></span>
-                    <span class="ambient-spark s2"></span>
-                    <span class="ambient-spark s3"></span>
-                    <span class="ambient-spark s4"></span>
-                    <p class="ambient-caption">Her gün 10 kelime, büyük bir fark ✨</p>
+
+                    <!-- 3D Holografik Kuantum Çekirdek Canvas -->
+                    <canvas id="quantumNexusCanvas" class="quantum-nexus-canvas"></canvas>
+
+                    <!-- HUD Alt Etiket -->
+                    <div class="quantum-hud-footer">
+                        <span class="hud-footer-tag">// CEFR OXFORD 3000 KORPUSU AKTİF • 60 FPS HOLOGRAFİK MATRİS</span>
+                    </div>
                 </div>
             </div>
 
@@ -1372,6 +1381,7 @@
     <!-- 2.5 Modular Gamified UI Components -->
     <script src="js/components/LevelCard.js"></script>
     <script src="js/components/LevelMap.js"></script>
+    <script src="js/components/QuantumNexus.js"></script>
 
     <!-- 3. Controllers -->
     <script src="js/controllers/quizController.js"></script>
