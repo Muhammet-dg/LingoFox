@@ -78,9 +78,6 @@ function cleanupActiveScreen() {
 
     // 3. Kilitli arayüz sınıflarını (.answered, disabled) ve açık modalları sıfırla
     try {
-        if (typeof QuantumNexus !== 'undefined' && typeof QuantumNexus.pause === 'function') {
-            QuantumNexus.pause();
-        }
         document.querySelectorAll('.answered').forEach(el => el.classList.remove('answered'));
         document.querySelectorAll('.quiz-option-btn, .option-btn').forEach(btn => {
             btn.removeAttribute('disabled');
@@ -157,16 +154,12 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
 
         // Re-trigger stagger animations for menuView items on every navigation back
         if (toId === 'menuView') {
-            const animatedEls = toView.querySelectorAll('.menu-hero-compact, .tab-segmented-control, .level-chips-scroll, .category-btn, .dictionary-menu-btn, .practice-card, .arcade-card, .quantum-nexus-container');
+            const animatedEls = toView.querySelectorAll('.menu-hero-compact, .tab-segmented-control, .level-chips-scroll, .category-btn, .dictionary-menu-btn, .practice-card, .arcade-card, .menu-ambient-scene');
             animatedEls.forEach(el => {
                 el.style.animation = 'none';
                 el.offsetHeight; // reflow
                 el.style.animation = '';
             });
-
-            if (typeof QuantumNexus !== 'undefined' && typeof QuantumNexus.resume === 'function') {
-                QuantumNexus.resume();
-            }
         }
     }, 300);
 }
@@ -541,11 +534,6 @@ window.addEventListener("DOMContentLoaded", () => {
     initTabs();
     initLevelChips();
     initStreak();
-
-    // 🌌 3D Holografik Kuantum Leksikon Matrisi Başlat
-    if (typeof QuantumNexus !== 'undefined') {
-        QuantumNexus.init();
-    }
 
     // 🔓 Gamified CEFR Seviye & Kilit İlerlemesini Yükle
     if (typeof LevelProgressService !== 'undefined') {
