@@ -1,0 +1,1360 @@
+/* ========================================================================= */
+/* --- ARCADE GAMIFIED MODES STYLES (SPEED MATCH & TYPING RUSH) --- */
+/* ========================================================================= */
+
+/* --- 1. DASHBOARD ARCADE SECTION & CARDS --- */
+.arcade-modes-section {
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+.arcade-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    padding-left: 4px;
+}
+
+.arcade-section-title svg {
+    color: #f59e0b;
+}
+
+.arcade-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .arcade-modes-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .arcade-card {
+        padding: 14px 16px;
+        gap: 14px;
+        min-height: 52px;
+    }
+    .arcade-card-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+    .arcade-card-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+    .arcade-card-title {
+        font-size: 1.05rem;
+    }
+    .arcade-card-desc {
+        font-size: 0.78rem;
+    }
+}
+
+.arcade-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-bottom: 3.5px solid rgba(0, 0, 0, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.16s ease,
+                border-color 0.16s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    outline: none;
+}
+
+[data-theme="light"] .arcade-card {
+    border-bottom: 3.5px solid rgba(0, 0, 0, 0.12);
+}
+
+.arcade-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.45), 0 0 20px rgba(99, 102, 241, 0.25);
+    border-color: rgba(99, 102, 241, 0.5);
+    border-bottom-color: rgba(99, 102, 241, 0.7);
+}
+
+.arcade-card:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Speed Match Card Gradient */
+.arcade-card.mode-speed {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    border: none;
+}
+
+.arcade-card.mode-speed:hover {
+    box-shadow: 0 14px 30px rgba(245, 158, 11, 0.4);
+}
+
+/* Typing Rush Card Gradient */
+.arcade-card.mode-rush {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    border: none;
+}
+
+.arcade-card.mode-rush:hover {
+    box-shadow: 0 14px 30px rgba(139, 92, 246, 0.4);
+}
+
+.arcade-card-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.arcade-card:hover .arcade-card-icon {
+    transform: scale(1.1) rotate(-6deg);
+}
+
+.arcade-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-grow: 1;
+}
+
+.arcade-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.arcade-card-desc {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.35;
+}
+
+.arcade-card-badge {
+    align-self: flex-start;
+    margin-top: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.arcade-card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    opacity: 0.85;
+    transition: transform 0.25s ease;
+}
+
+.arcade-card:hover .arcade-card-arrow {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+/* --- 2. SPEED MATCH GAME VIEW --- */
+.arcade-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.arcade-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: var(--card-inner-bg);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+}
+
+.arcade-stat-pill.timer-pill {
+    color: #ea580c;
+    border-color: rgba(234, 88, 12, 0.3);
+    background: rgba(234, 88, 12, 0.08);
+}
+
+.arcade-stat-pill.timer-pill.urgent {
+    animation: urgentPulse 0.8s infinite alternate;
+    color: #dc2626;
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.15);
+}
+
+@keyframes urgentPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+.arcade-stat-pill.score-pill {
+    color: var(--primary);
+    border-color: var(--primary-glow);
+    background: var(--primary-light);
+}
+
+.arcade-stat-pill.combo-pill {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.arcade-stat-pill.combo-pill.bump {
+    transform: scale(1.2);
+}
+
+.arcade-stat-pill.progress-pill {
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    font-weight: 800;
+}
+
+[data-theme="dark"] .arcade-stat-pill.progress-pill {
+    background: rgba(129, 140, 248, 0.18);
+    color: #a5b4fc;
+    border-color: rgba(129, 140, 248, 0.35);
+}
+
+/* Speed Match Column Headers (English Left vs Türkçe Right) */
+.speed-match-headers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 620px;
+    margin: 0 auto 12px auto;
+    width: 100%;
+}
+
+.speed-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    user-select: none;
+}
+
+.speed-col-header.en {
+    border-left: 4px solid #6366f1;
+}
+
+.speed-col-header.tr {
+    border-left: 4px solid #10b981;
+}
+
+/* Speed Match Grid (2 Sütun: Sol İngilizce, Sağ Türkçe x 5 Satır = 10 Kart) */
+.speed-match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 620px;
+    margin: 0 auto;
+    width: 100%;
+    perspective: 1000px;
+}
+
+@media (max-width: 600px) {
+    .speed-match-grid,
+    .speed-match-headers {
+        gap: 8px;
+    }
+}
+
+.match-card {
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    min-height: 64px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                opacity 0.3s ease;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.match-card-word {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.match-card-lang-tag {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    opacity: 0.75;
+}
+
+.match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary);
+}
+
+.match-card:active {
+    transform: scale(0.97);
+}
+
+/* Selected State */
+.match-card.selected {
+    border-color: #6366f1 !important;
+    background: #eef2ff !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35), 0 8px 20px rgba(99, 102, 241, 0.2) !important;
+    transform: translateY(-2px) scale(1.02);
+}
+
+[data-theme="dark"] .match-card.selected {
+    background: rgba(99, 102, 241, 0.25) !important;
+    border-color: #818cf8 !important;
+}
+
+/* Correct Match Animation: Yeşil Parlama & Akıcı Kaybolma (Hücre boşluğu korunur) */
+.match-card.matched {
+    border-color: #10b981 !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.32)) !important;
+    color: #047857 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4), 0 8px 20px rgba(16, 185, 129, 0.3) !important;
+    animation: matchDisappear 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .match-card.matched {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.38)) !important;
+}
+
+@keyframes matchDisappear {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.06); opacity: 0.95; }
+    100% { transform: scale(0.85); opacity: 0; visibility: hidden; }
+}
+
+/* Card Spawn In Animation */
+.match-card.spawn-in {
+    animation: cardSpawn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardSpawn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Wrong Match Shake */
+.match-card.wrong {
+    border-color: #ef4444 !important;
+    background: #fef2f2 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35) !important;
+    animation: shakeError 0.45s ease-in-out;
+}
+
+[data-theme="dark"] .match-card.wrong {
+    background: rgba(239, 68, 68, 0.25) !important;
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* --- 3. TYPING RUSH GAME VIEW (DÜŞEN KELİMELER) --- */
+
+/* Desktop & Standard Layout (Masaüstü Uyumu ve Ortalanmış Kart Tasarımı) */
+#typingRushView {
+    width: 100%;
+}
+
+#typingRushView.view.active {
+    display: block;
+}
+
+#typingRushView .sections-header {
+    margin-bottom: 12px;
+}
+
+#typingRushView .sections-title {
+    font-size: 1.35rem;
+}
+
+#typingRushView .sections-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+#typingRushView .arcade-header-bar {
+    margin-bottom: 14px;
+    padding: 10px 20px;
+    min-height: 48px;
+    gap: 12px;
+}
+
+#typingRushView .lives-box {
+    font-size: 1.25rem;
+}
+
+#typingRushView .arcade-stat-pill {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+}
+
+.typing-rush-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.typing-stage {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    min-height: 480px;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.7) 0%, rgba(241, 245, 249, 0.95) 100%);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03), var(--shadow-card);
+    overflow: hidden;
+    user-select: none;
+    transition: background 0.3s ease;
+    cursor: text;
+}
+
+[data-theme="dark"] .typing-stage {
+    background: linear-gradient(180deg, #090d1a 0%, #060914 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile & PWA Dynamic Layout (@media max-width: 768px) */
+@media (max-width: 768px) {
+    body.in-arcade-mode {
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    body.in-arcade-mode .app-container {
+        display: flex;
+        flex-direction: column;
+        height: calc(100dvh - 58px - env(safe-area-inset-top, 0px));
+        min-height: 0;
+        padding-top: 6px;
+        padding-bottom: max(6px, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+    }
+
+    #typingRushView.view.active {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #typingRushView .sections-header {
+        margin-bottom: 4px;
+        padding-bottom: 0;
+    }
+
+    #typingRushView .sections-title {
+        font-size: 1.15rem;
+    }
+
+    #typingRushView .sections-subtitle {
+        display: none; /* Mobilde ekstra yer kazanmak için alt başlığı gizle */
+    }
+
+    #typingRushView .arcade-header-bar {
+        margin-bottom: 6px;
+        padding: 6px 12px;
+        min-height: 38px;
+        gap: 6px;
+    }
+
+    #typingRushView .lives-box {
+        font-size: 1.05rem;
+    }
+
+    #typingRushView .arcade-stat-pill {
+        padding: 4px 10px;
+        font-size: 0.8rem;
+    }
+
+    .typing-rush-container {
+        flex: 1;
+        min-height: 0;
+        gap: 8px;
+    }
+
+    .typing-stage {
+        flex: 1;
+        min-height: 190px;
+        height: auto;
+    }
+
+    /* Klavye açıldığında ultra-kompakt mod */
+    #typingRushView.keyboard-open .sections-header {
+        display: none !important;
+    }
+
+    #typingRushView.keyboard-open .arcade-header-bar {
+        height: 34px !important;
+        min-height: 32px !important;
+        max-height: 36px !important;
+        margin-bottom: 4px !important;
+        padding: 2px 10px !important;
+        gap: 6px !important;
+    }
+
+    #typingRushView.keyboard-open .lives-box {
+        font-size: 0.95rem !important;
+        gap: 2px !important;
+    }
+
+    #typingRushView.keyboard-open .arcade-stat-pill {
+        padding: 2px 8px !important;
+        font-size: 0.75rem !important;
+        min-height: 24px !important;
+    }
+
+    #typingRushView.keyboard-open .typing-stage {
+        flex: 1 !important;
+        min-height: 140px !important;
+    }
+
+    #typingRushView.keyboard-open .typing-rush-input-row {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 50 !important;
+        padding: 4px 0 !important;
+        background: var(--bg-color) !important;
+    }
+
+    #typingRushView.keyboard-open .typing-input {
+        font-size: 16px !important;
+        min-height: 42px !important;
+        padding: 8px 14px !important;
+    }
+}
+
+/* 520px ve altı kısa ekranlar / sanal klavye açılma durumu */
+@media (max-height: 520px) {
+    #typingRushView .sections-header {
+        display: none !important;
+    }
+
+    #typingRushView .arcade-header-bar {
+        height: 34px !important;
+        min-height: 32px !important;
+        max-height: 36px !important;
+        margin-bottom: 4px !important;
+        padding: 2px 10px !important;
+        gap: 6px !important;
+    }
+
+    #typingRushView .lives-box {
+        font-size: 0.95rem !important;
+        gap: 2px !important;
+    }
+
+    #typingRushView .arcade-stat-pill {
+        padding: 2px 8px !important;
+        font-size: 0.75rem !important;
+        min-height: 24px !important;
+    }
+
+    #typingRushView .typing-rush-container {
+        gap: 4px !important;
+    }
+
+    #typingRushView .typing-stage {
+        flex: 1 !important;
+        min-height: 130px !important;
+    }
+
+    #typingRushView .typing-rush-input-row {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 50 !important;
+        padding: 4px 0 !important;
+        background: var(--bg-color) !important;
+    }
+
+    #typingRushView .typing-input {
+        font-size: 16px !important;
+        min-height: 40px !important;
+        padding: 8px 12px !important;
+    }
+}
+
+/* Stage Hit Red Flash on Penalty */
+.typing-stage.penalty-flash {
+    animation: stageFlashRed 0.4s ease-out;
+}
+
+@keyframes stageFlashRed {
+    0% { box-shadow: inset 0 0 0 6px #ef4444, 0 0 30px rgba(239, 68, 68, 0.5); }
+    100% { box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03), var(--shadow-card); }
+}
+
+/* Modern Laser Baseline & Subtle Danger Glow */
+.laser-danger-glow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, rgba(239, 68, 68, 0.14) 0%, rgba(239, 68, 68, 0.04) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.laser-baseline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.3) 0%, #ef4444 25%, #ec4899 50%, #ef4444 75%, rgba(239, 68, 68, 0.3) 100%);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.7), 0 0 3px #ef4444;
+    z-index: 5;
+    pointer-events: none;
+    transition: background 0.1s ease, box-shadow 0.1s ease, height 0.1s ease;
+}
+
+/* Laser Hit Flash Effect */
+.laser-baseline.laser-flash {
+    background: #ffffff;
+    height: 3px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 14px rgba(239, 68, 68, 0.95);
+}
+
+/* Falling Word Element */
+.falling-word {
+    position: absolute;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: #ffffff;
+    border: 2px solid #8b5cf6;
+    color: #4f46e5;
+    font-size: 1.05rem;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+    white-space: nowrap;
+    max-width: calc(100% - 28px);
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 10;
+    top: 0;
+    transform: translate3d(-50%, 0, 0);
+    will-change: transform;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .falling-word {
+    background: #1e1b4b;
+    border-color: #a78bfa;
+    color: #e0e7ff;
+}
+
+/* Falling Word Tier Visual Styles */
+.falling-word.tier-1 {
+    border-color: #3b82f6;
+    color: #2563eb;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.22);
+}
+
+.falling-word.tier-2 {
+    border-color: #10b981;
+    color: #059669;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+}
+
+.falling-word.tier-3 {
+    border-color: #f59e0b;
+    color: #d97706;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22);
+}
+
+.falling-word.tier-4 {
+    border-color: #8b5cf6;
+    color: #7c3aed;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.25);
+}
+
+.falling-word.tier-5 {
+    border-color: #ec4899;
+    color: #db2777;
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.28);
+}
+
+[data-theme="dark"] .falling-word.tier-1 {
+    background: #0f172a;
+    border-color: #60a5fa;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .falling-word.tier-2 {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #a7f3d0;
+}
+
+[data-theme="dark"] .falling-word.tier-3 {
+    background: #451a03;
+    border-color: #fbbf24;
+    color: #fde68a;
+}
+
+[data-theme="dark"] .falling-word.tier-4 {
+    background: #1e1b4b;
+    border-color: #a78bfa;
+    color: #e0e7ff;
+}
+
+[data-theme="dark"] .falling-word.tier-5 {
+    background: #500724;
+    border-color: #f472b6;
+    color: #fbcfe8;
+}
+
+/* Level Up Notice Banner */
+.typing-levelup-banner {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 10px 22px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.45);
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    animation: levelUpNotice 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    white-space: nowrap;
+}
+
+@keyframes levelUpNotice {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(0.6); }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    30% { transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -75%) scale(0.9); }
+}
+
+/* Word Explosion / Pop Effect */
+.falling-word.destroyed {
+    animation: wordPopExplode 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    border-color: #10b981 !important;
+    background: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.6) !important;
+}
+
+@keyframes wordPopExplode {
+    0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    40% { transform: translate(-50%, -10px) scale(1.3); opacity: 0.9; }
+    100% { transform: translate(-50%, -25px) scale(0.2); opacity: 0; }
+}
+
+/* Educational Mistake Ghost Card (Tabana Çarpınca Türkçe Anlamı Gösteren Yüzen Kart) */
+.falling-word.mistake-ghost {
+    background: #ef4444 !important;
+    border-color: #f87171 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.75), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    pointer-events: none !important;
+    z-index: 40 !important;
+    animation: floatMistake 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+}
+
+.falling-word.mistake-ghost .ghost-en {
+    font-size: 0.88rem;
+    opacity: 0.85;
+    text-decoration: line-through;
+}
+
+.falling-word.mistake-ghost .ghost-arrow {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.falling-word.mistake-ghost .ghost-tr {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+}
+
+@keyframes floatMistake {
+    0% {
+        transform: translate(-50%, 0) scale(1.05);
+        opacity: 1;
+    }
+    30% {
+        transform: translate(-50%, -18px) scale(1.02);
+        opacity: 0.95;
+    }
+    70% {
+        transform: translate(-50%, -42px) scale(0.98);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -65px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Floating Score Number Float */
+.floating-score {
+    position: absolute;
+    color: #10b981;
+    font-size: 1.15rem;
+    font-weight: 800;
+    pointer-events: none;
+    z-index: 20;
+    animation: scoreFloatUp 0.6s ease-out forwards;
+    text-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes scoreFloatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    100% { opacity: 0; transform: translate(-50%, -40px) scale(1.2); }
+}
+
+/* Hearts Lives Bar */
+.lives-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 1.25rem;
+}
+
+.heart-icon {
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.heart-icon.lost {
+    filter: grayscale(100%);
+    opacity: 0.35;
+    transform: scale(0.85);
+}
+
+/* Typing Rush Input Box (iOS Auto-zoom Prevention & Ergonomics) */
+.typing-rush-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.typing-input {
+    flex-grow: 1;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    font-size: 16px; /* iOS Safari auto-zoom prevention */
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    outline: none;
+    transition: var(--btn-transition);
+    touch-action: manipulation;
+}
+
+@media (min-width: 769px) {
+    .typing-input {
+        font-size: 1.05rem;
+        padding: 16px 22px;
+    }
+}
+
+.typing-input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+}
+
+/* --- 4. ARCADE GAME OVER MODAL --- */
+.arcade-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease forwards;
+    padding: 20px;
+}
+
+.arcade-modal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 30px;
+    text-align: center;
+    box-shadow: var(--shadow-lg), 0 0 50px rgba(99, 102, 241, 0.25);
+    animation: modalBounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalBounceIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.arcade-modal-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+    margin-bottom: 18px;
+}
+
+.arcade-modal-badge.rush-badge {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+.arcade-modal-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.arcade-modal-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.arcade-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.arcade-stat-box {
+    background: var(--card-inner-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.arcade-stat-num {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.arcade-stat-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.arcade-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.arcade-modal-actions .btn {
+    flex: 1;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    border-radius: var(--radius-md);
+}
+
+/* ========================================================================= */
+/* --- 5. FOXMAN: ADAM ASMACA (ARCADE GAME 3) STYLES --- */
+/* ========================================================================= */
+
+.arcade-card.mode-foxman {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    border: none;
+}
+
+.arcade-card.mode-foxman:hover {
+    box-shadow: 0 14px 30px rgba(234, 88, 12, 0.45);
+}
+
+/* Canlar Pili (Lives Bar) */
+.foxman-lives-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 1.05rem;
+}
+
+.foxman-heart {
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+.foxman-heart.dead {
+    opacity: 0.3;
+    filter: grayscale(100%);
+    transform: scale(0.85);
+}
+
+/* Tilki Maskotu Konteyneri */
+.foxman-mascot-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0 16px;
+    min-height: 110px;
+}
+
+.fox-avatar {
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+    transition: all 0.3s ease;
+}
+
+.fox-avatar.normal {
+    animation: foxFloat 3s ease-in-out infinite;
+}
+
+.fox-avatar.hurt {
+    animation: shakeError 0.4s ease-in-out;
+}
+
+.fox-avatar.defeated {
+    transform: scale(0.95);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)) grayscale(30%);
+}
+
+.fox-avatar.victory {
+    animation: celebratePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes foxFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes celebratePop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.15) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* İpucu Kartı */
+/* İpucu Kartı */
+.foxman-clue-card {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: var(--radius-md, 12px);
+    padding: 12px 18px;
+    font-size: 1rem;
+    color: var(--text-main, #0f172a);
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .foxman-clue-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.foxman-clue-card strong {
+    color: #ea580c;
+}
+
+[data-theme="dark"] .foxman-clue-card strong {
+    color: #fb923c;
+}
+
+/* Kelime Harf Yuvaları (_ _ _ _) */
+.foxman-word-slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    padding: 0 8px;
+}
+
+.foxman-letter-slot {
+    width: 44px;
+    height: 52px;
+    min-width: 36px;
+    border-bottom: 3.5px solid var(--border-color, #cbd5e1);
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main, #0f172a);
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .foxman-letter-slot {
+    border-bottom: 3.5px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.foxman-letter-slot.revealed {
+    border-bottom-color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    color: #059669 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25) !important;
+    animation: successPop 0.25s ease;
+}
+
+[data-theme="dark"] .foxman-letter-slot.revealed {
+    color: #34d399 !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.foxman-letter-slot.unsolved {
+    border-bottom-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #dc2626 !important;
+    animation: shakeError 0.3s ease;
+}
+
+[data-theme="dark"] .foxman-letter-slot.unsolved {
+    color: #f87171 !important;
+}
+
+/* Sanal Klavye (Virtual Keyboard) */
+.foxman-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 520px;
+    margin: 0 auto 16px;
+    padding: 0 6px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.foxman-kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.foxman-key {
+    flex: 1;
+    height: 48px;
+    min-width: 28px;
+    max-width: 46px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-main, #0f172a);
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="dark"] .foxman-key {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(30, 41, 59, 0.85);
+    color: #f8fafc;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.foxman-key:hover:not([disabled]) {
+    transform: translateY(-2px);
+    border-color: #ea580c;
+    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.25);
+}
+
+.foxman-key:active:not([disabled]) {
+    transform: scale(0.92);
+}
+
+.foxman-key[disabled] {
+    cursor: not-allowed;
+    opacity: 0.35;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.foxman-key.key-correct {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4) !important;
+}
+
+.foxman-key.key-wrong {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #ef4444 !important;
+    opacity: 0.4 !important;
+}
+
+[data-theme="dark"] .foxman-key.key-wrong {
+    color: #fca5a5 !important;
+}
+
+@media (max-width: 480px) {
+    .foxman-key {
+        height: 42px;
+        min-width: 24px;
+        font-size: 0.95rem;
+        border-radius: 6px;
+    }
+    .foxman-kb-row {
+        gap: 4px;
+    }
+    .foxman-letter-slot {
+        width: 38px;
+        height: 46px;
+        font-size: 1.35rem;
+    }
+}
+
+/* Mobilde GPU Performans Optimizasyonları (Backdrop-filter Kapatıcı) */
+@media (max-width: 768px) {
+    .foxman-key,
+    .foxman-clue-card,
+    .scramble-prompt-card,
+    .arcade-modal-card,
+    .practice-card,
+    .arcade-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    [data-theme="dark"] .foxman-clue-card,
+    [data-theme="dark"] .scramble-prompt-card,
+    [data-theme="dark"] .arcade-modal-card {
+        background: rgba(15, 23, 42, 0.96) !important;
+    }
+}
+
+

@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" id="themeMetaColor" content="#f5f7fa">
+    <script>
+        // Set theme immediately to prevent layout / color flash
+        (function () {
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const savedTheme = localStorage.getItem("theme") || (systemPrefersDark ? "dark" : "light");
+            document.documentElement.setAttribute("data-theme", savedTheme);
+            const meta = document.getElementById("themeMetaColor");
+            if (meta) {
+                meta.setAttribute("content", savedTheme === "dark" ? "#0c1719" : "#f5f7fa");
+            }
+        })();
+    </script>
+    <title>LingoFox - English Vocabulary Learning & Quiz</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LingoFox">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" id="appleTouchIcon" href="icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Modular CSS Stylesheets -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/practice-modes.css">
+    <link rel="stylesheet" href="css/arcade-games.css">
+</head>
+
+<body>
+    <!-- Glowing background blobs -->
+    <div class="bg-blob-container">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- FIXED TOP APP BAR (PWA & MOBILE-FIRST) -->
+    <header class="top-app-bar" id="topAppBar">
+        <div class="top-app-bar-container">
+            <!-- Sol: Logo ve İsim -->
+            <div class="brand-group" onclick="backToMainMenu()" role="button" tabindex="0" title="LingoFox Ana Sayfa">
+                <div class="brand-logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="fox-logo-svg">
+                        <path d="M15 15 L45 40 L20 55 Z" fill="url(#foxEarGrad)" />
+                        <path d="M85 15 L55 40 L80 55 Z" fill="url(#foxEarGrad)" />
+                        <path d="M50 85 L15 50 L85 50 Z" fill="url(#foxFaceGrad)" />
+                        <path d="M50 85 L15 50 L50 50 Z" fill="rgba(255,255,255,0.85)" />
+                        <path d="M50 85 L85 50 L50 50 Z" fill="rgba(255,255,255,0.7)" />
+                        <polygon points="46,80 54,80 50,85" fill="#1e293b" />
+                        <defs>
+                            <linearGradient id="foxFaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff7a00" />
+                                <stop offset="100%" stop-color="#ff4d00" />
+                            </linearGradient>
+                            <linearGradient id="foxEarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e05300" />
+                                <stop offset="100%" stop-color="#b83b00" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-text-wrap">
+                    <span class="brand-name">LingoFox</span>
+                    <span class="brand-badge">PRO</span>
+                </div>
+            </div>
+
+            <!-- Sağ: Seri, Ses, Tema, İstatistik -->
+            <div class="app-bar-actions">
+                <!-- Günlük Pratik/Seri Rozeti -->
+                <button class="streak-badge-btn" id="streakBadgeBtn" onclick="openStreakModal()" title="Günlük Pratik Serisi">
+                    <span class="streak-flame">🔥</span>
+                    <span class="streak-count" id="streakCount">3</span>
+                    <span class="streak-lbl">Gün</span>
+                </button>
+
+                <!-- 🔔 Günlük Hatırlatıcı (Her Akşam 20:00) -->
+                <button class="action-toggle notification-toggle-btn" id="notificationToggleBtn" onclick="NotificationService.toggle()" title="Günlük Hatırlatıcı (Her akşam 20:00)" aria-label="Günlük Hatırlatıcı">
+                    <svg id="bellActiveIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <svg id="bellInactiveIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-indicator-dot" id="notificationDot"></span>
+                </button>
+
+                <!-- Ses Aç/Kapat Butonu -->
+                <button class="action-toggle" id="soundToggleBtn" title="Ses Aç / Kapat" aria-label="Ses Aç / Kapat">
+                    <svg id="soundOnIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <!-- Tema Değiştirici -->
+                <button class="action-toggle" id="themeToggleBtn" title="Tema Değiştir" aria-label="Tema Değiştir">
+                    <svg id="sunIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- 🎯 Günlük Görevler Butonu (Açılır Modal) -->
+                <button class="action-toggle quest-hub-btn" id="dailyQuestsBtn" onclick="QuestService.openModal()" title="Günlük Görevler & Hedefler" aria-label="Günlük Görevler">
+                    <span class="quest-btn-icon">🎯</span>
+                    <span class="quest-badge-count" id="questBadgeCount">0/3</span>
+                </button>
+
+                <!-- 📓 Hata Defterim Butonu (Minimalist & Rozetli) -->
+                <button class="action-toggle mistake-hub-btn" id="mistakeHubBtn" onclick="openMistakeModal()" title="Hata Defterim" aria-label="Hata Defterim">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="mistake-badge-count" id="mistakeBadgeCount" style="display: none;">0</span>
+                </button>
+
+                <!-- Hızlı Bilgi & İstatistik Butonu -->
+                <button class="action-toggle" id="quickInfoBtn" onclick="openStreakModal()" title="Profil & İstatistik" aria-label="Profil & İstatistik">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- MENU VIEW -->
+        <div id="menuView" class="view active">
+            <!-- Kompakt Karşılama Başlığı -->
+            <div class="menu-hero-compact">
+                <h2 class="hero-headline">Bugün hangi bölümü açmak istersin?</h2>
+                <p class="hero-subtext">CEFR standartlarında 5 ana seviye ve 203 bölüm</p>
+            </div>
+
+            <!-- Segmented Control (Kategori Sekmeleri) -->
+            <div class="tab-segmented-control" role="tablist">
+                <button class="tab-segment-btn active" id="tabBtnLevels" data-tab="tabLevels" role="tab" aria-selected="true">
+                    <span class="tab-seg-icon">📚</span>
+                    <span class="tab-seg-label">Seviyeler</span>
+                </button>
+                <button class="tab-segment-btn" id="tabBtnVoice" data-tab="tabVoice" role="tab" aria-selected="false">
+                    <span class="tab-seg-icon">🎙️</span>
+                    <span class="tab-seg-label">Sesli Pratik</span>
+                </button>
+                <button class="tab-segment-btn" id="tabBtnArcade" data-tab="tabArcade" role="tab" aria-selected="false">
+                    <span class="tab-seg-icon">🎮</span>
+                    <span class="tab-seg-label">Arcade</span>
+                </button>
+            </div>
+
+            <!-- TAB PANEL 1: SEVİYELER & KELİMELER -->
+            <div class="tab-content-panel active" id="tabLevels" role="tabpanel">
+                <!-- Kompakt Seviye Kartları Grid'i -->
+                <div class="category-grid" id="categoryGrid">
+                    <!-- A1 Level -->
+                    <button class="category-btn cat-a1" data-cat="a1" onclick="selectCategory('a1', 'A1 Level')">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">A1</span>
+                                <span class="cat-badge-mini">Başlangıç</span>
+                            </div>
+                            <span class="cat-title">A1 Level</span>
+                            <span class="cat-desc">Temel kelimeler & günlük ifadeler</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 25%"></div></div>
+                                <span class="cat-progress-text">15 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- A2 Level -->
+                    <button class="category-btn cat-a2" data-cat="a2" onclick="selectCategory('a2', 'A2 Level')">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">A2</span>
+                                <span class="cat-badge-mini">Temel</span>
+                            </div>
+                            <span class="cat-title">A2 Level</span>
+                            <span class="cat-desc">Günlük konuşma & pratik kalıplar</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 40%"></div></div>
+                                <span class="cat-progress-text">15 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- B1 Level (Popüler) -->
+                    <button class="category-btn cat-b1 featured-glow" data-cat="b1" onclick="selectCategory('b1', 'B1 Level')">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">B1</span>
+                                <span class="cat-badge-mini">Popüler</span>
+                            </div>
+                            <span class="cat-title">B1 Level</span>
+                            <span class="cat-desc">Orta seviye akıcı kelime dağarcığı</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 60%"></div></div>
+                                <span class="cat-progress-text">15 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- B2 Level -->
+                    <button class="category-btn cat-b2" data-cat="b2" onclick="selectCategory('b2', 'B2 Level')">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">B2</span>
+                                <span class="cat-badge-mini">İleri Orta</span>
+                            </div>
+                            <span class="cat-title">B2 Level</span>
+                            <span class="cat-desc">Karmaşık konular & iş İngilizcesi</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
+                                <span class="cat-progress-text">15 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- C1 Level -->
+                    <button class="category-btn cat-c1" data-cat="c1" onclick="selectCategory('c1', 'C1 Level')">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">C1</span>
+                                <span class="cat-badge-mini">Akademik</span>
+                            </div>
+                            <span class="cat-title">C1 Level</span>
+                            <span class="cat-desc">Yetkin, akademik & ileri ifadeler</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 15%"></div></div>
+                                <span class="cat-progress-text">216 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Vocabulary Library Butonu -->
+                <button class="dictionary-menu-btn" id="dictMenuBtn">
+                    <div class="dict-btn-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            <line x1="9" y1="7" x2="15" y2="7"></line>
+                            <line x1="9" y1="11" x2="15" y2="11"></line>
+                        </svg>
+                    </div>
+                    <div class="dict-btn-info">
+                        <span class="dict-btn-title">Kelime Kütüphanesi</span>
+                        <span class="dict-btn-desc">3004 CEFR kelimesi, anlamları ve sesli telaffuzları</span>
+                    </div>
+                    <div class="dict-btn-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Dekoratif Animasyonlu Alan (kalan boş alanı doldurur) -->
+                <div class="menu-ambient-scene" aria-hidden="true">
+                    <div class="ambient-orbit ambient-orbit-1"></div>
+                    <div class="ambient-orbit ambient-orbit-2"></div>
+                    <div class="ambient-mascot">
+                        <span class="ambient-mascot-glow"></span>
+                        <span class="ambient-mascot-emoji">🦊</span>
+                    </div>
+                    <span class="ambient-word w1">hello</span>
+                    <span class="ambient-word w2">learn</span>
+                    <span class="ambient-word w3">dream</span>
+                    <span class="ambient-word w4">journey</span>
+                    <span class="ambient-word w5">brave</span>
+                    <span class="ambient-word w6">smile</span>
+                    <span class="ambient-spark s1"></span>
+                    <span class="ambient-spark s2"></span>
+                    <span class="ambient-spark s3"></span>
+                    <span class="ambient-spark s4"></span>
+                    <p class="ambient-caption">Her gün 10 kelime, büyük bir fark ✨</p>
+                </div>
+            </div>
+
+            <!-- TAB PANEL 2: SESLİ PRATİK (DİKTE & TELAFFUZ) -->
+            <div class="tab-content-panel" id="tabVoice" role="tabpanel">
+                <div class="practice-modes-grid">
+                    <!-- Dikte Modu Kartı -->
+                    <button class="practice-card mode-dictation" id="dictationMenuBtn" onclick="openDictationMode()">
+                        <div class="practice-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                                <path
+                                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="practice-card-content">
+                            <span class="practice-card-badge">Dinle & Yaz</span>
+                            <span class="practice-card-title">Dikte Modu</span>
+                            <span class="practice-card-desc">Dinle, anla ve doğru yazarak refleks kazan.</span>
+                        </div>
+                        <div class="practice-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- Telaffuz Modu Kartı -->
+                    <button class="practice-card mode-speaking" id="speakingMenuBtn" onclick="openSpeakingMode()">
+                        <div class="practice-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="22"></line>
+                            </svg>
+                        </div>
+                        <div class="practice-card-content">
+                            <span class="practice-card-badge">Oku & Konuş</span>
+                            <span class="practice-card-title">Telaffuz Modu</span>
+                            <span class="practice-card-desc">Cümleleri sesli oku, yapay zeka ile doğrula.</span>
+                        </div>
+                        <div class="practice-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- Cümle Yapbozu Modu Kartı -->
+                    <button class="practice-card mode-scramble" id="scrambleMenuBtn" onclick="openScrambleMode()">
+                        <div class="practice-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </div>
+                        <div class="practice-card-content">
+                            <span class="practice-card-badge">Sırala & Öğren</span>
+                            <span class="practice-card-title">Cümle Yapbozu</span>
+                            <span class="practice-card-desc">Kelimeleri doğru sıraya diz, refleks kazan.</span>
+                        </div>
+                        <div class="practice-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB PANEL 3: ARCADE OYUN MODLARI -->
+            <div class="tab-content-panel" id="tabArcade" role="tabpanel">
+                <div class="arcade-modes-grid">
+                    <!-- ⚡ Hızlı Eşleştirme (Speed Match) -->
+                    <button class="arcade-card mode-speed" id="speedMatchMenuBtn" onclick="openSpeedMatchMode()">
+                        <div class="arcade-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="arcade-card-content">
+                            <span class="arcade-card-badge">⚡ Speed Match</span>
+                            <span class="arcade-card-title">Hızlı Eşleştirme</span>
+                            <span class="arcade-card-desc">60 saniyede kartları eşle, kombolarla rekor kır.</span>
+                        </div>
+                        <div class="arcade-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- 👾 Düşen Kelimeler (Typing Rush) -->
+                    <button class="arcade-card mode-rush" id="typingRushMenuBtn" onclick="openTypingRushMode()">
+                        <div class="arcade-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                <path d="M12 12h.01"></path>
+                                <path d="M17 12h.01"></path>
+                                <path d="M7 12h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="arcade-card-content">
+                            <span class="arcade-card-badge">👾 Typing Rush</span>
+                            <span class="arcade-card-title">Düşen Kelimeler</span>
+                            <span class="arcade-card-desc">Tabana çarpmadan Türkçe anlamını hızlıca yaz!</span>
+                        </div>
+                        <div class="arcade-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- 🦊 FoxMan: Adam Asmaca (Kelime & Harf Tahmini) -->
+                    <button class="arcade-card mode-foxman" id="foxManMenuBtn" onclick="openFoxManMode()">
+                        <div class="arcade-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15 15 L45 40 L20 55 Z" fill="#e05300" />
+                                <path d="M85 15 L55 40 L80 55 Z" fill="#e05300" />
+                                <path d="M50 85 L15 50 L85 50 Z" fill="#ff7a00" />
+                                <path d="M50 85 L15 50 L50 50 Z" fill="#ffffff" />
+                                <path d="M50 85 L85 50 L50 50 Z" fill="#f8fafc" />
+                                <circle cx="38" cy="50" r="4" fill="#0f172a" />
+                                <circle cx="62" cy="50" r="4" fill="#0f172a" />
+                                <polygon points="46,75 54,75 50,80" fill="#0f172a" />
+                            </svg>
+                        </div>
+                        <div class="arcade-card-content">
+                            <span class="arcade-card-badge">🦊 FoxMan</span>
+                            <span class="arcade-card-title">Adam Asmaca</span>
+                            <span class="arcade-card-desc">Tilkiyi kurtarmak için kelimeyi harf harf tahmin et!</span>
+                        </div>
+                        <div class="arcade-card-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DICTIONARY VIEW -->
+        <div id="dictionaryView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="backToMainMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Vocabulary Library</div>
+                    <div class="sections-subtitle"></div>
+                </div>
+            </div>
+
+            <div class="dict-filter-bar">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="dictSearchInput" class="search-input" placeholder="Search word or meaning..."
+                        oninput="filterDictionary()">
+                </div>
+                <select id="dictLevelFilter" class="filter-select" onchange="filterDictionary()">
+                    <option value="all">Tüm Seviyeler (3004)</option>
+                    <option value="a1">A1 Level (902)</option>
+                    <option value="a2">A2 Level (801)</option>
+                    <option value="b1">B1 Level (700)</option>
+                    <option value="b2">B2 Level (385)</option>
+                    <option value="c1">C1 Level (216)</option>
+                </select>
+            </div>
+
+            <div class="dict-word-list" id="dictWordListContainer">
+                <!-- Dynamically loaded word cards will go here -->
+            </div>
+        </div>
+
+        <!-- SECTIONS VIEW -->
+        <div id="sectionsView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="backToMainMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title" id="sectionsTitle">Topics</div>
+                    <div class="sections-subtitle" id="sectionsSubtitle"></div>
+                </div>
+            </div>
+
+            <div class="section-list" id="sectionsContainer">
+                <!-- Javascript will load section cards here -->
+            </div>
+        </div>
+
+        <!-- QUIZ VIEW -->
+        <div id="quizView" class="view">
+            <div class="sections-header quiz-top-header">
+                <button class="back-btn" onclick="backToSections()" title="Bölüm Haritasına Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area quiz-header-bar">
+                    <div class="quiz-title-badge" id="quizCatBadge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <span id="quizCategoryName">Category</span>
+                    </div>
+                    <div class="question-counter" id="questionCounter">Soru 1 / 15</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- 3D Glassmorphic Language Card -->
+            <div class="flashcard-wrapper">
+                <div class="flashcard" id="flashcard">
+                    <!-- Front Face -->
+                    <div class="flashcard-front">
+                        <div class="flashcard-header">
+                            <span class="word-type-badge" id="frontWordType">İSİM (NOUN)</span>
+                            <button class="flashcard-speak-btn" id="frontSpeakBtn" title="Telaffuzu Dinle" aria-label="Telaffuzu Dinle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flashcard-center-body">
+                            <div class="flashcard-word" id="frontWord">Loading...</div>
+                            <span class="flashcard-prompt-hint">Doğru Türkçe karşılığını seçin</span>
+                        </div>
+                    </div>
+                    <!-- Back Face -->
+                    <div class="flashcard-back">
+                        <div class="flashcard-back-header">
+                            <span class="flashcard-meaning-title">Correct Meaning</span>
+                        </div>
+                        <div class="flashcard-meaning" id="backMeaning">Meaning</div>
+                        <div class="flashcard-sentence-box">
+                            <div class="flashcard-sentence-en" id="backSentenceEn">Example sentence...</div>
+                            <div class="flashcard-sentence-tr" id="backSentenceTr">Explanation...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options-grid quiz-options-container" id="optionsContainer">
+                <!-- Javascript will load option buttons here -->
+            </div>
+        </div>
+
+        <!-- RESULT VIEW -->
+        <div id="resultView" class="view">
+            <div class="result-card">
+                <div class="result-illustration">
+                    <svg id="trophyIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path>
+                        <path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"></path>
+                    </svg>
+                </div>
+
+                <!-- Kazanılan Yıldızlar (Pop-up Animasyonlu) -->
+                <div class="result-stars-container" id="resultStarsContainer"></div>
+
+                <!-- Başarı Rozeti (Achievement Badge) -->
+                <div class="result-achievement-badge badge-emerald" id="resultAchievementBadge">
+                    🌟 Bölüm Tamamlandı
+                </div>
+
+                <h2 class="result-heading" id="resultTitle">Tebrikler!</h2>
+                <p class="result-subheading" id="resultSubtitle">Bölüm testini tamamladın. Performans özetin aşağıda:</p>
+
+                <!-- Yeni Bölüm Kilit Açılma Bildirimi -->
+                <div class="result-unlock-banner" id="resultUnlockBanner" style="display: none;"></div>
+
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-val val-correct" id="statCorrect">0</span>
+                        <span class="stat-lbl">Doğru</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val val-wrong" id="statWrong">0</span>
+                        <span class="stat-lbl">Yanlış</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val val-rate" id="statRate">0%</span>
+                        <span class="stat-lbl">Başarı</span>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button class="btn btn-secondary" onclick="backToMenu()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Ana Menü
+                    </button>
+                    <button class="btn btn-secondary" onclick="backToSections()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9"></rect>
+                            <rect x="14" y="3" width="7" height="5"></rect>
+                            <rect x="14" y="12" width="7" height="9"></rect>
+                            <rect x="3" y="16" width="7" height="5"></rect>
+                        </svg>
+                        Bölüm Haritası
+                    </button>
+                    <button class="btn btn-secondary" onclick="restartQuiz()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                        Tekrar Çöz
+                    </button>
+                    <button class="btn btn-primary btn-next-stage" id="nextStageBtn" onclick="nextStageQuiz()" style="display: none;">
+                        <span>Sonraki Bölüme Geç</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DICTATION VIEW (DİNLE VE YAZ) -->
+        <div id="dictationView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="backToMainMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Dikte Modu</div>
+                    <div class="sections-subtitle">Dinle ve Doğru Şekilde Yaz</div>
+                </div>
+            </div>
+
+            <div class="practice-panel">
+                <div class="practice-top-bar">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span id="dictationLevelTag" class="sentence-level-tag">A1</span>
+                        <span id="dictationCounter" class="sentence-counter-badge">Cümle 1 / 10</span>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button id="dictationWeakFilterBtn" class="filter-weak-badge"
+                            onclick="toggleDictationWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
+                            🎯 Zayıf Cümleler
+                        </button>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px;">
+                    Aşağıdaki ses butonlarına tıklayarak cümleyi dinleyin ve duyduğunuz İngilizce cümleyi yazın.
+                </p>
+
+                <!-- Dinleme Butonları -->
+                <div class="audio-buttons-row">
+                    <button class="sound-play-btn" onclick="dictationPlayAudio(1.0)" title="Normal hızda dinle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <span>Dinle (1.0x)</span>
+                    </button>
+
+                    <button class="sound-play-btn slow" onclick="dictationPlayAudio(0.75)" title="Yavaş hızda dinle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Yavaş Dinle (0.75x)</span>
+                    </button>
+
+                    <button class="sound-play-btn" style="border-style: dashed;" onclick="toggleDictationHint()"
+                        title="Türkçe ipucunu aç/kapa">
+                        💡 İpucu
+                    </button>
+                </div>
+
+                <!-- Türkçe İpucu Kutusu (Varsayılan gizli) -->
+                <div id="dictationHintBox"
+                    style="display: none; text-align: center; margin-bottom: 16px; font-size: 0.95rem; color: var(--primary); font-weight: 500; background: var(--primary-light); padding: 8px 16px; border-radius: 20px;">
+                    <!-- JS tarafından doldurulur -->
+                </div>
+
+                <!-- Metin Kutusu -->
+                <textarea id="dictationInput" class="dictation-textarea"
+                    placeholder="Duyduğunuz cümleyi buraya yazın..." onkeydown="handleDictationKey(event)"></textarea>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+                    <button class="btn btn-secondary" onclick="dictationClearInput()">Temizle</button>
+                    <button class="btn btn-primary" onclick="dictationCheck()">Kontrol Et</button>
+                </div>
+
+                <!-- Sonuç & Analiz Bölümü -->
+                <div id="dictationResultBox" class="result-diff-container" style="display: none;">
+                    <!-- JS tarafından dinamik oluşturulur -->
+                </div>
+
+                <!-- Gezinme Çubuğu -->
+                <div class="practice-actions-nav">
+                    <button class="btn-nav-secondary" onclick="dictationPrev()" title="Önceki Cümleye Dön">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Önceki
+                    </button>
+                    <button class="btn-nav-ghost" onclick="dictationPlayAudio(1.0)" title="Cümleyi tekrar dinle">
+                        🔊 Tekrar Dinle
+                    </button>
+                    <button class="btn-nav-primary" onclick="dictationNext()" title="Sonraki Cümleye Geç">
+                        Sonraki
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPEAKING VIEW (OKU VE TELAFFUZ ET) -->
+        <div id="speakingView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="backToMainMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Telaffuz Modu</div>
+                    <div class="sections-subtitle">Oku ve Sesli Telaffuz Et</div>
+                </div>
+            </div>
+
+            <div class="practice-panel">
+                <div class="practice-top-bar">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span id="speakingLevelTag" class="sentence-level-tag">A1</span>
+                        <span id="speakingCounter" class="sentence-counter-badge">Cümle 1 / 10</span>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button id="speakingWeakFilterBtn" class="filter-weak-badge"
+                            onclick="toggleSpeakingWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
+                            🎯 Zayıf Cümleler
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hedef Cümle Kutusu -->
+                <div class="target-sentence-box">
+                    <div id="speakingTargetEnglish" class="target-english-text">Good morning, how are you today?</div>
+                    <div id="speakingTargetTurkish" class="target-turkish-text">Günaydın, bugün nasılsın?</div>
+                    <div style="margin-top: 14px;">
+                        <button class="sound-play-btn" onclick="speakingPlayTarget(1.0)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                            Telaffuzu Dinle (1.0x)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mikrofon Alanı -->
+                <div class="mic-wrapper">
+                    <button id="speakingMicBtn" class="mic-action-btn" onclick="speakingToggleRecord()"
+                        title="Mikrofonu Başlat/Durdur">
+                        <svg id="speakingMicIcon" xmlns="http://www.w3.org/2000/svg" width="34" height="34"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="22"></line>
+                        </svg>
+                    </button>
+                    <div id="speakingMicStatus" class="mic-status-text">
+                        Mikrofona tıklayın ve yukarıdaki cümleyi İngilizce okuyun.
+                    </div>
+                    <div id="speakingLiveTranscript"
+                        style="font-size: 0.95rem; color: var(--primary); font-style: italic; margin-top: 6px; min-height: 20px;">
+                    </div>
+                </div>
+
+                <!-- Sonuç & Analiz Bölümü -->
+                <div id="speakingResultBox" class="result-diff-container" style="display: none;">
+                    <!-- JS tarafından dinamik doldurulur -->
+                </div>
+
+                <!-- Gezinme Çubuğu -->
+                <div class="practice-actions-nav">
+                    <button class="btn-nav-secondary" onclick="speakingPrev()" title="Önceki Cümleye Dön">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Önceki
+                    </button>
+                    <button class="btn-nav-ghost" onclick="speakingResetCurrent()" title="Cümleyi tekrar oku">
+                        🔄 Tekrar Oku
+                    </button>
+                    <button class="btn-nav-primary" onclick="speakingNext()" title="Sonraki Cümleye Geç">
+                        Sonraki
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPEED MATCH VIEW (⚡ HIZLI EŞLEŞTİRME) -->
+        <div id="speedMatchView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="exitSpeedMatchToMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Hızlı Eşleştirme</div>
+                    <div class="sections-subtitle">Kartları Doğru Eşleştir & Kombo Yap</div>
+                </div>
+            </div>
+
+            <!-- Arcade Header Bar -->
+            <div class="arcade-header-bar">
+                <div class="arcade-stat-pill timer-pill" id="speedMatchTimer">⏱ 60s</div>
+                <div class="arcade-stat-pill score-pill" id="speedMatchScore">🏆 0</div>
+                <div class="arcade-stat-pill combo-pill" id="speedMatchCombo">⚡ 1x</div>
+                <div class="arcade-stat-pill progress-pill" id="speedMatchRoundProgress">🎯 0/5</div>
+            </div>
+
+            <!-- Sütun Başlıkları: Sol İngilizce, Sağ Türkçe -->
+            <div class="speed-match-headers">
+                <div class="speed-col-header en">
+                    <span class="flag-icon">🇬🇧</span> English
+                </div>
+                <div class="speed-col-header tr">
+                    <span class="flag-icon">🇹🇷</span> Türkçe
+                </div>
+            </div>
+
+            <!-- Kart Izgarası (5 Satır x 2 Sütun = 10 Kart) -->
+            <div class="speed-match-grid" id="speedMatchGrid">
+                <!-- JS tarafından dinamik doldurulur -->
+            </div>
+
+            <!-- Game Over Modal -->
+            <div id="speedMatchModal" class="arcade-modal-overlay" style="display: none;">
+                <div class="arcade-modal-card">
+                    <div class="arcade-modal-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h2 class="arcade-modal-title">Süre Doldu!</h2>
+                    <p class="arcade-modal-subtitle">Hızlı Eşleştirme turunu başarıyla tamamladın.</p>
+
+                    <div class="arcade-stats-grid">
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="smFinalScore">0</span>
+                            <span class="arcade-stat-lbl">Toplam Skor</span>
+                        </div>
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="smFinalMatches">0</span>
+                            <span class="arcade-stat-lbl">Eşleşme</span>
+                        </div>
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="smFinalCombo">1x</span>
+                            <span class="arcade-stat-lbl">En Yüksek</span>
+                        </div>
+                    </div>
+
+                    <div class="arcade-modal-actions">
+                        <button class="btn btn-secondary" onclick="exitSpeedMatchToMenu()">Ana Menü</button>
+                        <button class="btn btn-primary" onclick="restartSpeedMatch()">Tekrar Oyna</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TYPING RUSH VIEW (👾 DÜŞEN KELİMELER) -->
+        <div id="typingRushView" class="view">
+            <div class="sections-header">
+                <button class="back-btn" onclick="exitTypingRushToMenu()" title="Back to Main Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Düşen Kelimeler</div>
+                    <div class="sections-subtitle">Tabana Çarpmadan Türkçe Karşılığını Yaz</div>
+                </div>
+            </div>
+
+            <!-- Arcade Header Bar -->
+            <div class="arcade-header-bar">
+                <div class="lives-box" id="typingRushLives">
+                    <span class="heart-icon">❤️</span>
+                    <span class="heart-icon">❤️</span>
+                    <span class="heart-icon">❤️</span>
+                </div>
+                <div class="arcade-stat-pill score-pill" id="typingRushScore">🏆 0</div>
+                <div class="arcade-stat-pill" id="typingRushLevel" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.3);">Lv. 1</div>
+            </div>
+
+            <!-- Oyun Sahnesi (Stage) -->
+            <div class="typing-rush-container">
+                <div class="typing-stage" id="typingStage">
+                    <div class="laser-danger-glow"></div>
+                    <div class="laser-baseline" id="laserBaseline"></div>
+                </div>
+
+                <!-- Yazma Giriş Alanı -->
+                <div class="typing-rush-input-row">
+                    <input type="text" id="typingRushInput" class="typing-input"
+                        placeholder="Düşen kelimenin Türkçe anlamını yazıp Enter'a basın..."
+                        onkeydown="handleTypingInput(event)" oninput="handleTypingInput(event)" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Game Over Modal -->
+            <div id="typingRushModal" class="arcade-modal-overlay" style="display: none;">
+                <div class="arcade-modal-card">
+                    <div class="arcade-modal-badge rush-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            <path d="M12 12h.01"></path>
+                            <path d="M17 12h.01"></path>
+                            <path d="M7 12h.01"></path>
+                        </svg>
+                    </div>
+                    <h2 class="arcade-modal-title">Oyun Bitti!</h2>
+                    <p class="arcade-modal-subtitle">Tüm canların tükendi. İşte performans özetin:</p>
+
+                    <div class="arcade-stats-grid">
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="trFinalScore">0</span>
+                            <span class="arcade-stat-lbl">Toplam Skor</span>
+                        </div>
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="trFinalDestroyed" style="color: var(--correct);">0</span>
+                            <span class="arcade-stat-lbl">Yazılan</span>
+                        </div>
+                        <div class="arcade-stat-box">
+                            <span class="arcade-stat-num" id="trFinalLost" style="color: var(--incorrect);">0</span>
+                            <span class="arcade-stat-lbl">Kaçan</span>
+                        </div>
+                    </div>
+
+                    <div class="arcade-modal-actions">
+                        <button class="btn btn-secondary" onclick="exitTypingRushToMenu()">Ana Menü</button>
+                        <button class="btn btn-primary" onclick="restartTypingRush()">Tekrar Oyna</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END TYPING RUSH VIEW -->
+
+        <!-- SCRAMBLE VIEW (🧩 CÜMLE YAPBOZU) -->
+        <div id="scrambleView" class="view">
+            <div class="sections-header" style="margin-bottom: 20px;">
+                <button class="back-btn" onclick="exitScrambleToMenu()" title="Menüye Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div class="quiz-title-badge" style="margin-bottom: 0;">
+                        <span>🧩</span>
+                        <span id="scrambleLevelTag">A1</span>
+                    </div>
+                    <div class="question-counter" id="scrambleCounter">Cümle 1 / 10</div>
+                </div>
+            </div>
+
+            <!-- İlerleme Çubuğu -->
+            <div class="progress-container">
+                <div class="progress-bar" id="scrambleProgressBar"></div>
+            </div>
+
+            <!-- Hedef Cümle Kutusu (Türkçe Anlam & Dinleme İpucu) -->
+            <div class="scramble-prompt-card">
+                <div class="scramble-prompt-label">Hedef Türkçe Cümle:</div>
+                <div class="scramble-target-tr" id="scrambleTargetTr">Cümle yükleniyor...</div>
+                <button class="sound-play-btn" onclick="scramblePlayAudio()" title="Telaffuz İpucu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    Telaffuzu Dinle
+                </button>
+            </div>
+
+            <!-- Cevap Yuvası (Kullanıcının dizdiği kelimeler) -->
+            <div class="scramble-answer-slot-wrap">
+                <div class="scramble-slot-title">
+                    <span>Oluşturulan İngilizce Cümle:</span>
+                    <button class="scramble-reset-btn" onclick="resetScramble()" title="Sıfırla">↺ Sıfırla</button>
+                </div>
+                <div class="scramble-answer-slot" id="scrambleAnswerSlot">
+                    <!-- Kelime çipleri buraya dizilir -->
+                </div>
+            </div>
+
+            <!-- Kelime Bankası (Karışık Verilen Kelimeler) -->
+            <div class="scramble-bank-section">
+                <div class="scramble-bank-title">Kelimeleri Seç:</div>
+                <div class="scramble-word-bank" id="scrambleWordBank">
+                    <!-- Tıklanabilir kelime çipleri -->
+                </div>
+            </div>
+
+            <!-- Geri Bildirim Kutusu -->
+            <div class="scramble-feedback" id="scrambleFeedback" style="display: none;"></div>
+
+            <!-- Alt Aksiyon Butonları -->
+            <div class="scramble-actions">
+                <button class="btn btn-primary" id="scrambleCheckBtn" onclick="checkScrambleAnswer()" disabled>
+                    ✓ Kontrol Et
+                </button>
+                <button class="btn btn-primary" id="scrambleNextBtn" onclick="nextScrambleSentence()" style="display: none;">
+                    Sonraki Cümle ➔
+                </button>
+            </div>
+        </div>
+        <!-- END SCRAMBLE VIEW -->
+
+        <!-- FOXMAN VIEW (🦊 ADAM ASMACA) -->
+        <div id="foxManView" class="view">
+            <div class="sections-header" style="margin-bottom: 16px;">
+                <button class="back-btn" onclick="exitFoxManToMenu()" title="Menüye Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">FoxMan: Adam Asmaca</div>
+                    <div class="sections-subtitle">Harfleri Tahmin Et & Tilkiyi Kurtar!</div>
+                </div>
+            </div>
+
+            <!-- Arcade Header Bar -->
+            <div class="arcade-header-bar">
+                <div class="arcade-stat-pill score-pill" id="foxManScore">🏆 0</div>
+                <div class="arcade-stat-pill round-pill" id="foxManRound">Tur 1</div>
+                <div class="foxman-lives-pill" id="foxManLives">
+                    <!-- ❤️ ❤️ ❤️ ❤️ ❤️ -->
+                </div>
+            </div>
+
+            <!-- Tilki Maskotu Alanı -->
+            <div class="foxman-mascot-container" id="foxManMascot">
+                <!-- SVG Tilki Yüzü -->
+            </div>
+
+            <!-- İpucu Kartı -->
+            <div class="foxman-clue-card" id="foxManClue">
+                💡 İpucu Yükleniyor...
+            </div>
+
+            <!-- Kelime Harf Yuvaları (_ _ _ _) -->
+            <div class="foxman-word-slots" id="foxManWordSlots">
+                <!-- Harf slotları -->
+            </div>
+
+            <!-- Sanal Dokunmatik Klavye (A-Z) -->
+            <div class="foxman-keyboard" id="foxManKeyboard">
+                <!-- 3 satır QWERTY butonları -->
+            </div>
+
+            <!-- Sonuç Modalı -->
+            <div id="foxManModal" class="arcade-modal-overlay" style="display: none;">
+                <div class="arcade-modal-card">
+                    <div class="arcade-modal-badge" style="background: rgba(249, 115, 22, 0.2); color: #ea580c; font-size: 1.8rem;">
+                        🦊
+                    </div>
+                    <h2 class="arcade-modal-title" id="foxManModalTitle">Tur Bitti!</h2>
+                    <p class="arcade-modal-subtitle" id="foxManModalDesc">Kelime performansı özeti.</p>
+
+                    <div class="arcade-modal-actions" id="foxManModalActions">
+                        <button class="btn btn-secondary" onclick="exitFoxManToMenu()">Ana Menü</button>
+                        <button class="btn btn-primary" onclick="restartFoxManGame()">Tekrar Oyna</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END FOXMAN VIEW -->
+    </div>
+    <!-- END APP CONTAINER -->
+
+    <!-- ========================================================================= -->
+    <!-- --- GLOBAL MODALS (ROOT LEVEL) --- -->
+    <!-- ========================================================================= -->
+
+    <!-- STREAK & CALENDAR ACTIVITY TRACKER MODAL -->
+    <div id="streakModalBackdrop" class="streak-modal-backdrop" onclick="closeStreakModal(event)">
+        <div class="streak-modal" onclick="event.stopPropagation()">
+            <!-- Close Button (X) -->
+            <button class="streak-close-x" onclick="closeStreakModal()" title="Kapat" aria-label="Kapat">✕</button>
+
+            <!-- Hero Section -->
+            <div class="streak-hero-section">
+                <div class="streak-modal-icon">🔥</div>
+                <h2 class="streak-modal-title"><span id="modalStreakCount">3</span> Günlük Seri!</h2>
+                <div id="modalStreakTodayStatus" class="streak-status-badge completed">
+                    <span>🔥 Bugün Tamamlandı</span>
+                </div>
+                <p id="modalStreakDesc" class="streak-modal-desc">
+                    Harika bir ivme yakaladın! Her gün pratik yaparak kelime reflekslerini güçlendiriyorsun.
+                </p>
+            </div>
+
+            <!-- Haftalık Hızlı Çubuk -->
+            <div class="streak-week-card">
+                <div class="streak-section-label">
+                    <span>Bu Haftanın İlerlemesi</span>
+                    <span style="font-size: 0.68rem; color: var(--primary);">7 Gün</span>
+                </div>
+                <div class="streak-week-strip" id="streakWeekStrip">
+                    <!-- Dynamic rendering by StreakModalController -->
+                </div>
+            </div>
+
+            <!-- Aylık İnteraktif Takvim -->
+            <div class="streak-calendar-card">
+                <div class="calendar-header-bar">
+                    <span class="calendar-month-title" id="calendarMonthTitle">Eylül 2026</span>
+                    <div class="calendar-nav-buttons">
+                        <button class="cal-today-btn" onclick="StreakModalController.goToToday()" title="Bugüne Git">Bugün</button>
+                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(-1)" title="Önceki Ay" aria-label="Önceki Ay">‹</button>
+                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(1)" title="Sonraki Ay" aria-label="Sonraki Ay">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays-row">
+                    <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+                </div>
+
+                <div class="calendar-days-grid" id="calendarDaysGrid">
+                    <!-- Dynamic rendering by StreakModalController -->
+                </div>
+            </div>
+
+            <!-- Seçili Günün Detayları -->
+            <div class="streak-selected-date-info" id="streakSelectedDateInfo">
+                <!-- Dynamic rendering by StreakModalController -->
+            </div>
+
+            <!-- İstatistik Kartları -->
+            <div class="streak-stats-row">
+                <div class="streak-stat-box">
+                    <span class="streak-stat-num" id="statCurrentStreak">3 Gün</span>
+                    <span class="streak-stat-lbl">Mevcut Seri</span>
+                </div>
+                <div class="streak-stat-box">
+                    <span class="streak-stat-num" id="statLongestStreak">5 Gün</span>
+                    <span class="streak-stat-lbl">En Uzun Seri</span>
+                </div>
+                <div class="streak-stat-box">
+                    <span class="streak-stat-num" id="statTotalActiveDays">7 Gün</span>
+                    <span class="streak-stat-lbl">Toplam Giriş</span>
+                </div>
+            </div>
+
+            <!-- 🔔 Günlük Hatırlatıcı Kartı (Seri Koruması) -->
+            <div class="streak-reminder-card">
+                <div class="streak-reminder-info">
+                    <span class="streak-reminder-icon">🔔</span>
+                    <div>
+                        <span class="streak-reminder-title">Günlük Hatırlatıcı (20:00)</span>
+                        <span class="streak-reminder-desc">Serini kaybetmemek için her akşam bildirim al</span>
+                    </div>
+                </div>
+                <label class="switch-toggle" title="20:00 Hatırlatıcı">
+                    <input type="checkbox" id="streakModalReminderToggle" onchange="NotificationService.toggleFromCheckbox(this.checked)">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+
+            <button class="btn btn-primary streak-modal-close-btn" onclick="closeStreakModal()">
+                Pratik Yapmaya Devam Et
+            </button>
+        </div>
+    </div>
+
+    <!-- 🎯 GÜNLÜK GÖREVLER MODALI (AÇILIR PENCERE) -->
+    <div id="questsModal" class="quest-modal-backdrop" style="display: none;" onclick="if(event.target === this) QuestService.closeModal()">
+        <div class="quest-modal-card" onclick="event.stopPropagation()">
+            <div class="quest-modal-header">
+                <div class="quest-modal-title-wrap">
+                    <span class="quest-modal-icon">🎯</span>
+                    <div>
+                        <h3 class="quest-modal-title">Günlük Görevler</h3>
+                        <span class="quest-modal-subtitle">Hedefleri tamamla, +50 XP bonusu yakala!</span>
+                    </div>
+                </div>
+                <button class="quest-modal-close-btn" onclick="QuestService.closeModal()" title="Kapat">✕</button>
+            </div>
+            <div class="daily-quests-widget in-modal" id="dailyQuestsWidget">
+                <!-- JS (QuestService) tarafından otomatik doldurulur -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 📓 MISTAKE HUB MODAL (HATA DEFTERİM - ZORLA GÖSTERİLMEZ) -->
+    <div id="mistakeModal" class="mistake-modal-backdrop" style="display: none;" onclick="if(event.target === this) MistakeService.closeModal()">
+        <div class="mistake-modal-card" onclick="event.stopPropagation()">
+            <div id="mistakeModalContent">
+                <!-- MistakeService.renderModal() tarafından dinamik çizilir -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- --- MODULAR JAVASCRIPT ARCHITECTURE --- -->
+    <!-- ========================================================================= -->
+
+    <!-- 0. External Database & Confetti SDKs -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- 1. Configuration & Data Layer -->
+    <script src="js/config/dbConfig.js"></script>
+    <script src="js/data/vocabulary.js"></script>
+    <script src="js/data/sentences.js"></script>
+
+    <!-- 2. Utils & Services -->
+    <script src="js/utils/speechComparator.js"></script>
+    <script src="js/services/audioService.js"></script>
+    <script src="js/services/dbService.js"></script>
+    <script src="js/services/progressService.js"></script>
+    <script src="js/services/streakService.js"></script>
+    <script src="js/services/questService.js"></script>
+    <script src="js/services/mistakeService.js"></script>
+    <script src="js/services/notificationService.js"></script>
+
+    <!-- 2.5 Modular Gamified UI Components -->
+    <script src="js/components/LevelCard.js"></script>
+    <script src="js/components/LevelMap.js"></script>
+
+    <!-- 3. Controllers -->
+    <script src="js/controllers/quizController.js"></script>
+    <script src="js/controllers/dictationController.js"></script>
+    <script src="js/controllers/speakingController.js"></script>
+    <script src="js/controllers/scrambleController.js"></script>
+    <script src="js/controllers/speedMatchController.js"></script>
+    <script src="js/controllers/typingRushController.js"></script>
+    <script src="js/controllers/foxManController.js"></script>
+    <script src="js/controllers/streakModalController.js"></script>
+
+    <!-- 4. Main Application Entry -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+// =========================================================================
+// --- DICTATION MODE CONTROLLER (LISTEN & WRITE) ---
+// =========================================================================
+
+        // --- 8.5 DICTATION MODE STATE & CONTROLLERS ---
+        const dictationState = {
+            list: [...mockSentences],
+            currentIndex: 0,
+            isWeakOnly: false
+        };
+
+        function openDictationMode(filterWeak = false) {
+            playSound('click');
+            dictationState.isWeakOnly = filterWeak;
+
+            if (filterWeak) {
+                const weakList = PracticeStorage.getWeakSentences(mockSentences, 'listening');
+                if (weakList.length === 0) {
+                    alert("Tebrikler! Dikte modunda zayıf veya tekrarlanması gereken cümleniz bulunmuyor.");
+                    dictationState.isWeakOnly = false;
+                    dictationState.list = [...mockSentences];
+                } else {
+                    dictationState.list = weakList;
+                }
+            } else {
+                dictationState.list = [...mockSentences];
+            }
+
+            dictationState.currentIndex = 0;
+            switchView("active", "dictationView");
+            renderDictationSentence(true);
+        }
+
+        function toggleDictationWeakFilter() {
+            openDictationMode(!dictationState.isWeakOnly);
+        }
+
+        function renderDictationSentence(autoPlay = false) {
+            const current = dictationState.list[dictationState.currentIndex];
+            if (!current) return;
+
+            // UI Elemanları
+            document.getElementById("dictationLevelTag").innerText = current.difficulty_level || 'A1';
+            document.getElementById("dictationCounter").innerText = `Cümle ${dictationState.currentIndex + 1} / ${dictationState.list.length}`;
+            
+            const filterBtn = document.getElementById("dictationWeakFilterBtn");
+            if (filterBtn) {
+                filterBtn.innerText = dictationState.isWeakOnly ? "✓ Zayıf Cümleler (Aktif)" : "🎯 Zayıf Cümleler";
+                filterBtn.style.background = dictationState.isWeakOnly ? "rgba(239, 68, 68, 0.25)" : "";
+            }
+
+            // Input ve İpucu Sıfırla
+            const inputEl = document.getElementById("dictationInput");
+            inputEl.value = "";
+            inputEl.disabled = false;
+            
+            const hintBox = document.getElementById("dictationHintBox");
+            hintBox.style.display = "none";
+            hintBox.innerText = `💡 Çeviri: ${current.turkish_translation}`;
+
+            // Sonuç kutusu gizle
+            const resBox = document.getElementById("dictationResultBox");
+            resBox.style.display = "none";
+            resBox.innerHTML = "";
+
+            // Otomatik odaklan
+            setTimeout(() => {
+                inputEl.focus();
+            }, 400);
+
+            // İlk açılışta veya geçişte cümleyi dinlet
+            if (autoPlay) {
+                setTimeout(() => {
+                    dictationPlayAudio(1.0);
+                }, 450);
+            }
+        }
+
+        function dictationPlayAudio(rate = 1.0) {
+            const current = dictationState.list[dictationState.currentIndex];
+            if (current) {
+                pronounceSentence(current.english_sentence, rate);
+            }
+        }
+
+        function toggleDictationHint() {
+            const hintBox = document.getElementById("dictationHintBox");
+            if (hintBox.style.display === "none") {
+                hintBox.style.display = "block";
+            } else {
+                hintBox.style.display = "none";
+            }
+        }
+
+        function dictationClearInput() {
+            const inputEl = document.getElementById("dictationInput");
+            inputEl.value = "";
+            inputEl.focus();
+        }
+
+        function handleDictationKey(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                dictationCheck();
+            }
+        }
+
+        function dictationCheck() {
+            const current = dictationState.list[dictationState.currentIndex];
+            if (!current) return;
+
+            const inputVal = document.getElementById("dictationInput").value.trim();
+            if (!inputVal) {
+                alert("Lütfen duyduğunuz cümleyi kutuya yazın.");
+                return;
+            }
+
+            const evalResult = SpeechComparator.compareSentences(current.english_sentence, inputVal);
+
+            // LocalStorage'a kaydet (DB ile otomatik senkronize olur)
+            PracticeStorage.saveProgress({
+                sentenceId: current.id,
+                mode: 'listening',
+                accuracyScore: evalResult.accuracyScore,
+                mistakeWords: evalResult.mistakeWords,
+                isCompleted: evalResult.isCompleted
+            });
+
+            // Veritabanı loglama (Varsa)
+            if (typeof window !== 'undefined' && window.dbService && window.dbService.isReady()) {
+                window.dbService.logPracticeAttempt({
+                    sentenceId: current.id,
+                    mode: 'listening',
+                    userTranscript: inputVal,
+                    accuracyScore: evalResult.accuracyScore,
+                    evaluatedDiff: evalResult.evaluatedWords
+                });
+            }
+
+            // Ses Efekti
+            if (evalResult.isCompleted) {
+                playSound('correct');
+                if (typeof QuestService !== 'undefined') {
+                    QuestService.recordProgress('voice', 1);
+                }
+            } else {
+                playSound('incorrect');
+                if (typeof MistakeService !== 'undefined') {
+                    MistakeService.recordMistake(current.english_sentence, current.turkish_translation, 'dictation');
+                }
+            }
+
+            // Sonuç Gösterimi
+            const resBox = document.getElementById("dictationResultBox");
+            resBox.style.display = "block";
+
+            let scoreClass = 'score-fail';
+            if (evalResult.accuracyScore >= 80) scoreClass = 'score-pass';
+            else if (evalResult.accuracyScore >= 50) scoreClass = 'score-warn';
+
+            resBox.innerHTML = `
+                <div class="diff-score-row">
+                    <span class="score-circle-tag ${scoreClass}">
+                        ${evalResult.isCompleted ? '🎉 Harika!' : 'Tekrar Denemelisin'}
+                    </span>
+                    <span class="score-circle-tag ${scoreClass}">
+                        Doğruluk: %${evalResult.accuracyScore}
+                    </span>
+                </div>
+                <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
+                    Kelime Karşılaştırması:
+                </div>
+                <div class="word-diff-flow">
+                    ${SpeechComparator.renderDiffHTML(evalResult.evaluatedWords)}
+                </div>
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color); font-size: 0.95rem; color: var(--text-main);">
+                    <strong>Doğru Cümle:</strong> "${current.english_sentence}"<br>
+                    <strong style="color: var(--text-muted);">Türkçe Çeviri:</strong> ${current.turkish_translation}
+                </div>
+            `;
+        }
+
+        function dictationNext() {
+            if (dictationState.currentIndex < dictationState.list.length - 1) {
+                playSound('click');
+                dictationState.currentIndex++;
+                renderDictationSentence(true);
+            } else {
+                alert("Tebrikler! Dikte modundaki tüm cümleleri tamamladınız.");
+            }
+        }
+
+        function dictationPrev() {
+            if (dictationState.currentIndex > 0) {
+                playSound('click');
+                dictationState.currentIndex--;
+                renderDictationSentence(true);
+            }
+        }
+
+
+// Global Window & ES Module Export Compatibility
+if (typeof window !== 'undefined') {
+    window.dictationState = dictationState;
+    window.openDictationMode = openDictationMode;
+    window.toggleDictationWeakFilter = toggleDictationWeakFilter;
+    window.renderDictationSentence = renderDictationSentence;
+    window.dictationPlayAudio = dictationPlayAudio;
+    window.toggleDictationHint = toggleDictationHint;
+    window.dictationClearInput = dictationClearInput;
+    window.handleDictationKey = handleDictationKey;
+    window.dictationCheck = dictationCheck;
+    window.dictationNext = dictationNext;
+    window.dictationPrev = dictationPrev;
+}

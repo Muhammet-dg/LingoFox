@@ -1,0 +1,19 @@
+{
+  "name": "lingofox",
+  "version": "1.0.0",
+  "description": "LingoFox - English Vocabulary Learning & Gamified Quiz Platform",
+  "main": "js/main.js",
+  "scripts": {
+    "push": "powershell -ExecutionPolicy Bypass -File ./autopush.ps1",
+    "autopush": "powershell -ExecutionPolicy Bypass -File ./autopush.ps1"
+  },
+  "keywords": [
+    "english",
+    "vocabulary",
+    "language-learning",
+    "pwa",
+    "arcade"
+  ],
+  "author": "Muhammet",
+  "license": "MIT"
+}
