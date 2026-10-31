@@ -219,15 +219,9 @@ function updateThemeMetaColor(theme) {
 }
 
 function updateThemeIcons(theme) {
-    const sunIcon = document.getElementById("sunIcon");
-    const moonIcon = document.getElementById("moonIcon");
-    if (!sunIcon || !moonIcon) return;
-    if (theme === "dark") {
-        sunIcon.classList.remove("hidden");
-        moonIcon.classList.add("hidden");
-    } else {
-        sunIcon.classList.add("hidden");
-        moonIcon.classList.remove("hidden");
+    const toggle = document.getElementById("toggle");
+    if (toggle) {
+        toggle.checked = (theme === "dark");
     }
 }
 
@@ -590,16 +584,15 @@ window.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Theme toggle button listener
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    // Theme toggle switch listener (Uiverse Day/Night Switch)
+    const themeToggle = document.getElementById("toggle");
     const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
     updateThemeIcons(currentTheme);
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
+    if (themeToggle) {
+        themeToggle.addEventListener("change", () => {
             playSound("click");
-            const activeTheme = document.documentElement.getAttribute("data-theme");
-            const newTheme = activeTheme === "dark" ? "light" : "dark";
+            const newTheme = themeToggle.checked ? "dark" : "light";
 
             document.documentElement.setAttribute("data-theme", newTheme);
             localStorage.setItem("theme", newTheme);

@@ -228,6 +228,113 @@
     transform: scale(0.92);
 }
 
+/* --- THEME TOGGLE BUTTON (UIVERSE DAY/NIGHT SWITCH) --- */
+#theme-toggle-button {
+    font-size: 8.5px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 7em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, filter 0.2s ease;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+#theme-toggle-button:hover {
+    transform: translateY(-1px) scale(1.02);
+}
+
+#theme-toggle-button:active {
+    transform: scale(0.94);
+}
+
+#theme-toggle-button svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] #theme-toggle-button svg {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Hide default HTML checkbox */
+#toggle {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+#container,
+#patches,
+#stars,
+#button,
+#sun,
+#moon,
+#cloud {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.25s;
+}
+
+/* night sky background */
+#toggle:checked+svg #container {
+    fill: #2b4360;
+}
+
+/* move button to right when checked */
+#toggle:checked+svg #button {
+    transform: translate(28px, 2.333px);
+}
+
+/* show/hide sun and moon based on checkbox state */
+#sun {
+    opacity: 1;
+}
+
+#toggle:checked+svg #sun {
+    opacity: 0;
+}
+
+#moon {
+    opacity: 0;
+}
+
+#toggle:checked+svg #moon {
+    opacity: 1;
+}
+
+/* show or hide background items on checkbox state */
+#cloud {
+    opacity: 1;
+}
+
+#toggle:checked+svg #cloud {
+    opacity: 0;
+}
+
+#stars {
+    opacity: 0;
+}
+
+#toggle:checked+svg #stars {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    #theme-toggle-button {
+        font-size: 7.2px;
+    }
+}
+
 /* --- VIEW CONTROLLER MECHANICS & CINEMATIC NATIVE TRANSITIONS --- */
 .view {
     display: none;
