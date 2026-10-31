@@ -7,8 +7,8 @@ const foxManState = {
     poolIndex: 0,
     currentWord: null, // { en, tr }
     guessedLetters: new Set(),
-    lives: 5,
-    maxLives: 5,
+    lives: 6,
+    maxLives: 6,
     score: 0,
     round: 1,
     isPlaying: false
@@ -148,7 +148,7 @@ function startFoxManRound() {
 
     renderFoxManUI();
     renderFoxManKeyboard();
-    updateFoxMascot('normal');
+    initHangmanStage();
 }
 
 /**
@@ -224,98 +224,235 @@ function renderFoxManWordSlots() {
 }
 
 /**
- * Tilki Maskotunun Durumunu Günceller (SVG İfadeleri)
+ * Adam Asmaca (Hangman) Sahnesini Sıfırdan Başlatır
  */
-function updateFoxMascot(state = 'normal') {
+function initHangmanStage() {
     const mascotContainer = document.getElementById("foxManMascot");
     if (!mascotContainer) return;
 
-    let mascotSvg = '';
+    mascotContainer.innerHTML = `
+        <svg viewBox="0 0 240 185" class="hangman-stage" id="hangmanStage" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="gallowsWoodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#78350f"/>
+                    <stop offset="45%" stop-color="#92400e"/>
+                    <stop offset="100%" stop-color="#552406"/>
+                </linearGradient>
+                <linearGradient id="plankWoodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#b45309"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+                <linearGradient id="foxFurGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff7a00"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                </linearGradient>
+                <filter id="gallowsShadow" x="-10%" y="-10%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.3"/>
+                </filter>
+            </defs>
 
-    if (state === 'defeated') {
-        // Üzgün / Nakavt Tilki (X_X)
-        mascotSvg = `
-            <svg viewBox="0 0 120 120" width="100" height="100" class="fox-avatar defeated">
-                <circle cx="60" cy="60" r="54" fill="#334155" opacity="0.3"/>
-                <!-- Kulaklar -->
-                <polygon points="25,45 10,12 50,28" fill="#b91c1c"/>
-                <polygon points="95,45 110,12 70,28" fill="#b91c1c"/>
-                <!-- Yüz -->
-                <polygon points="60,105 20,48 100,48" fill="#ea580c"/>
-                <polygon points="60,105 20,48 60,65" fill="#f8fafc"/>
-                <polygon points="60,105 100,48 60,65" fill="#f1f5f9"/>
-                <!-- X Gözler -->
-                <text x="35" y="58" font-size="16" font-weight="900" fill="#dc2626" text-anchor="middle">✕</text>
-                <text x="85" y="58" font-size="16" font-weight="900" fill="#dc2626" text-anchor="middle">✕</text>
-                <!-- Burun -->
-                <polygon points="56,98 64,98 60,104" fill="#0f172a"/>
-            </svg>
+            <!-- 1. Zemin Çizgisi -->
+            <line x1="15" y1="178" x2="225" y2="178" stroke="var(--border-color, rgba(255,255,255,0.18))" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- 2. Darağacı (Gallows) -->
+            <g class="gallows-group" filter="url(#gallowsShadow)">
+                <line x1="22" y1="176" x2="90" y2="176" stroke="url(#gallowsWoodGrad)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="48" y1="176" x2="48" y2="20" stroke="url(#gallowsWoodGrad)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="44" y1="20" x2="164" y2="20" stroke="url(#gallowsWoodGrad)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="48" y1="52" x2="80" y2="20" stroke="url(#gallowsWoodGrad)" stroke-width="5" stroke-linecap="round"/>
+                <line x1="164" y1="16" x2="164" y2="24" stroke="url(#gallowsWoodGrad)" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 3. İskele / Can Parçaları (Her yanlışta biri kopup düşer) -->
+            <g class="scaffold-group" id="scaffoldGroup">
+                <rect id="hmPlank-1" class="scaffold-plank" x="122" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <rect id="hmPlank-2" class="scaffold-plank" x="134" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <rect id="hmPlank-3" class="scaffold-plank" x="146" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <rect id="hmPlank-4" class="scaffold-plank" x="158" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <rect id="hmPlank-5" class="scaffold-plank" x="170" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <rect id="hmPlank-6" class="scaffold-plank" x="182" y="168" width="10" height="7" rx="1.5" fill="url(#plankWoodGrad)"/>
+                <line id="hmStiltLeft" x1="126" y1="175" x2="126" y2="178" stroke="#552406" stroke-width="3" stroke-linecap="round"/>
+                <line id="hmStiltRight" x1="188" y1="175" x2="188" y2="178" stroke="#552406" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- 4. İp ve İlmik Meclisi (Sallanabilir) -->
+            <g class="rope-assembly" id="ropeAssembly">
+                <line id="ropeLine" x1="156" y1="20" x2="156" y2="48" stroke="#d97706" stroke-width="2.8" stroke-dasharray="3,1.5" stroke-linecap="round"/>
+                <ellipse id="ropeNoose" cx="156" cy="50" rx="4.5" ry="3.5" fill="none" stroke="#d97706" stroke-width="2.5"/>
+
+                <!-- 5. Asılan Adam / Tilki Figürü (Her hatada 1 parça görünür) -->
+                <g class="hangman-figure" id="hangmanFigure">
+                    <!-- PARÇA 1: KAFA (Fox Head) -->
+                    <g id="hmPart-1" class="hm-part hm-head" style="opacity: 0;">
+                        <polygon points="146,42 140,26 152,37" fill="#ea580c"/>
+                        <polygon points="147,40 143,30 151,37" fill="#fed7aa"/>
+                        <polygon points="166,42 172,26 160,37" fill="#ea580c"/>
+                        <polygon points="165,40 169,30 161,37" fill="#fed7aa"/>
+                        <circle cx="156" cy="51" r="13" fill="url(#foxFurGrad)" stroke="#c2410c" stroke-width="1.5"/>
+                        <ellipse cx="149" cy="56" rx="4.5" ry="3" fill="#ffffff" opacity="0.95"/>
+                        <ellipse cx="163" cy="56" rx="4.5" ry="3" fill="#ffffff" opacity="0.95"/>
+                        <g id="hmEyes">
+                            <circle cx="151" cy="49" r="1.8" fill="#0f172a"/>
+                            <circle cx="161" cy="49" r="1.8" fill="#0f172a"/>
+                        </g>
+                        <polygon points="154.5,54.5 157.5,54.5 156,56.5" fill="#0f172a"/>
+                    </g>
+
+                    <!-- PARÇA 2: GÖVDE (Torso) -->
+                    <g id="hmPart-2" class="hm-part hm-body" style="opacity: 0;">
+                        <line x1="156" y1="64" x2="156" y2="104" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="156" y1="68" x2="156" y2="98" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- PARÇA 3: SOL KOL (Left Arm) -->
+                    <g id="hmPart-3" class="hm-part hm-arm-left" style="opacity: 0;">
+                        <line x1="156" y1="73" x2="136" y2="94" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="135" cy="95" r="2.5" fill="#fed7aa"/>
+                    </g>
+
+                    <!-- PARÇA 4: SAĞ KOL (Right Arm) -->
+                    <g id="hmPart-4" class="hm-part hm-arm-right" style="opacity: 0;">
+                        <line x1="156" y1="73" x2="176" y2="94" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="177" cy="95" r="2.5" fill="#fed7aa"/>
+                    </g>
+
+                    <!-- PARÇA 5: SOL BACAK (Left Leg) -->
+                    <g id="hmPart-5" class="hm-part hm-leg-left" style="opacity: 0;">
+                        <line x1="156" y1="104" x2="142" y2="140" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="142" y1="140" x2="135" y2="141" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- PARÇA 6: SAĞ BACAK (Right Leg) -->
+                    <g id="hmPart-6" class="hm-part hm-leg-right" style="opacity: 0;">
+                        <line x1="156" y1="104" x2="170" y2="140" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="170" y1="140" x2="177" y2="141" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </g>
+
+            <!-- DÜŞEN TOZ / PARÇACIK EFEKT KONTEYNERİ -->
+            <g id="hmDustGroup" style="pointer-events: none;"></g>
+        </svg>
+    `;
+}
+
+/**
+ * Yanlış Tahminde Parça Düşürme ve Figür Parçasını Gösterme Animasyonu
+ */
+function applyHangmanMistake(mistakeNum) {
+    if (mistakeNum < 1 || mistakeNum > 6) return;
+
+    // 1. Darağacı İpi Sallanma Animasyonu
+    const ropeAssembly = document.getElementById("ropeAssembly");
+    if (ropeAssembly) {
+        ropeAssembly.classList.remove("rope-sway");
+        void ropeAssembly.offsetWidth;
+        ropeAssembly.classList.add("rope-sway");
+    }
+
+    // 2. Parça Gitme / Düşme Animasyonu (Tahta blok kopup aşağı düşer)
+    const plank = document.getElementById(`hmPlank-${mistakeNum}`);
+    if (plank) {
+        plank.classList.add("plank-dropping");
+        spawnPlankDust(122 + (mistakeNum - 1) * 12 + 5, 170);
+    }
+
+    // 3. Adam Asmaca Figür Parçası Belirme Animasyonu (Yaylanarak görünür)
+    const part = document.getElementById(`hmPart-${mistakeNum}`);
+    if (part) {
+        part.style.opacity = '1';
+        part.classList.remove("hm-pop");
+        void part.offsetWidth;
+        part.classList.add("hm-pop");
+    }
+
+    // 4. Kritik Aşama (5. ve 6. Hata)
+    const stage = document.getElementById("hangmanStage");
+    if (stage) {
+        if (mistakeNum === 5) {
+            stage.classList.add("stage-danger");
+        } else if (mistakeNum >= 6) {
+            stage.classList.remove("stage-danger");
+            stage.classList.add("stage-defeated");
+        }
+    }
+}
+
+/**
+ * Parça Koptuğunda Çıkan Toz / Kıvılcım Efekti
+ */
+function spawnPlankDust(x, y) {
+    const dustGroup = document.getElementById("hmDustGroup");
+    if (!dustGroup) return;
+
+    for (let i = 0; i < 5; i++) {
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const dx = (Math.random() - 0.5) * 24;
+        const dy = (Math.random() - 0.4) * 16;
+        circle.setAttribute("cx", x);
+        circle.setAttribute("cy", y);
+        circle.setAttribute("r", Math.random() * 2 + 1.2);
+        circle.setAttribute("fill", "#d97706");
+        circle.setAttribute("class", "dust-particle");
+        circle.style.setProperty("--dx", `${dx}px`);
+        circle.style.setProperty("--dy", `${dy}px`);
+        dustGroup.appendChild(circle);
+        setTimeout(() => circle.remove(), 700);
+    }
+}
+
+/**
+ * Canlar Bittiğinde (Yenilgi / Asılma Animasyonu)
+ */
+function applyHangmanDefeated() {
+    const stage = document.getElementById("hangmanStage");
+    if (stage) {
+        stage.classList.add("state-defeated");
+    }
+
+    const stiltLeft = document.getElementById("hmStiltLeft");
+    const stiltRight = document.getElementById("hmStiltRight");
+    if (stiltLeft) stiltLeft.classList.add("stilt-collapse");
+    if (stiltRight) stiltRight.classList.add("stilt-collapse");
+
+    const eyes = document.getElementById("hmEyes");
+    if (eyes) {
+        eyes.innerHTML = `
+            <text x="151" y="52" font-size="7" font-weight="900" fill="#dc2626" text-anchor="middle">✕</text>
+            <text x="161" y="52" font-size="7" font-weight="900" fill="#dc2626" text-anchor="middle">✕</text>
         `;
-    } else if (state === 'hurt') {
-        // Canı Yanan / Terleyen Tilki (Ters Kulaklar, Gözyaşı)
-        mascotSvg = `
-            <svg viewBox="0 0 120 120" width="100" height="100" class="fox-avatar hurt shake-error">
-                <circle cx="60" cy="60" r="54" fill="#ef4444" opacity="0.15"/>
-                <!-- Kulaklar -->
-                <polygon points="25,48 15,18 50,30" fill="#c2410c"/>
-                <polygon points="95,48 105,18 70,30" fill="#c2410c"/>
-                <!-- Yüz -->
-                <polygon points="60,105 20,48 100,48" fill="#f97316"/>
-                <polygon points="60,105 20,48 60,65" fill="#ffffff"/>
-                <polygon points="60,105 100,48 60,65" fill="#f8fafc"/>
-                <!-- Endişeli Gözler & Gözyaşı -->
-                <circle cx="38" cy="56" r="4.5" fill="#0f172a"/>
-                <circle cx="82" cy="56" r="4.5" fill="#0f172a"/>
-                <path d="M88 62 C88 68 83 70 83 66 C83 62 88 58 88 62 Z" fill="#38bdf8"/>
-                <!-- Burun -->
-                <polygon points="56,98 64,98 60,104" fill="#0f172a"/>
-            </svg>
-        `;
-    } else if (state === 'victory') {
-        // Mutlu / Coşkulu Tilki (Yıldız Gözler, Işıltı)
-        mascotSvg = `
-            <svg viewBox="0 0 120 120" width="100" height="100" class="fox-avatar victory celebrate-pop">
-                <circle cx="60" cy="60" r="54" fill="#10b981" opacity="0.2"/>
-                <!-- Kulaklar -->
-                <polygon points="25,42 12,8 50,25" fill="#ea580c"/>
-                <polygon points="95,42 108,8 70,25" fill="#ea580c"/>
-                <!-- Yüz -->
-                <polygon points="60,105 20,48 100,48" fill="#ff7a00"/>
-                <polygon points="60,105 20,48 60,65" fill="#ffffff"/>
-                <polygon points="60,105 100,48 60,65" fill="#f8fafc"/>
-                <!-- Yıldız Gözler -->
-                <text x="38" y="60" font-size="16" fill="#10b981" text-anchor="middle">★</text>
-                <text x="82" y="60" font-size="16" fill="#10b981" text-anchor="middle">★</text>
-                <!-- Gülen Ağız -->
-                <path d="M52 80 Q60 88 68 80" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Burun -->
-                <polygon points="56,98 64,98 60,104" fill="#0f172a"/>
-            </svg>
-        `;
-    } else {
-        // Normal Gülümseyen Tilki
-        mascotSvg = `
-            <svg viewBox="0 0 120 120" width="100" height="100" class="fox-avatar normal">
-                <circle cx="60" cy="60" r="54" fill="#6366f1" opacity="0.12"/>
-                <!-- Kulaklar -->
-                <polygon points="25,42 12,10 50,25" fill="#e05300"/>
-                <polygon points="95,42 108,10 70,25" fill="#e05300"/>
-                <!-- Yüz -->
-                <polygon points="60,105 20,48 100,48" fill="#ff7a00"/>
-                <polygon points="60,105 20,48 60,65" fill="#ffffff"/>
-                <polygon points="60,105 100,48 60,65" fill="#f8fafc"/>
-                <!-- Gözler -->
-                <ellipse cx="38" cy="55" rx="4.5" ry="6" fill="#0f172a"/>
-                <ellipse cx="82" cy="55" rx="4.5" ry="6" fill="#0f172a"/>
-                <circle cx="39.5" cy="53" r="1.5" fill="#ffffff"/>
-                <circle cx="83.5" cy="53" r="1.5" fill="#ffffff"/>
-                <!-- Burun -->
-                <polygon points="56,98 64,98 60,104" fill="#0f172a"/>
-            </svg>
+    }
+}
+
+/**
+ * Kelime Kurtarıldığında (Zafer Animasyonu)
+ */
+function applyHangmanVictory() {
+    const stage = document.getElementById("hangmanStage");
+    if (stage) {
+        stage.classList.add("state-victory");
+    }
+
+    const eyes = document.getElementById("hmEyes");
+    if (eyes) {
+        eyes.innerHTML = `
+            <text x="151" y="52" font-size="7" fill="#10b981" text-anchor="middle">★</text>
+            <text x="161" y="52" font-size="7" fill="#10b981" text-anchor="middle">★</text>
         `;
     }
 
-    mascotContainer.innerHTML = mascotSvg;
+    document.querySelectorAll(".scaffold-plank:not(.plank-dropping)").forEach(plank => {
+        plank.classList.add("plank-saved");
+    });
+}
+
+/**
+ * Geriye Uyumluluk Maskot Güncelleyici
+ */
+function updateFoxMascot(state = 'normal') {
+    if (state === 'victory') applyHangmanVictory();
+    else if (state === 'defeated') applyHangmanDefeated();
+    else if (state === 'normal') initHangmanStage();
 }
 
 /**
@@ -410,21 +547,18 @@ function guessLetter(letter) {
             handleFoxManWin();
         }
     } 
-    // YANLIŞ HARF
+    // YANLIŞ HARF (Her bilinmeyen cevapta bir parça düşer, figür parçası belirir)
     else {
         if (typeof playSound === 'function') playSound('incorrect');
         if (btn) btn.classList.add("key-wrong");
 
         foxManState.lives--;
         renderFoxManLives();
-        updateFoxMascot('hurt');
+        const mistakeNum = foxManState.maxLives - foxManState.lives;
+        applyHangmanMistake(mistakeNum);
 
         if (foxManState.lives <= 0) {
             handleFoxManGameOver();
-        } else {
-            setTimeout(() => {
-                if (foxManState.isPlaying) updateFoxMascot('normal');
-            }, 600);
         }
     }
 }
@@ -434,7 +568,7 @@ function guessLetter(letter) {
  */
 function handleFoxManWin() {
     foxManState.isPlaying = false;
-    updateFoxMascot('victory');
+    applyHangmanVictory();
 
     const earned = 100 + (foxManState.lives * 25);
     foxManState.score += earned;
@@ -465,7 +599,7 @@ function handleFoxManWin() {
  */
 function handleFoxManGameOver() {
     foxManState.isPlaying = false;
-    updateFoxMascot('defeated');
+    applyHangmanDefeated();
 
     // Kalan harfleri kırmızıyla aç
     const slotsEl = document.getElementById("foxManWordSlots");
@@ -588,4 +722,8 @@ if (typeof window !== 'undefined') {
     window.nextFoxManRound = nextFoxManRound;
     window.restartFoxManGame = restartFoxManGame;
     window.exitFoxManToMenu = exitFoxManToMenu;
+    window.initHangmanStage = initHangmanStage;
+    window.applyHangmanMistake = applyHangmanMistake;
+    window.applyHangmanDefeated = applyHangmanDefeated;
+    window.applyHangmanVictory = applyHangmanVictory;
 }
