@@ -44,6 +44,54 @@
 </head>
 
 <body>
+    <!-- Grain Gradient Background (Generate with Creatica) -->
+    <div class="grain-gradient-bg" id="grainGradientBg" aria-hidden="true">
+        <svg id="grainSvgCanvas" class="grain-svg" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <filter id="creaticaGrainFilter">
+                    <feTurbulence id="creaticaFeTurbulence" result="creaticaFeTurbulence" in="SourceGraphic" type="fractalNoise" stitchTiles="stitch" seed="2" numOctaves="2" baseFrequency="0.65"></feTurbulence>
+                    <feColorMatrix id="creaticaFeColorMatrix" result="creaticaFeColorMatrix" in="creaticaFeTurbulence" values="0" type="saturate"></feColorMatrix>
+                    <feComponentTransfer id="creaticaFeComponentTransfer" result="creaticaFeComponentTransfer" in="creaticaFeColorMatrix">
+                        <feFuncR type="linear" slope="3" id="creaticaFeFuncR" result="creaticaFeFuncR"></feFuncR>
+                        <feFuncG type="linear" slope="3" id="creaticaFeFuncG" result="creaticaFeFuncG"></feFuncG>
+                        <feFuncB type="linear" slope="3" id="creaticaFeFuncB" result="creaticaFeFuncB"></feFuncB>
+                    </feComponentTransfer>
+                    <feColorMatrix id="creaticaFeColorMatrix2" result="creaticaFeColorMatrix2" in="creaticaFeComponentTransfer" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -11"></feColorMatrix>
+                </filter>
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(161, 0.5, 0.5)" id="creaticaLinearGrad1">
+                    <stop stop-color="#8185d5" offset="0"></stop>
+                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                </linearGradient>
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(69, 0.5, 0.5)" id="creaticaLinearGrad2">
+                    <stop stop-color="#3e4095" offset="0"></stop>
+                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                </linearGradient>
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(179, 0.5, 0.5)" id="creaticaLinearGrad3">
+                    <stop stop-color="#000c66" offset="0"></stop>
+                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                </linearGradient>
+                <!-- Gece Modu Gradientleri -->
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(161, 0.5, 0.5)" id="creaticaLinearGradDark1">
+                    <stop stop-color="#2c3072" offset="0"></stop>
+                    <stop stop-color="rgba(8, 11, 28, 0)" offset="1"></stop>
+                </linearGradient>
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(69, 0.5, 0.5)" id="creaticaLinearGradDark2">
+                    <stop stop-color="#191c4d" offset="0"></stop>
+                    <stop stop-color="rgba(8, 11, 28, 0)" offset="1"></stop>
+                </linearGradient>
+                <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(179, 0.5, 0.5)" id="creaticaLinearGradDark3">
+                    <stop stop-color="#04061a" offset="0"></stop>
+                    <stop stop-color="rgba(4, 6, 26, 0)" offset="1"></stop>
+                </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" class="grain-base-rect"></rect>
+            <rect width="100%" height="100%" class="grain-rect-grad1"></rect>
+            <rect width="100%" height="100%" class="grain-rect-grad2"></rect>
+            <rect width="100%" height="100%" class="grain-rect-grad3"></rect>
+            <rect width="100%" height="100%" class="grain-noise-rect" filter="url(#creaticaGrainFilter)"></rect>
+        </svg>
+    </div>
+
     <!-- Glowing background blobs -->
     <div class="bg-blob-container">
         <div class="bg-blob blob-1"></div>

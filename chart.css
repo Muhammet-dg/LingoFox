@@ -25,7 +25,9 @@
 
 .card,
 [data-theme="light"] .card {
-    background: rgb(223, 225, 235);
+    background: rgba(228, 233, 250, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.6);
     box-shadow:
         inset 0px 42px 30px #2224,
@@ -112,9 +114,9 @@
 /* ========================================================================= */
 
 [data-theme="dark"] .card {
-    background: linear-gradient(155deg, rgba(23, 34, 52, 0.92) 0%, rgba(11, 18, 30, 0.96) 100%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(155deg, rgba(24, 28, 62, 0.82) 0%, rgba(9, 12, 32, 0.92) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-top: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow:
