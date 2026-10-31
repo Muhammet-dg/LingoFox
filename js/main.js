@@ -210,6 +210,112 @@ window.addEventListener('popstate', (e) => {
 });
 
 
+
+// --- TOOLS MENU CONTROLLER (3D BUTTON 74 & DROPDOWN) ---
+function toggleToolsMenu(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    if (typeof playSound === 'function') playSound('click');
+    const panel = document.getElementById('toolsDropdownPanel');
+    const btn = document.getElementById('toolsMenuBtn');
+    if (!panel || !btn) return;
+
+    if (panel.classList.contains('show')) {
+        closeToolsMenu();
+    } else {
+        openToolsMenu();
+    }
+}
+
+function openToolsMenu() {
+    const panel = document.getElementById('toolsDropdownPanel');
+    const btn = document.getElementById('toolsMenuBtn');
+    if (panel && btn) {
+        panel.classList.add('show');
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (typeof NotificationService !== 'undefined' && NotificationService.updateUI) {
+            NotificationService.updateUI();
+        }
+        if (typeof updateSoundIcons === 'function') {
+            updateSoundIcons();
+        }
+        updateToolsBadgeDot();
+    }
+}
+
+function closeToolsMenu() {
+    const panel = document.getElementById('toolsDropdownPanel');
+    const btn = document.getElementById('toolsMenuBtn');
+    if (panel && btn) {
+        panel.classList.remove('show');
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+}
+
+function openStreakFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof openStreakModal === 'function') openStreakModal();
+}
+
+function openQuestsFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof QuestService !== 'undefined' && QuestService.openModal) {
+        QuestService.openModal();
+    }
+}
+
+function openMistakesFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof openMistakeModal === 'function') openMistakeModal();
+}
+
+function toggleNotificationFromTools(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    if (typeof NotificationService !== 'undefined' && NotificationService.toggle) {
+        NotificationService.toggle();
+    }
+}
+
+function toggleSoundFromTools(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    soundEnabled = !soundEnabled;
+    localStorage.setItem("soundEnabled", soundEnabled);
+    if (typeof updateSoundIcons === 'function') updateSoundIcons();
+    if (soundEnabled && typeof playSound === 'function') playSound("click");
+}
+
+function updateToolsBadgeDot() {
+    const dot = document.getElementById('toolsBadgeDot');
+    if (!dot) return;
+    const mistakeBadge = document.getElementById('mistakeBadgeCount');
+    const hasMistakes = mistakeBadge && mistakeBadge.style.display !== 'none' && parseInt(mistakeBadge.textContent || '0') > 0;
+    
+    let hasQuests = false;
+    const questBadge = document.getElementById('questBadgeCount');
+    if (questBadge && questBadge.textContent && questBadge.textContent !== '3/3' && questBadge.textContent !== '0/0') {
+        hasQuests = true;
+    }
+
+    if (hasMistakes || hasQuests) {
+        dot.classList.add('has-badge');
+    } else {
+        dot.classList.remove('has-badge');
+    }
+}
+
 // --- THEME & ACTIONS CONTROLLER ---
 function updateThemeMetaColor(theme) {
     const meta = document.getElementById("themeMetaColor");
@@ -565,12 +671,19 @@ window.addEventListener("DOMContentLoaded", () => {
     const soundOffIcon = document.getElementById("soundOffIcon");
 
     function updateSoundIcons() {
-        if (soundEnabled) {
-            soundOnIcon.classList.remove("hidden");
-            soundOffIcon.classList.add("hidden");
-        } else {
-            soundOnIcon.classList.add("hidden");
-            soundOffIcon.classList.remove("hidden");
+        if (soundOnIcon && soundOffIcon) {
+            if (soundEnabled) {
+                soundOnIcon.classList.remove("hidden");
+                soundOffIcon.classList.add("hidden");
+            } else {
+                soundOnIcon.classList.add("hidden");
+                soundOffIcon.classList.remove("hidden");
+            }
+        }
+        const soundStatus = document.getElementById('soundSwitchStatus');
+        if (soundStatus) {
+            soundStatus.textContent = soundEnabled ? 'Açık' : 'Kapalı';
+            soundStatus.className = 'tool-switch-pill ' + (soundEnabled ? 'is-on' : 'is-off');
         }
     }
     updateSoundIcons();
@@ -618,6 +731,23 @@ window.addEventListener("DOMContentLoaded", () => {
             openDictionary();
         });
     }
+
+    // Outside click & ESC listeners for Tools dropdown
+    document.addEventListener("click", (e) => {
+        const wrapper = document.getElementById("toolsMenuWrapper");
+        if (wrapper && !wrapper.contains(e.target)) {
+            closeToolsMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeToolsMenu();
+        }
+    });
+
+    updateToolsBadgeDot();
+
 
     // Document-level ripple delegation
     document.addEventListener("click", function (e) {

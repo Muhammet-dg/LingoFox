@@ -297,6 +297,13 @@ const NotificationService = {
             dot.style.display = isAct ? 'block' : 'none';
         }
 
+        // 1.5 Araçlar menüsü durum hapı
+        const notifStatus = document.getElementById('notifSwitchStatus');
+        if (notifStatus) {
+            notifStatus.textContent = isAct ? 'Açık' : 'Kapalı';
+            notifStatus.className = 'tool-switch-pill ' + (isAct ? 'is-on' : 'is-off');
+        }
+
         // 2. Streak Modal içindeki switch toggle (varsa)
         const streakReminderSwitch = document.getElementById('streakModalReminderToggle');
         if (streakReminderSwitch) {

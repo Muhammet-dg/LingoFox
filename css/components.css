@@ -26,25 +26,27 @@
 .top-app-bar-container {
     max-width: 680px;
     margin: 0 auto;
-    height: 58px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    box-sizing: border-box;
 }
 
 /* Brand Logo & Name */
 .brand-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     cursor: pointer;
     user-select: none;
     text-decoration: none;
-    padding: 4px 8px 4px 4px;
+    padding: 2px 4px;
     border-radius: var(--radius-full);
     transition: var(--btn-transition);
+    flex-shrink: 0;
 }
 
 .brand-group:hover {
@@ -109,23 +111,41 @@
 .app-bar-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
     .top-app-bar-container {
         padding: 0 10px;
         gap: 6px;
         height: 54px;
     }
     .brand-name {
-        font-size: 1.15rem;
+        font-size: 1.12rem;
     }
     .brand-badge {
         display: none;
     }
+    .brand-logo-icon .fox-logo-svg {
+        width: 28px;
+        height: 28px;
+    }
     .app-bar-actions {
-        gap: 5px;
+        gap: 6px;
+    }
+    #theme-toggle-button {
+        font-size: 6.8px;
+    }
+    .btn-tools-3d {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 0.74rem;
+        gap: 4px;
+    }
+    .tools-dropdown-panel {
+        width: 260px;
+        right: 0;
     }
     .action-toggle {
         width: 36px;
@@ -3748,5 +3768,450 @@
 @media (prefers-reduced-motion: reduce) {
     #stars, #stars2, #stars3 {
         animation: none !important;
+    }
+}
+
+
+/* ========================================================================= */
+/* --- 3D TACTILE TOOLS BUTTON & DROPDOWN PANEL (BUTTON 74 INSPIRATION) ---- */
+/* ========================================================================= */
+
+.tools-menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* 3D Buton: Button 74 temel alınarak LingoFox tasarım sistemine uyarlandı */
+.btn-tools-3d {
+    background-color: #141c2e;
+    border: 2px solid #38bdf8;
+    border-radius: 9999px;
+    box-shadow: #0284c7 3px 3px 0 0;
+    color: #f0f9ff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.2px;
+    padding: 0 10px;
+    height: 33px;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.15s ease;
+    position: relative;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-tools-3d:hover {
+    background-color: #1c273e;
+    box-shadow: #0284c7 4px 4px 0 0;
+    transform: translate(-1px, -1px);
+}
+
+/* Basılma Hissi (İçine girme efekti - Button 74) */
+.btn-tools-3d:active,
+.btn-tools-3d.is-open {
+    box-shadow: #0284c7 0 0 0 0 !important;
+    transform: translate(3px, 3px) !important;
+    background-color: #111827;
+}
+
+/* Gündüz Modu 3D Buton (Kullanıcının attığı Button 74 fotoğrafındaki orijinal retro/modern doku) */
+[data-theme="light"] .btn-tools-3d {
+    background-color: #ffffff;
+    border: 2px solid #1e293b;
+    box-shadow: #1e293b 3px 3px 0 0;
+    color: #1e293b;
+}
+
+[data-theme="light"] .btn-tools-3d:hover {
+    background-color: #f8fafc;
+    box-shadow: #1e293b 4px 4px 0 0;
+    transform: translate(-1px, -1px);
+}
+
+[data-theme="light"] .btn-tools-3d:active,
+[data-theme="light"] .btn-tools-3d.is-open {
+    box-shadow: #1e293b 0 0 0 0 !important;
+    transform: translate(3px, 3px) !important;
+    background-color: #f1f5f9;
+}
+
+.tools-btn-icon {
+    flex-shrink: 0;
+}
+
+.tools-chevron {
+    flex-shrink: 0;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-tools-3d.is-open .tools-chevron {
+    transform: rotate(180deg);
+}
+
+/* Okunmamış / Bekleyen Görev Bildirim Noktası */
+.tools-badge-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #ff4757;
+    border: 1.5px solid #141c2e;
+    display: none;
+}
+
+[data-theme="light"] .tools-badge-dot {
+    border-color: #ffffff;
+}
+
+.tools-badge-dot.has-badge {
+    display: block;
+    animation: toolsDotPulse 2s infinite;
+}
+
+@keyframes toolsDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.85; }
+}
+
+/* --- AÇILIR ARAÇLAR PANELİ (GLASSMORPHISM & TACTILE 3D) --- */
+.tools-dropdown-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 270px;
+    max-width: calc(100vw - 20px);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    z-index: 1000;
+    transform-origin: top right;
+}
+
+.tools-dropdown-panel.show {
+    display: block;
+    animation: toolsPanelSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="light"] .tools-dropdown-panel {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(15, 23, 42, 0.18);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes toolsPanelSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tools-panel-header {
+    padding: 4px 6px 10px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+}
+
+[data-theme="light"] .tools-panel-header {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.tools-panel-title {
+    display: block;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: 0.3px;
+}
+
+[data-theme="light"] .tools-panel-title {
+    color: #0f172a;
+}
+
+.tools-panel-subtitle {
+    display: block;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+[data-theme="light"] .tools-panel-subtitle {
+    color: #64748b;
+}
+
+.tools-panel-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Panel İçindeki 3D Dokunsal Araç Kartları (Efektler Butonla Birebir Uyumlu) */
+.tool-item-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1.5px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 3px 0 0 rgba(2, 132, 199, 0.4);
+    color: #f1f5f9;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s ease;
+}
+
+.tool-item-card:hover {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 4px 0 0 rgba(2, 132, 199, 0.55);
+    transform: translateY(-1px);
+}
+
+/* Tıklanma / Basılma Hissi (Sanki fiziksel tuş gibi içine girer) */
+.tool-item-card:active {
+    box-shadow: 0 0 0 0 transparent !important;
+    transform: translateY(3px) !important;
+    background: rgba(15, 23, 42, 0.8);
+}
+
+[data-theme="light"] .tool-item-card {
+    background: #ffffff;
+    border: 1.5px solid rgba(15, 23, 42, 0.16);
+    box-shadow: 0 3px 0 0 rgba(15, 23, 42, 0.28);
+    color: #0f172a;
+}
+
+[data-theme="light"] .tool-item-card:hover {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.35);
+    box-shadow: 0 4px 0 0 rgba(15, 23, 42, 0.4);
+    transform: translateY(-1px);
+}
+
+[data-theme="light"] .tool-item-card:active {
+    box-shadow: 0 0 0 0 transparent !important;
+    transform: translateY(3px) !important;
+    background: #e2e8f0;
+}
+
+/* İkon Kutucukları */
+.tool-item-icon-box {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    position: relative;
+}
+
+.tool-item-icon-box.flame-box {
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.tool-item-icon-box.quest-box {
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+}
+
+.tool-item-icon-box.mistake-box {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+}
+
+.tool-item-icon-box.notif-box {
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: #facc15;
+}
+
+.tool-item-icon-box.sound-box {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: #c084fc;
+}
+
+[data-theme="light"] .tool-item-icon-box.mistake-box {
+    color: #dc2626;
+}
+
+[data-theme="light"] .tool-item-icon-box.notif-box {
+    color: #d97706;
+}
+
+[data-theme="light"] .tool-item-icon-box.sound-box {
+    color: #7c3aed;
+}
+
+/* Bilgi Metinleri */
+.tool-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tool-item-name {
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #f8fafc;
+    line-height: 1.2;
+}
+
+[data-theme="light"] .tool-item-name {
+    color: #0f172a;
+}
+
+.tool-item-desc {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+[data-theme="light"] .tool-item-desc {
+    color: #64748b;
+}
+
+/* Rozetler & Durum Hapları (Pills) */
+.tool-item-pill {
+    padding: 2px 7px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.tool-item-pill.flame-pill {
+    background: rgba(249, 115, 22, 0.2);
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    color: #fdba74;
+}
+
+.tool-item-pill.quest-pill {
+    background: rgba(14, 165, 233, 0.2);
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    color: #7dd3fc;
+}
+
+.tool-item-pill.mistake-pill {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+}
+
+[data-theme="light"] .tool-item-pill.flame-pill {
+    background: #ffedd5;
+    border-color: #fb923c;
+    color: #c2410c;
+}
+
+[data-theme="light"] .tool-item-pill.quest-pill {
+    background: #e0f2fe;
+    border-color: #38bdf8;
+    color: #0369a1;
+}
+
+[data-theme="light"] .tool-item-pill.mistake-pill {
+    background: #fee2e2;
+    border-color: #f87171;
+    color: #b91c1c;
+}
+
+/* Açık/Kapalı Switch Hapı */
+.tool-switch-pill {
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.tool-switch-pill.is-on {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: #4ade80;
+}
+
+.tool-switch-pill.is-off {
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #94a3b8;
+}
+
+[data-theme="light"] .tool-switch-pill.is-on {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #15803d;
+}
+
+[data-theme="light"] .tool-switch-pill.is-off {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #64748b;
+}
+
+@media (max-width: 480px) {
+    .top-app-bar-container {
+        padding: 0 10px;
+        gap: 6px;
+        height: 52px;
+    }
+    .brand-name {
+        font-size: 1.15rem;
+    }
+    .brand-badge {
+        font-size: 0.58rem;
+        padding: 1px 4px;
+    }
+    .app-bar-actions {
+        gap: 5px;
+    }
+    #theme-toggle-button {
+        font-size: 6.8px;
+    }
+    .btn-tools-3d {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 0.74rem;
+        gap: 4px;
+    }
+    .tools-dropdown-panel {
+        width: 260px;
+        right: 0;
     }
 }
