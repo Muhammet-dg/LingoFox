@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" id="themeMetaColor" content="#f5f7fa">
     <script>
         // Set theme immediately to prevent layout / color flash
@@ -29,7 +30,8 @@
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Modular CSS Stylesheets -->
@@ -55,7 +57,8 @@
             <!-- Sol: Logo ve İsim -->
             <div class="brand-group" onclick="backToMainMenu()" role="button" tabindex="0" title="LingoFox Ana Sayfa">
                 <div class="brand-logo-icon">
-                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="fox-logo-svg">
+                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="fox-logo-svg">
                         <path d="M15 15 L45 40 L20 55 Z" fill="url(#foxEarGrad)" />
                         <path d="M85 15 L55 40 L80 55 Z" fill="url(#foxEarGrad)" />
                         <path d="M50 85 L15 50 L85 50 Z" fill="url(#foxFaceGrad)" />
@@ -83,18 +86,25 @@
             <!-- Sağ: Seri, Ses, Tema, İstatistik -->
             <div class="app-bar-actions">
                 <!-- Günlük Pratik/Seri Rozeti -->
-                <button class="streak-badge-btn" id="streakBadgeBtn" onclick="openStreakModal()" title="Günlük Pratik Serisi">
+                <button class="streak-badge-btn" id="streakBadgeBtn" onclick="openStreakModal()"
+                    title="Günlük Pratik Serisi">
                     <span class="streak-flame">🔥</span>
                     <span class="streak-count" id="streakCount">3</span>
                     <span class="streak-lbl">Gün</span>
                 </button>
 
                 <!-- 🔔 Günlük Hatırlatıcı (Her Akşam 20:00) -->
-                <button class="action-toggle notification-toggle-btn" id="notificationToggleBtn" onclick="NotificationService.toggle()" title="Günlük Hatırlatıcı (Her akşam 20:00)" aria-label="Günlük Hatırlatıcı">
-                    <svg id="bellActiveIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                <button class="action-toggle notification-toggle-btn" id="notificationToggleBtn"
+                    onclick="NotificationService.toggle()" title="Günlük Hatırlatıcı (Her akşam 20:00)"
+                    aria-label="Günlük Hatırlatıcı">
+                    <svg id="bellActiveIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
                     </svg>
-                    <svg id="bellInactiveIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg id="bellInactiveIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                     </svg>
@@ -104,7 +114,8 @@
                 <!-- Ses Aç/Kapat Butonu -->
                 <button class="action-toggle" id="soundToggleBtn" title="Ses Aç / Kapat" aria-label="Ses Aç / Kapat">
                     <svg id="soundOnIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                     </svg>
@@ -133,19 +144,22 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                     <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
 
                 <!-- 🎯 Günlük Görevler Butonu (Açılır Modal) -->
-                <button class="action-toggle quest-hub-btn" id="dailyQuestsBtn" onclick="QuestService.openModal()" title="Günlük Görevler & Hedefler" aria-label="Günlük Görevler">
+                <button class="action-toggle quest-hub-btn" id="dailyQuestsBtn" onclick="QuestService.openModal()"
+                    title="Günlük Görevler & Hedefler" aria-label="Günlük Görevler">
                     <span class="quest-btn-icon">🎯</span>
                     <span class="quest-badge-count" id="questBadgeCount">0/3</span>
                 </button>
 
                 <!-- 📓 Hata Defterim Butonu (Minimalist & Rozetli) -->
-                <button class="action-toggle mistake-hub-btn" id="mistakeHubBtn" onclick="openMistakeModal()" title="Hata Defterim" aria-label="Hata Defterim">
+                <button class="action-toggle mistake-hub-btn" id="mistakeHubBtn" onclick="openMistakeModal()"
+                    title="Hata Defterim" aria-label="Hata Defterim">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
@@ -155,7 +169,8 @@
                 </button>
 
                 <!-- Hızlı Bilgi & İstatistik Butonu -->
-                <button class="action-toggle" id="quickInfoBtn" onclick="openStreakModal()" title="Profil & İstatistik" aria-label="Profil & İstatistik">
+                <button class="action-toggle" id="quickInfoBtn" onclick="openStreakModal()" title="Profil & İstatistik"
+                    aria-label="Profil & İstatistik">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -170,14 +185,12 @@
         <!-- MENU VIEW -->
         <div id="menuView" class="view active">
             <!-- Kompakt Karşılama Başlığı -->
-            <div class="menu-hero-compact">
-                <h2 class="hero-headline">Bugün hangi bölümü açmak istersin?</h2>
-                <p class="hero-subtext">CEFR standartlarında 5 ana seviye ve 203 bölüm</p>
-            </div>
+
 
             <!-- Segmented Control (Kategori Sekmeleri) -->
             <div class="tab-segmented-control" role="tablist">
-                <button class="tab-segment-btn active" id="tabBtnLevels" data-tab="tabLevels" role="tab" aria-selected="true">
+                <button class="tab-segment-btn active" id="tabBtnLevels" data-tab="tabLevels" role="tab"
+                    aria-selected="true">
                     <span class="tab-seg-icon">📚</span>
                     <span class="tab-seg-label">Seviyeler</span>
                 </button>
@@ -210,13 +223,16 @@
                             </div>
                             <span class="cat-desc">Temel kelimeler & günlük ifadeler</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 25%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 25%"></div>
+                                </div>
                                 <span class="cat-progress-text">0/61 Bölüm • 902 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
@@ -237,20 +253,24 @@
                             </div>
                             <span class="cat-desc">Günlük konuşma & pratik kalıplar</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 20%"></div>
+                                </div>
                                 <span class="cat-progress-text">0/54 Bölüm • 801 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
                     </button>
 
                     <!-- B1 Level (Popüler) -->
-                    <button class="card category-btn cat-b1 featured-glow" data-cat="b1" onclick="selectCategory('b1', 'B1 Level')">
+                    <button class="card category-btn cat-b1 featured-glow" data-cat="b1"
+                        onclick="selectCategory('b1', 'B1 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
@@ -264,13 +284,16 @@
                             </div>
                             <span class="cat-desc">Orta seviye akıcı kelime dağarcığı</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 20%"></div>
+                                </div>
                                 <span class="cat-progress-text">0/47 Bölüm • 700 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
@@ -291,13 +314,16 @@
                             </div>
                             <span class="cat-desc">Karmaşık konular & iş İngilizcesi</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 15%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 15%"></div>
+                                </div>
                                 <span class="cat-progress-text">0/26 Bölüm • 385 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
@@ -318,13 +344,16 @@
                             </div>
                             <span class="cat-desc">Yetkin, akademik & ileri ifadeler</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 10%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 10%"></div>
+                                </div>
                                 <span class="cat-progress-text">0/15 Bölüm • 216 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
@@ -343,15 +372,18 @@
                                 <div class="word">Oxford 3000</div>
                                 <div class="word">Kütüphane</div>
                             </div>
-                            <span class="cat-desc">3004 CEFR kelimesi & sesli telaffuz</span>
+                            <span class="cat-desc">3004 CEFR kelimesi & telaffuz</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 100%"></div></div>
+                                <div class="cat-progress-bar">
+                                    <div class="cat-progress-fill" style="width: 100%"></div>
+                                </div>
                                 <span class="cat-progress-text">Tüm Seviyeler (A1-C1)</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </div>
@@ -506,7 +538,8 @@
                     <!-- 🦊 FoxMan: Adam Asmaca (Kelime & Harf Tahmini) -->
                     <button class="arcade-card mode-foxman" id="foxManMenuBtn" onclick="openFoxManMode()">
                         <div class="arcade-card-icon">
-                            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg width="28" height="28" viewBox="0 0 100 100" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
                                 <path d="M15 15 L45 40 L20 55 Z" fill="#e05300" />
                                 <path d="M85 15 L55 40 L80 55 Z" fill="#e05300" />
                                 <path d="M50 85 L15 50 L85 50 Z" fill="#ff7a00" />
@@ -631,7 +664,8 @@
                     <div class="flashcard-front">
                         <div class="flashcard-header">
                             <span class="word-type-badge" id="frontWordType">İSİM (NOUN)</span>
-                            <button class="flashcard-speak-btn" id="frontSpeakBtn" title="Telaffuzu Dinle" aria-label="Telaffuzu Dinle">
+                            <button class="flashcard-speak-btn" id="frontSpeakBtn" title="Telaffuzu Dinle"
+                                aria-label="Telaffuzu Dinle">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
                                     stroke-linejoin="round">
@@ -688,7 +722,8 @@
                 </div>
 
                 <h2 class="result-heading" id="resultTitle">Tebrikler!</h2>
-                <p class="result-subheading" id="resultSubtitle">Bölüm testini tamamladın. Performans özetin aşağıda:</p>
+                <p class="result-subheading" id="resultSubtitle">Bölüm testini tamamladın. Performans özetin aşağıda:
+                </p>
 
                 <!-- Yeni Bölüm Kilit Açılma Bildirimi -->
                 <div class="result-unlock-banner" id="resultUnlockBanner" style="display: none;"></div>
@@ -734,7 +769,8 @@
                         </svg>
                         Tekrar Çöz
                     </button>
-                    <button class="btn btn-primary btn-next-stage" id="nextStageBtn" onclick="nextStageQuiz()" style="display: none;">
+                    <button class="btn btn-primary btn-next-stage" id="nextStageBtn" onclick="nextStageQuiz()"
+                        style="display: none;">
                         <span>Sonraki Bölüme Geç</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1046,7 +1082,9 @@
                     <span class="heart-icon">❤️</span>
                 </div>
                 <div class="arcade-stat-pill score-pill" id="typingRushScore">🏆 0</div>
-                <div class="arcade-stat-pill" id="typingRushLevel" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.3);">Lv. 1</div>
+                <div class="arcade-stat-pill" id="typingRushLevel"
+                    style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.3);">
+                    Lv. 1</div>
             </div>
 
             <!-- Oyun Sahnesi (Stage) -->
@@ -1113,7 +1151,8 @@
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
                 </button>
-                <div class="sections-title-area" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="sections-title-area"
+                    style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                     <div class="quiz-title-badge" style="margin-bottom: 0;">
                         <span>🧩</span>
                         <span id="scrambleLevelTag">A1</span>
@@ -1132,7 +1171,8 @@
                 <div class="scramble-prompt-label">Hedef Türkçe Cümle:</div>
                 <div class="scramble-target-tr" id="scrambleTargetTr">Cümle yükleniyor...</div>
                 <button class="sound-play-btn" onclick="scramblePlayAudio()" title="Telaffuz İpucu">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                     </svg>
@@ -1167,7 +1207,8 @@
                 <button class="btn btn-primary" id="scrambleCheckBtn" onclick="checkScrambleAnswer()" disabled>
                     ✓ Kontrol Et
                 </button>
-                <button class="btn btn-primary" id="scrambleNextBtn" onclick="nextScrambleSentence()" style="display: none;">
+                <button class="btn btn-primary" id="scrambleNextBtn" onclick="nextScrambleSentence()"
+                    style="display: none;">
                     Sonraki Cümle ➔
                 </button>
             </div>
@@ -1222,7 +1263,8 @@
             <!-- Sonuç Modalı -->
             <div id="foxManModal" class="arcade-modal-overlay" style="display: none;">
                 <div class="arcade-modal-card">
-                    <div class="arcade-modal-badge" style="background: rgba(249, 115, 22, 0.2); color: #ea580c; font-size: 1.8rem;">
+                    <div class="arcade-modal-badge"
+                        style="background: rgba(249, 115, 22, 0.2); color: #ea580c; font-size: 1.8rem;">
                         🦊
                     </div>
                     <h2 class="arcade-modal-title" id="foxManModalTitle">Tur Bitti!</h2>
@@ -1277,9 +1319,12 @@
                 <div class="calendar-header-bar">
                     <span class="calendar-month-title" id="calendarMonthTitle">Eylül 2026</span>
                     <div class="calendar-nav-buttons">
-                        <button class="cal-today-btn" onclick="StreakModalController.goToToday()" title="Bugüne Git">Bugün</button>
-                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(-1)" title="Önceki Ay" aria-label="Önceki Ay">‹</button>
-                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(1)" title="Sonraki Ay" aria-label="Sonraki Ay">›</button>
+                        <button class="cal-today-btn" onclick="StreakModalController.goToToday()"
+                            title="Bugüne Git">Bugün</button>
+                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(-1)" title="Önceki Ay"
+                            aria-label="Önceki Ay">‹</button>
+                        <button class="cal-nav-btn" onclick="StreakModalController.changeMonth(1)" title="Sonraki Ay"
+                            aria-label="Sonraki Ay">›</button>
                     </div>
                 </div>
 
@@ -1323,7 +1368,8 @@
                     </div>
                 </div>
                 <label class="switch-toggle" title="20:00 Hatırlatıcı">
-                    <input type="checkbox" id="streakModalReminderToggle" onchange="NotificationService.toggleFromCheckbox(this.checked)">
+                    <input type="checkbox" id="streakModalReminderToggle"
+                        onchange="NotificationService.toggleFromCheckbox(this.checked)">
                     <span class="switch-slider"></span>
                 </label>
             </div>
@@ -1335,7 +1381,8 @@
     </div>
 
     <!-- 🎯 GÜNLÜK GÖREVLER MODALI (AÇILIR PENCERE) -->
-    <div id="questsModal" class="quest-modal-backdrop" style="display: none;" onclick="if(event.target === this) QuestService.closeModal()">
+    <div id="questsModal" class="quest-modal-backdrop" style="display: none;"
+        onclick="if(event.target === this) QuestService.closeModal()">
         <div class="quest-modal-card" onclick="event.stopPropagation()">
             <div class="quest-modal-header">
                 <div class="quest-modal-title-wrap">
@@ -1354,7 +1401,8 @@
     </div>
 
     <!-- 📓 MISTAKE HUB MODAL (HATA DEFTERİM - ZORLA GÖSTERİLMEZ) -->
-    <div id="mistakeModal" class="mistake-modal-backdrop" style="display: none;" onclick="if(event.target === this) MistakeService.closeModal()">
+    <div id="mistakeModal" class="mistake-modal-backdrop" style="display: none;"
+        onclick="if(event.target === this) MistakeService.closeModal()">
         <div class="mistake-modal-card" onclick="event.stopPropagation()">
             <div id="mistakeModalContent">
                 <!-- MistakeService.renderModal() tarafından dinamik çizilir -->
