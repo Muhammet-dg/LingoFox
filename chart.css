@@ -1,5 +1,5 @@
 /* ========================================================================= */
-/* --- UIVERSE 3D EXPERIMENT CARD (CHART.CSS - LINGOFOX ENTEGRASYONU) ------ */
+/* --- MODERN 3D TACTILE FROSTED GLASS CARDS (CHART.CSS) ------------------- */
 /* ========================================================================= */
 
 /* Temel Kart Boyutlandırma & Düzen */
@@ -11,12 +11,21 @@
     position: relative;
     display: flex;
     align-items: stretch;
-    border: none;
     cursor: pointer;
     text-align: left;
     outline: none;
     margin: 0;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.25s ease;
+    padding: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    /* Mobil Donanım İvmeli Akıcı Geçişler (duration-150 ease-out) */
+    transform: translateZ(0);
+    will-change: transform, box-shadow;
+    transition: transform 0.15s ease-out,
+                box-shadow 0.15s ease-out,
+                border-color 0.15s ease-out,
+                background 0.15s ease-out;
 }
 
 /* ========================================================================= */
@@ -25,42 +34,50 @@
 
 .card,
 [data-theme="light"] .card {
-    background: rgba(228, 233, 250, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    /* Yarı saydam Frosted Glass Arka Plan & Blur */
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* İnce Highlight ve Kenarlık */
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.85); /* Üst ışık yansıması */
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35); /* Alt sınır */
+    
+    /* 3D Dokunsal Katmanlı Gölgeler */
     box-shadow:
-        inset 0px 42px 30px #2224,
-        inset 0px -42px 30px #fff,
-        1px 1px 2px #fff,
-        -1px -1px 2px #4442;
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9),       /* Üstten vuran hafif parlama */
+        0 1px 2px 0 rgba(15, 23, 42, 0.04),
+        0 8px 18px -2px rgba(15, 23, 42, 0.08);          /* Alt hacim gölgesi */
 }
 
 .card:hover,
 [data-theme="light"] .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.58);
+    border-color: rgba(255, 255, 255, 0.75);
+    border-top-color: #ffffff;
     box-shadow:
-        inset 0px 42px 30px #2224,
-        inset 0px -42px 30px #fff,
-        0 10px 24px -4px rgba(0, 0, 0, 0.22),
-        1px 1px 2px #fff,
-        -1px -1px 2px #4442;
+        inset 0 1px 0 0 #ffffff,
+        0 3px 6px 0 rgba(15, 23, 42, 0.05),
+        0 12px 24px -4px rgba(15, 23, 42, 0.12);
 }
 
 .card:active,
 [data-theme="light"] .card:active {
-    transform: translateY(1px);
+    transform: translateY(2px) scale(0.985);
+    background: rgba(255, 255, 255, 0.40);
     box-shadow:
-        inset 0px 48px 36px #2225,
-        inset 0px -36px 28px rgba(255, 255, 255, 0.8),
-        0 2px 6px rgba(0, 0, 0, 0.2);
+        inset 0 2px 4px 0 rgba(15, 23, 42, 0.12),        /* Basıldığında iç çöküş */
+        0 1px 2px 0 rgba(15, 23, 42, 0.05);             /* Azalan alt gölge */
+    transition-duration: 0.08s;
 }
 
 /* Gündüz Modu Tipografi & Renkler */
 .card .word,
 [data-theme="light"] .card .word {
     color: #0f172a;
-    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .card .cat-desc,
@@ -75,18 +92,18 @@
 
 .card .cat-progress-bar,
 [data-theme="light"] .card .cat-progress-bar {
-    background: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.08);
 }
 
 .card .cat-badge-mini,
 [data-theme="light"] .card .cat-badge-mini {
-    background: rgba(0, 0, 0, 0.07);
+    background: rgba(0, 0, 0, 0.06);
     color: #334155;
 }
 
 .card .cat-arrow,
 [data-theme="light"] .card .cat-arrow {
-    color: #475569;
+    color: #64748b;
 }
 
 .card:hover .cat-arrow,
@@ -96,17 +113,18 @@
 
 .card::after,
 [data-theme="light"] .card::after {
-    color: #1e293b;
+    color: var(--accent-color, #3b82f6);
     opacity: 0.06;
 }
 
 .card.featured-glow,
 [data-theme="light"] .card.featured-glow {
+    border-color: rgba(16, 185, 129, 0.5);
     box-shadow:
-        inset 0px 42px 30px #2224,
-        inset 0px -42px 30px #fff,
-        0 8px 20px -4px rgba(16, 185, 129, 0.35),
-        0 0 0 2px rgba(16, 185, 129, 0.45);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+        0 2px 4px 0 rgba(16, 185, 129, 0.1),
+        0 8px 18px -2px rgba(16, 185, 129, 0.2),
+        0 0 12px -2px rgba(16, 185, 129, 0.35);
 }
 
 /* ========================================================================= */
@@ -114,43 +132,49 @@
 /* ========================================================================= */
 
 [data-theme="dark"] .card {
-    background: linear-gradient(155deg, rgba(24, 28, 62, 0.82) 0%, rgba(9, 12, 32, 0.92) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    /* Yarı saydam Frosted Glass (bg-slate-900/40) & Blur */
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* İnce Highlight ve Kenarlık */
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid rgba(255, 255, 255, 0.16); /* border-t-white/16 highlight */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);    /* border-b-black/35 */
+    
+    /* 3D Dokunsal Katmanlı Gölgeler */
     box-shadow:
-        inset 0px 36px 30px rgba(0, 0, 0, 0.55),
-        inset 0px -36px 30px rgba(255, 255, 255, 0.05),
-        0 6px 20px rgba(0, 0, 0, 0.4),
-        1px 1px 2px rgba(255, 255, 255, 0.08),
-        -1px -1px 2px rgba(0, 0, 0, 0.6);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),       /* Üstten vuran hafif parlama */
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),            /* Alt iç gölge */
+        0 2px 4px 0 rgba(0, 0, 0, 0.20),                 /* Zemin gölgesi */
+        0 8px 20px -2px rgba(0, 0, 0, 0.35);             /* Hacim/kalınlık hissi veren alt gölge */
 }
 
 [data-theme="dark"] .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.18);
-    border-top-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+    background: rgba(20, 30, 55, 0.52);
+    border-color: rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.28);
     box-shadow:
-        inset 0px 36px 30px rgba(0, 0, 0, 0.45),
-        inset 0px -36px 30px rgba(255, 255, 255, 0.09),
-        0 12px 28px -4px rgba(0, 0, 0, 0.6),
-        0 0 16px var(--accent-glow, transparent),
-        1px 1px 2px rgba(255, 255, 255, 0.12);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 4px 8px 0 rgba(0, 0, 0, 0.25),
+        0 14px 28px -4px rgba(0, 0, 0, 0.45),
+        0 0 14px var(--accent-glow, transparent);
 }
 
 [data-theme="dark"] .card:active {
-    transform: translateY(1px);
+    transform: translateY(2px) scale(0.985);
+    background: rgba(10, 16, 32, 0.48);
     box-shadow:
-        inset 0px 42px 34px rgba(0, 0, 0, 0.75),
-        inset 0px -30px 24px rgba(255, 255, 255, 0.04),
-        0 2px 8px rgba(0, 0, 0, 0.4);
+        inset 0 2px 4px 0 rgba(0, 0, 0, 0.50),           /* Basıldığında iç çöküş */
+        0 1px 2px 0 rgba(0, 0, 0, 0.25);                /* Azalan alt gölge */
+    transition-duration: 0.08s;
 }
 
 /* Gece Modu Tipografi & Renkler */
 [data-theme="dark"] .card .word {
     color: #f8fafc;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme="dark"] .card .cat-desc {
@@ -162,11 +186,11 @@
 }
 
 [data-theme="dark"] .card .cat-progress-bar {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="dark"] .card .cat-badge-mini {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.07);
     color: #e2e8f0;
 }
 
@@ -180,24 +204,34 @@
 
 [data-theme="dark"] .card::after {
     color: var(--accent-color, #38bdf8);
-    opacity: 0.09;
+    opacity: 0.08;
 }
 
 [data-theme="dark"] .card.featured-glow {
-    border-color: rgba(16, 185, 129, 0.45);
+    border-color: rgba(16, 185, 129, 0.4);
     box-shadow:
-        inset 0px 36px 30px rgba(0, 0, 0, 0.55),
-        inset 0px -36px 30px rgba(16, 185, 129, 0.16),
-        0 8px 24px -4px rgba(16, 185, 129, 0.35),
-        0 0 0 2px rgba(16, 185, 129, 0.45);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 12px 0 rgba(16, 185, 129, 0.12),
+        0 2px 4px 0 rgba(0, 0, 0, 0.2),
+        0 8px 20px -2px rgba(0, 0, 0, 0.35),
+        0 0 16px -2px rgba(16, 185, 129, 0.3);
 }
 
 [data-theme="dark"] .card.featured-glow:hover {
     box-shadow:
-        inset 0px 36px 30px rgba(0, 0, 0, 0.45),
-        inset 0px -36px 30px rgba(16, 185, 129, 0.25),
-        0 14px 30px -4px rgba(16, 185, 129, 0.45),
-        0 0 0 2px rgba(16, 185, 129, 0.65);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 0 16px 0 rgba(16, 185, 129, 0.18),
+        0 4px 8px 0 rgba(0, 0, 0, 0.25),
+        0 14px 28px -4px rgba(0, 0, 0, 0.45),
+        0 0 22px -2px rgba(16, 185, 129, 0.45);
+}
+
+[data-theme="dark"] .card.featured-glow:active {
+    transform: translateY(2px) scale(0.985);
+    box-shadow:
+        inset 0 2px 4px 0 rgba(0, 0, 0, 0.50),
+        0 1px 2px 0 rgba(0, 0, 0, 0.25),
+        0 0 10px rgba(16, 185, 129, 0.3);
 }
 
 /* ========================================================================= */
@@ -211,6 +245,12 @@
     flex-shrink: 0;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
+    box-shadow: 0 0 10px var(--accent-color, #3b82f6);
+    transition: width 0.15s ease-out;
+}
+
+.card:hover .cat-indicator {
+    width: 5px;
 }
 
 /* Kart İçi Soluk Filigran */
@@ -220,13 +260,13 @@
     right: 8px;
     bottom: -6px;
     font-family: var(--font-heading, "Outfit", sans-serif);
-    font-size: 2.9rem;
+    font-size: 2.8rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.04em;
     text-transform: uppercase;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .card:hover::after {
@@ -234,32 +274,33 @@
     transform: translateY(-2px);
 }
 
-/* Kart İçi Yatay Ticker Animasyonu */
+/* Kart Başlık Alanı (Sürekli çalışan pil tüketen animasyon kaldırıldı, net ve akıcı) */
 .card .content {
     position: relative;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    width: 300%;
+    width: 100%;
     height: auto;
-    min-height: 26px;
-    transform: translateX(0%);
-    animation: anim 6s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    pointer-events: none;
+    min-height: 24px;
     margin: 4px 0 2px;
+    pointer-events: none;
 }
 
 .card .word {
-    width: 33.333%;
+    width: 100%;
     text-align: left;
     font-family: var(--font-heading, "Outfit", sans-serif);
-    font-size: clamp(0.94rem, 3.8vw, 1.1rem);
+    font-size: clamp(0.96rem, 3.8vw, 1.12rem);
     font-weight: 800;
     letter-spacing: -0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding-right: 6px;
+}
+
+/* Tekrarlanan kelime bloklarını gizle, sadece ilk ana başlığı göster */
+.card .content .word:not(:first-child) {
+    display: none;
 }
 
 /* Card Content Typography & Spacing (Dikey Ferah Alan) */
@@ -332,40 +373,14 @@
 }
 
 .card .cat-arrow {
-    opacity: 0.7;
+    opacity: 0.65;
     align-self: center;
-    margin-right: 8px;
+    margin-right: 10px;
     flex-shrink: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    transition: transform 0.15s ease-out, opacity 0.15s ease-out, color 0.15s ease-out;
 }
 
 .card:hover .cat-arrow {
     transform: translateX(3px);
     opacity: 1;
-}
-
-@keyframes anim {
-    0% {
-        transform: translateX(0%);
-    }
-
-    20% {
-        transform: translateX(0%);
-    }
-
-    30% {
-        transform: translateX(-33.33%);
-    }
-
-    70% {
-        transform: translateX(-33.33%);
-    }
-
-    80% {
-        transform: translateX(-66.66%);
-    }
-
-    100% {
-        transform: translateX(-66.66%);
-    }
 }
