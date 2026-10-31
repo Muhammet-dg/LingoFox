@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/practice-modes.css">
     <link rel="stylesheet" href="css/arcade-games.css">
+    <link rel="stylesheet" href="chart.css">
 </head>
 
 <body>
@@ -195,18 +196,22 @@
                 <!-- Kompakt Seviye Kartları Grid'i -->
                 <div class="category-grid" id="categoryGrid">
                     <!-- A1 Level -->
-                    <button class="category-btn cat-a1" data-cat="a1" onclick="selectCategory('a1', 'A1 Level')">
+                    <button class="card category-btn cat-a1" data-cat="a1" onclick="selectCategory('a1', 'A1 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
                                 <span class="cat-level-pill">A1</span>
                                 <span class="cat-badge-mini">Başlangıç</span>
                             </div>
-                            <span class="cat-title">A1 Level</span>
+                            <div class="content">
+                                <div class="word">A1 Level</div>
+                                <div class="word">902 Kelime</div>
+                                <div class="word">A1 Level</div>
+                            </div>
                             <span class="cat-desc">Temel kelimeler & günlük ifadeler</span>
                             <div class="cat-progress-wrap">
                                 <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 25%"></div></div>
-                                <span class="cat-progress-text">15 Kelime</span>
+                                <span class="cat-progress-text">0/61 Bölüm • 902 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
@@ -218,18 +223,22 @@
                     </button>
 
                     <!-- A2 Level -->
-                    <button class="category-btn cat-a2" data-cat="a2" onclick="selectCategory('a2', 'A2 Level')">
+                    <button class="card category-btn cat-a2" data-cat="a2" onclick="selectCategory('a2', 'A2 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
                                 <span class="cat-level-pill">A2</span>
                                 <span class="cat-badge-mini">Temel</span>
                             </div>
-                            <span class="cat-title">A2 Level</span>
+                            <div class="content">
+                                <div class="word">A2 Level</div>
+                                <div class="word">801 Kelime</div>
+                                <div class="word">A2 Level</div>
+                            </div>
                             <span class="cat-desc">Günlük konuşma & pratik kalıplar</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 40%"></div></div>
-                                <span class="cat-progress-text">15 Kelime</span>
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
+                                <span class="cat-progress-text">0/54 Bölüm • 801 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
@@ -241,18 +250,22 @@
                     </button>
 
                     <!-- B1 Level (Popüler) -->
-                    <button class="category-btn cat-b1 featured-glow" data-cat="b1" onclick="selectCategory('b1', 'B1 Level')">
+                    <button class="card category-btn cat-b1 featured-glow" data-cat="b1" onclick="selectCategory('b1', 'B1 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
                                 <span class="cat-level-pill">B1</span>
                                 <span class="cat-badge-mini">Popüler</span>
                             </div>
-                            <span class="cat-title">B1 Level</span>
+                            <div class="content">
+                                <div class="word">B1 Level</div>
+                                <div class="word">700 Kelime</div>
+                                <div class="word">B1 Level</div>
+                            </div>
                             <span class="cat-desc">Orta seviye akıcı kelime dağarcığı</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 60%"></div></div>
-                                <span class="cat-progress-text">15 Kelime</span>
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
+                                <span class="cat-progress-text">0/47 Bölüm • 700 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
@@ -264,18 +277,22 @@
                     </button>
 
                     <!-- B2 Level -->
-                    <button class="category-btn cat-b2" data-cat="b2" onclick="selectCategory('b2', 'B2 Level')">
+                    <button class="card category-btn cat-b2" data-cat="b2" onclick="selectCategory('b2', 'B2 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
                                 <span class="cat-level-pill">B2</span>
                                 <span class="cat-badge-mini">İleri Orta</span>
                             </div>
-                            <span class="cat-title">B2 Level</span>
+                            <div class="content">
+                                <div class="word">B2 Level</div>
+                                <div class="word">385 Kelime</div>
+                                <div class="word">B2 Level</div>
+                            </div>
                             <span class="cat-desc">Karmaşık konular & iş İngilizcesi</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 20%"></div></div>
-                                <span class="cat-progress-text">15 Kelime</span>
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 15%"></div></div>
+                                <span class="cat-progress-text">0/26 Bölüm • 385 Kelime</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
@@ -287,18 +304,49 @@
                     </button>
 
                     <!-- C1 Level -->
-                    <button class="category-btn cat-c1" data-cat="c1" onclick="selectCategory('c1', 'C1 Level')">
+                    <button class="card category-btn cat-c1" data-cat="c1" onclick="selectCategory('c1', 'C1 Level')">
                         <div class="cat-indicator"></div>
                         <div class="cat-content">
                             <div class="cat-top">
                                 <span class="cat-level-pill">C1</span>
                                 <span class="cat-badge-mini">Akademik</span>
                             </div>
-                            <span class="cat-title">C1 Level</span>
+                            <div class="content">
+                                <div class="word">C1 Level</div>
+                                <div class="word">216 Kelime</div>
+                                <div class="word">C1 Level</div>
+                            </div>
                             <span class="cat-desc">Yetkin, akademik & ileri ifadeler</span>
                             <div class="cat-progress-wrap">
-                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 15%"></div></div>
-                                <span class="cat-progress-text">216 Kelime</span>
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 10%"></div></div>
+                                <span class="cat-progress-text">0/15 Bölüm • 216 Kelime</span>
+                            </div>
+                        </div>
+                        <div class="cat-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- Kelime Kütüphanesi (C1 ile Yanyana) -->
+                    <button class="card category-btn cat-dict dictionary-menu-btn" id="dictMenuBtn" data-cat="dict" onclick="openDictionary()">
+                        <div class="cat-indicator"></div>
+                        <div class="cat-content">
+                            <div class="cat-top">
+                                <span class="cat-level-pill">SÖZLÜK</span>
+                                <span class="cat-badge-mini">3004 Kelime</span>
+                            </div>
+                            <div class="content">
+                                <div class="word">Kütüphane</div>
+                                <div class="word">Oxford 3000</div>
+                                <div class="word">Kütüphane</div>
+                            </div>
+                            <span class="cat-desc">3004 CEFR kelimesi & sesli telaffuz</span>
+                            <div class="cat-progress-wrap">
+                                <div class="cat-progress-bar"><div class="cat-progress-fill" style="width: 100%"></div></div>
+                                <span class="cat-progress-text">Tüm Seviyeler (A1-C1)</span>
                             </div>
                         </div>
                         <div class="cat-arrow">
@@ -309,28 +357,6 @@
                         </div>
                     </button>
                 </div>
-
-                <!-- Vocabulary Library Butonu -->
-                <button class="dictionary-menu-btn" id="dictMenuBtn">
-                    <div class="dict-btn-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            <line x1="9" y1="7" x2="15" y2="7"></line>
-                            <line x1="9" y1="11" x2="15" y2="11"></line>
-                        </svg>
-                    </div>
-                    <div class="dict-btn-info">
-                        <span class="dict-btn-title">Kelime Kütüphanesi</span>
-                        <span class="dict-btn-desc">3004 CEFR kelimesi, anlamları ve sesli telaffuzları</span>
-                    </div>
-                    <div class="dict-btn-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </div>
-                </button>
 
                 <!-- Parallax Starfield Animation (From Uiverse.io by jaykdoe) -->
                 <div class="container menu-ambient-scene" id="starfieldContainer">

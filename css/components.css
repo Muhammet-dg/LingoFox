@@ -548,9 +548,10 @@
     margin-bottom: 12px;
 }
 
-/* 5. Kart (C1 Level) her zaman iki kolonu da kaplayarak ızgarayı simetrik ve dengeli tamamlasın */
-.category-btn:nth-child(5) {
-    grid-column: 1 / -1;
+/* 6'lı Simetrik Izgara: A1-A2, B1-B2, C1-Kütüphane her biri bir sütun kaplar */
+.category-btn:nth-child(5),
+.category-btn:nth-child(6) {
+    grid-column: span 1;
 }
 
 .category-btn {
@@ -3393,15 +3394,28 @@
     z-index: 1;
 }
 
-/* Bir tık daha küçük kartlar */
+/* Kartların boyunu aşağı doğru büyütme & Uiverse chart.css entegrasyonu */
 .category-grid {
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 9px;
+    margin-bottom: 10px;
 }
 
 .category-btn {
-    min-height: 60px;
-    border-radius: 13px;
+    min-height: 118px;
+    border-radius: 20px;
+}
+
+.cat-dict {
+    --accent-color: #a855f7;
+    --accent-color-rgb: 168, 85, 247;
+    --badge-bg: #f5f3ff;
+}
+
+[data-theme="dark"] .cat-dict {
+    --accent-color: #c084fc;
+    --accent-color-rgb: 192, 132, 252;
+    --badge-bg: rgba(192, 132, 252, 0.14);
+    --accent-glow: rgba(192, 132, 252, 0.2);
 }
 
 .cat-content {
