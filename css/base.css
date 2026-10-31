@@ -2,17 +2,17 @@
 /* --- BASE STYLES & MODERN EDTECH DESIGN SYSTEM --- */
 /* ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* Google Fonts are preloaded in index.html to avoid CSS blocking waterfall */
 
 /* ========================================================================= */
 /* --- GLOBAL MODERN SCROLLBAR (ÇİRKİN BEYAZ SCROLLBAR'I YOK ETME) --- */
 /* ========================================================================= */
-* {
+:root {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
-[data-theme="light"] * {
+:root[data-theme="light"] {
     scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
 }
 
@@ -683,6 +683,10 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    contain: strict;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .grain-gradient-bg .grain-svg {
@@ -715,9 +719,9 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 
 .grain-noise-rect,
 [data-theme="light"] .grain-noise-rect {
-    opacity: 0.62;
-    mix-blend-mode: soft-light;
-    fill: transparent;
+    opacity: 0.38;
+    mix-blend-mode: overlay;
+    fill: url(#creaticaGrainPattern);
 }
 
 /* GECE MODU (DARK / NIGHT) */
@@ -738,7 +742,7 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 }
 
 [data-theme="dark"] .grain-noise-rect {
-    opacity: 0.50;
+    opacity: 0.28;
     mix-blend-mode: overlay;
-    fill: transparent;
+    fill: url(#creaticaGrainPattern);
 }

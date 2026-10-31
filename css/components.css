@@ -258,6 +258,7 @@
     display: block;
     border-radius: 9999px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    contain: layout paint;
 }
 
 [data-theme="dark"] #theme-toggle-button svg {
@@ -273,16 +274,21 @@
     pointer-events: none;
 }
 
-#container,
-#patches,
-#stars,
-#button,
-#sun,
-#moon,
-#cloud {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.25s;
+#theme-toggle-button #container {
+    transition: fill 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#theme-toggle-button #button {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+#theme-toggle-button #sun,
+#theme-toggle-button #moon,
+#theme-toggle-button #cloud,
+#theme-toggle-button #stars {
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
 }
 
 /* night sky background */
@@ -296,7 +302,7 @@
 }
 
 /* show/hide sun and moon based on checkbox state */
-#sun {
+#theme-toggle-button #sun {
     opacity: 1;
 }
 
@@ -304,7 +310,7 @@
     opacity: 0;
 }
 
-#moon {
+#theme-toggle-button #moon {
     opacity: 0;
 }
 
@@ -313,7 +319,7 @@
 }
 
 /* show or hide background items on checkbox state */
-#cloud {
+#theme-toggle-button #cloud {
     opacity: 1;
 }
 
@@ -321,7 +327,7 @@
     opacity: 0;
 }
 
-#stars {
+#theme-toggle-button #stars {
     opacity: 0;
 }
 

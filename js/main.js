@@ -220,7 +220,7 @@ function updateThemeMetaColor(theme) {
 
 function updateThemeIcons(theme) {
     const toggle = document.getElementById("toggle");
-    if (toggle) {
+    if (toggle && toggle.checked !== (theme === "dark")) {
         toggle.checked = (theme === "dark");
     }
 }
@@ -590,14 +590,22 @@ window.addEventListener("DOMContentLoaded", () => {
     updateThemeIcons(currentTheme);
 
     if (themeToggle) {
+        let isToggling = false;
         themeToggle.addEventListener("change", () => {
+            if (isToggling) return;
+            isToggling = true;
             playSound("click");
             const newTheme = themeToggle.checked ? "dark" : "light";
 
-            document.documentElement.setAttribute("data-theme", newTheme);
-            localStorage.setItem("theme", newTheme);
-            updateThemeIcons(newTheme);
-            updateThemeMetaColor(newTheme);
+            requestAnimationFrame(() => {
+                document.documentElement.setAttribute("data-theme", newTheme);
+                localStorage.setItem("theme", newTheme);
+                updateThemeIcons(newTheme);
+                updateThemeMetaColor(newTheme);
+                setTimeout(() => {
+                    isToggling = false;
+                }, 100);
+            });
         });
     }
 
