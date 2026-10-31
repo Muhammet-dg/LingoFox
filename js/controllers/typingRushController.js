@@ -1,14 +1,14 @@
 // =========================================================================
-// --- TYPING RUSH ARCADE CONTROLLER (DÜŞEN KELİMELER) ---
+// --- TYPING RUSH ARCADE CONTROLLER (DÜŞEN KELİMELER - İNGİLİZCE YAZMA MODU) ---
 // =========================================================================
 
 // Zorluk Kademeleri ve Hız/Aralık Yapılandırması:
 const TYPING_RUSH_DIFFICULTY = {
-    1: { name: "A1 Başlangıç", baseSpeed: 0.65, spawnIntervalMs: 3000 },
-    2: { name: "A2 Kolay", baseSpeed: 0.85, spawnIntervalMs: 2600 },
-    3: { name: "B1 Orta", baseSpeed: 1.05, spawnIntervalMs: 2200 },
-    4: { name: "B2 İleri", baseSpeed: 1.25, spawnIntervalMs: 1850 },
-    5: { name: "C1 Usta", baseSpeed: 1.45, spawnIntervalMs: 1550 }
+    1: { name: "3-4 Harf (Çok Kolay)", baseSpeed: 0.65, spawnIntervalMs: 3000 },
+    2: { name: "5 Harf (Kolay)", baseSpeed: 0.85, spawnIntervalMs: 2600 },
+    3: { name: "6-7 Harf (Orta)", baseSpeed: 1.05, spawnIntervalMs: 2200 },
+    4: { name: "8-9 Harf (İleri)", baseSpeed: 1.25, spawnIntervalMs: 1850 },
+    5: { name: "10+ Harf (Usta)", baseSpeed: 1.45, spawnIntervalMs: 1550 }
 };
 
 const typingRushState = {
@@ -30,64 +30,17 @@ const typingRushState = {
 };
 
 /**
- * Türkçe Karakterleri ve Noktalamaları Esneterek Normalize Eder
- */
-function normalizeTurkish(str) {
-    if (!str) return "";
-    return str
-        .replace(/İ/g, "i")
-        .replace(/I/g, "i")
-        .replace(/ı/g, "i")
-        .toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/ğ/g, "g")
-        .replace(/ü/g, "u")
-        .replace(/ş/g, "s")
-        .replace(/ö/g, "o")
-        .replace(/ç/g, "c")
-        .replace(/['".,!?:;\-_()]/g, "")
-        .trim();
-}
-
-/**
- * Kullanıcı girdisi ile kelimenin Türkçe karşılıklarını karşılaştırır
- */
-function isTurkishTranslationMatch(userInput, targetTurkish) {
-    const normInput = normalizeTurkish(userInput);
-    if (!normInput) return false;
-
-    // Parantez içindeki açıklamaları temizle (örn: "Gitmek (bir yere)")
-    const cleanTarget = targetTurkish.replace(/\([^)]*\)/g, "").trim();
-    const rawParts = cleanTarget.split(/[/,]/).map(v => v.trim()).filter(Boolean);
-    const variations = rawParts.map(v => normalizeTurkish(v));
-
-    // Tam eşleşme veya alternatiflerden birinin eşleşmesi
-    if (variations.includes(normInput)) return true;
-
-    // Tam orijinal çevirinin normalize haliyle eşleşmesi
-    if (normalizeTurkish(targetTurkish) === normInput) return true;
-
-    // Fiil kökü esnekliği: "gitmek" için "git", "yapmak" için "yap" da kabul edilir
-    for (const v of variations) {
-        if (v.endsWith("mek") && v.slice(0, -3) === normInput) return true;
-        if (v.endsWith("mak") && v.slice(0, -3) === normInput) return true;
-    }
-
-    return false;
-}
-
-/**
- * 3000 Kelimelik Oxford CEFR veritabanını 5 zorluk kademesine (Tier) ayırır:
- * Tier 1: A1 Seviyesi (Başlangıç - Kısa ve kolay kelimeler)
- * Tier 2: A2 Seviyesi (Kolay)
- * Tier 3: B1 Seviyesi (Orta)
- * Tier 4: B2 Seviyesi (İleri)
- * Tier 5: C1 Seviyesi (Usta / Zor)
+ * 3000 Kelimelik Oxford CEFR veritabanını kelime uzunluğuna ve yazım zorluğuna göre 5 kademeye (Tier) ayırır:
+ * Tier 1: 3-4 Harfli kelimeler (Çok Kolay - 3 harfliler en başta gelir: cat, dog, sun, car, run, eye, etc.)
+ * Tier 2: 5 Harfli kelimeler (Kolay: apple, table, green, water, house, etc.)
+ * Tier 3: 6-7 Harfli kelimeler (Orta: animal, doctor, friend, summer, family, etc.)
+ * Tier 4: 8-9 Harfli kelimeler (İleri: building, hospital, language, question, etc.)
+ * Tier 5: 10+ Harfli kelimeler (Usta: difference, technology, celebration, understand, etc.)
  */
 function prepareTieredPools() {
     const tiers = { 1: [], 2: [], 3: [], 4: [], 5: [] };
-    const a1Short = [];
-    const a1Rest = [];
+    const tier1_3chars = [];
+    const tier1_4chars = [];
     const seen = new Set();
 
     let rawList = [];
@@ -108,28 +61,38 @@ function prepareTieredPools() {
 
     rawList.forEach(item => {
         if (!item || !item.word || !item.meaning) return;
-        const en = item.word.replace(/\([^)]*\)/g, '').split(',')[0].trim();
-        const tr = item.meaning.replace(/\([^)]*\)/g, '').trim();
-        const level = (item.level || 'A1').toUpperCase();
+        // Sadece temiz tek kelimelik İngilizce kelimeleri al (boşluk veya özel sembol içermeyen)
+        const cleanWord = item.word.replace(/\([^)]*\)/g, '').split(/[,/]/)[0].trim();
+        if (!/^[a-zA-Z]+$/.test(cleanWord)) return;
 
-        if (!en || !tr || en.length < 2 || en.length > 20) return;
-        const key = en.toLowerCase();
-        if (seen.has(key)) return;
-        seen.add(key);
+        const en = cleanWord.toLowerCase();
+        if (en.length < 3 || en.length > 20) return;
+        if (seen.has(en)) return;
+        seen.add(en);
 
-        if (level === 'A1') {
-            if (en.length <= 5) a1Short.push({ en, tr, tier: 1 });
-            else a1Rest.push({ en, tr, tier: 1 });
-        } else if (level === 'A2') {
-            tiers[2].push({ en, tr, tier: 2 });
-        } else if (level === 'B1') {
-            tiers[3].push({ en, tr, tier: 3 });
-        } else if (level === 'B2') {
-            tiers[4].push({ en, tr, tier: 4 });
-        } else if (level === 'C1') {
-            tiers[5].push({ en, tr, tier: 5 });
-        } else {
-            tiers[2].push({ en, tr, tier: 2 });
+        // Türkçe anlamı temiz ve kısa hazırla
+        const tr = item.meaning.replace(/\([^)]*\)/g, '').split(/[,/]/)[0].trim();
+        const wordObj = { en, tr };
+
+        const len = en.length;
+        if (len === 3) {
+            wordObj.tier = 1;
+            tier1_3chars.push(wordObj);
+        } else if (len === 4) {
+            wordObj.tier = 1;
+            tier1_4chars.push(wordObj);
+        } else if (len === 5) {
+            wordObj.tier = 2;
+            tiers[2].push(wordObj);
+        } else if (len >= 6 && len <= 7) {
+            wordObj.tier = 3;
+            tiers[3].push(wordObj);
+        } else if (len >= 8 && len <= 9) {
+            wordObj.tier = 4;
+            tiers[4].push(wordObj);
+        } else if (len >= 10) {
+            wordObj.tier = 5;
+            tiers[5].push(wordObj);
         }
     });
 
@@ -141,10 +104,10 @@ function prepareTieredPools() {
         return arr;
     };
 
-    // Tier 1 için: Önce kısa 3-5 harfli A1 kelimeleri, ardından diğer A1 kelimeleri gelsin
-    shuffle(a1Short);
-    shuffle(a1Rest);
-    tiers[1] = [...a1Short, ...a1Rest];
+    // Tier 1 için: Oyuncunun ilk karşılaştığı kelimeler 3 harfli çok kolay kelimeler olsun, ardından 4 harfliler gelsin
+    shuffle(tier1_3chars);
+    shuffle(tier1_4chars);
+    tiers[1] = [...tier1_3chars, ...tier1_4chars];
 
     shuffle(tiers[2]);
     shuffle(tiers[3]);
@@ -156,25 +119,25 @@ function prepareTieredPools() {
 }
 
 /**
- * Mevcut seviyeye göre uygun kademeden kelime seçer
+ * Mevcut seviyeye göre uygun kademeden kelime seçer (Kolaydan Zora Kademeli)
  */
 function getNextWordForCurrentLevel() {
     const lvl = typingRushState.level;
     let chosenTier = 1;
 
-    // Seviyeye göre kademe dağılımı (Kolaydan zora yumuşak geçiş)
+    // Seviyeye göre zorluk kademesi (Kolaydan zora yumuşak ve dengeli geçiş)
     const roll = Math.random();
     if (lvl === 1) {
-        chosenTier = 1; // 1. Seviye: %100 çok kolay A1 kelimeler
+        chosenTier = 1; // 1. Seviye: %100 3-4 harfli kolay kelimeler
     } else if (lvl === 2) {
-        chosenTier = roll < 0.75 ? 2 : 1; // 2. Seviye: %75 Tier 2, %25 Tier 1
+        chosenTier = roll < 0.80 ? 2 : 1; // 2. Seviye: %80 5 harfli, %20 3-4 harfli
     } else if (lvl === 3) {
-        chosenTier = roll < 0.70 ? 3 : (roll < 0.90 ? 2 : 1);
+        chosenTier = roll < 0.75 ? 3 : (roll < 0.95 ? 2 : 1); // 3. Seviye: %75 6-7 harfli, %20 5 harfli, %5 3-4 harfli
     } else if (lvl === 4) {
-        chosenTier = roll < 0.70 ? 4 : (roll < 0.90 ? 3 : 2);
+        chosenTier = roll < 0.75 ? 4 : (roll < 0.95 ? 3 : 2); // 4. Seviye: %75 8-9 harfli, %20 6-7 harfli, %5 5 harfli
     } else {
         // Seviye 5 ve üzeri
-        chosenTier = roll < 0.65 ? 5 : (roll < 0.90 ? 4 : 3);
+        chosenTier = roll < 0.75 ? 5 : (roll < 0.95 ? 4 : 3); // 5. Seviye: %75 10+ harfli, %20 8-9 harfli, %5 6-7 harfli
     }
 
     let pool = typingRushState.tiers[chosenTier];
@@ -188,8 +151,11 @@ function getNextWordForCurrentLevel() {
         }
     }
 
+    if (!pool || pool.length === 0) return null;
+
     let idx = typingRushState.tierIndices[chosenTier];
     if (idx >= pool.length) {
+        // Havuz bittiğinde yeniden karıştır
         for (let i = pool.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -303,20 +269,20 @@ function spawnFallingWord() {
     const item = getNextWordForCurrentLevel();
     if (!item) return;
 
-    // Yatay eksende güvenli aralık (%23 ile %77 arası), ekran kenarlarına taşmayı önler
-    const randomXPercent = Math.floor(Math.random() * 54) + 23;
+    // Yatay eksende güvenli aralık (%20 ile %80 arası), ekran kenarlarına taşmayı önler
+    const randomXPercent = Math.floor(Math.random() * 60) + 20;
 
-    // DOM Elementi oluştur
+    // DOM Elementi oluştur: İngilizce kelime üstte büyük ve belirgin, Türkçe anlamı altta ipucu olarak
     const wordEl = document.createElement("div");
     wordEl.className = `falling-word tier-${item.tier || 1}`;
-    wordEl.innerText = item.en;
+    wordEl.innerHTML = `<span class="fw-text">${item.en.toUpperCase()}</span><span class="fw-hint">${item.tr}</span>`;
     wordEl.style.left = `${randomXPercent}%`;
-    wordEl.style.transform = `translate3d(-50%, -30px, 0)`;
+    wordEl.style.transform = `translate3d(-50%, -35px, 0)`;
 
     stage.appendChild(wordEl);
 
     // Hıza hafif rastlantısallık kat
-    const randomSpeedVariation = (Math.random() * 0.2) - 0.1;
+    const randomSpeedVariation = (Math.random() * 0.16) - 0.08;
     const wordSpeed = Math.max(0.5, typingRushState.baseSpeed + randomSpeedVariation);
 
     typingRushState.fallingWords.push({
@@ -324,7 +290,7 @@ function spawnFallingWord() {
         en: item.en,
         tr: item.tr,
         tier: item.tier || 1,
-        y: -30,
+        y: -35,
         speed: wordSpeed,
         element: wordEl
     });
@@ -350,8 +316,7 @@ function typingRushGameLoop(currentTime) {
         rescaleFallingWords(stageHeight);
     }
 
-    // Klavye açıkken ekran boyutu daraldığında (örn: 220px), düşüş hızını sahne yüksekliğine oranla (heightScale) ayarla
-    // Böylece mobil ekranda kelime anında yere düşmez, oyuncuya masaüstü ile eşit tepki süresi (saniye) tanınır!
+    // Klavye açıkken ekran boyutu daraldığında, düşüş hızını sahne yüksekliğine oranla ayarla
     const heightScale = Math.max(0.60, Math.min(1.15, stageHeight / 480));
     const dangerLimit = stageHeight - 44; // Taban lazer tehlike çizgisi
 
@@ -360,7 +325,7 @@ function typingRushGameLoop(currentTime) {
     for (let i = 0; i < typingRushState.fallingWords.length; i++) {
         const item = typingRushState.fallingWords[i];
 
-        // Aşağı doğru hareket ettir (GPU translate3d ile 60 FPS reflow'suz akıcılık)
+        // Aşağı doğru hareket ettir (GPU translate3d ile 60 FPS akıcılık)
         item.y += item.speed * timeFactor * heightScale;
         item.element.style.transform = `translate3d(-50%, ${item.y}px, 0)`;
 
@@ -397,7 +362,7 @@ function triggerLaserFlash() {
 }
 
 /**
- * Kelime tabana çarptığında can azaltır, lazeri parlatır ve eğitici Türkçe karşılık kartı oluşturur
+ * Kelime tabana çarptığında can azaltır, lazeri parlatır ve eğitici kart oluşturur
  */
 function handleWordTouchGround(item) {
     playSound('incorrect');
@@ -415,14 +380,13 @@ function handleWordTouchGround(item) {
         stage.classList.add("penalty-flash");
     }
 
-    // 3. EĞİTİCİ GERİ BİLDİRİM: Kelime anında yok olmaz!
-    // Kutu olduğu yerde durup mercan kırmızısına (#ef4444) döner ve içinde kelimenin Türkçe karşılığı belirir (Örn: Beach ➔ Plaj)
+    // 3. EĞİTİCİ GERİ BİLDİRİM:
     const cleanTr = (item.tr || "").split(/[/,]/)[0].trim();
     const displayTr = cleanTr || item.tr;
 
-    item.element.classList.remove("tier-1", "tier-2", "tier-3", "tier-4", "tier-5", "ground-hit");
+    item.element.classList.remove("tier-1", "tier-2", "tier-3", "tier-4", "tier-5", "fw-targeted", "ground-hit");
     item.element.classList.add("mistake-ghost");
-    item.element.innerHTML = `<span class="ghost-en">${item.en}</span><span class="ghost-arrow">➔</span><span class="ghost-tr">${displayTr}</span>`;
+    item.element.innerHTML = `<span class="ghost-en">${item.en.toUpperCase()}</span><span class="ghost-arrow">➔</span><span class="ghost-tr">${displayTr}</span>`;
 
     // 1.2 saniye boyunca yukarı süzülüp şeffaflaştıktan sonra DOM'dan temizlenir
     setTimeout(() => {
@@ -435,7 +399,7 @@ function handleWordTouchGround(item) {
 }
 
 /**
- * Sahneye veya oyun alanına tıklandığında metin kutusunun odaklanmasını korur
+ * Sahneye tıklandığında metin kutusunun odaklanmasını korur
  */
 function setupTypingRushFocusHandlers() {
     const stage = document.getElementById("typingStage");
@@ -452,43 +416,32 @@ function setupTypingRushFocusHandlers() {
 }
 
 /**
- * Sahne boyutu veya klavye değiştiğinde havadaki kelimelerin Y koordinatını güvenle ölçekler
+ * Mobil cihazlarda sanal klavye açıldığında sahne ve düşen kelimeleri orantısal olarak yeniden konumlandırır
  */
-function rescaleFallingWords(newStageHeight) {
-    if (!typingRushState.isPlaying || !newStageHeight) return;
-    const oldHeight = typingRushState.currentStageHeight || newStageHeight;
+function rescaleFallingWords(newHeight) {
+    const oldHeight = typingRushState.currentStageHeight || 480;
+    if (oldHeight <= 0 || newHeight <= 0) return;
 
-    if (oldHeight > 0 && Math.abs(oldHeight - newStageHeight) > 10) {
-        const scaleRatio = newStageHeight / oldHeight;
-        const maxSafeY = Math.max(0, newStageHeight - 55);
+    const ratio = newHeight / oldHeight;
 
-        for (let i = 0; i < typingRushState.fallingWords.length; i++) {
-            const w = typingRushState.fallingWords[i];
-            if (w && w.y > 0) {
-                w.y = Math.min(maxSafeY, Math.max(0, w.y * scaleRatio));
-                if (w.element) {
-                    w.element.style.top = `${w.y}px`;
-                }
-            }
-        }
-    }
-    typingRushState.currentStageHeight = newStageHeight;
+    typingRushState.fallingWords.forEach(item => {
+        item.y = Math.max(0, item.y * ratio);
+        item.element.style.transform = `translate3d(-50%, ${item.y}px, 0)`;
+    });
+
+    typingRushState.currentStageHeight = newHeight;
 }
 
 /**
- * Mobil sanal klavye açıldığında visualViewport üzerinden algılar ve UI'ı optimize eder
+ * VisualViewport API ile Mobil Klavyeyi Dinler
  */
 function setupVisualViewportListener() {
-    if (window.visualViewport && !window._typingRushViewportBound) {
-        window._typingRushViewportBound = true;
-
+    if (typeof window !== 'undefined' && window.visualViewport) {
         const handleViewportChange = () => {
             const view = document.getElementById("typingRushView");
             if (!view || !view.classList.contains("active")) return;
 
-            // Klavye açıldığında visualViewport yüksekliği pencere yüksekliğinin %80'inin altına düşer
-            const vpHeight = window.visualViewport.height;
-            const isKeyboardOpen = vpHeight < window.innerHeight * 0.80;
+            const isKeyboardOpen = window.visualViewport.height < window.innerHeight * 0.80;
             view.classList.toggle("keyboard-open", isKeyboardOpen);
             document.body.classList.toggle("keyboard-open", isKeyboardOpen);
 
@@ -513,7 +466,7 @@ function setupVisualViewportListener() {
 }
 
 /**
- * Kullanıcı Girişini Dinler (Enter veya Anlık Kontrol)
+ * Kullanıcı Girişini Dinler (İngilizce Anlık ve Enter Eşleşme Kontrolü)
  */
 function handleTypingInput(e) {
     if (!typingRushState.isPlaying) return;
@@ -521,19 +474,42 @@ function handleTypingInput(e) {
     const inputEl = document.getElementById("typingRushInput");
     if (!inputEl) return;
 
-    const val = inputEl.value.trim();
+    // Kullanıcının yazdığı İngilizce metin (küçük harfe normalize et)
+    const rawVal = inputEl.value;
+    const cleanVal = rawVal.trim().toLowerCase();
 
-    // Enter tuşuna basıldığında veya kelime eşleştiğinde
-    if (e.key === "Enter" || e.type === "input") {
-        if (!val) return;
+    // 1. EŞLEŞEN ÖN-EK HEDEF GÖSTERİMİ (Target highlight):
+    // Kullanıcının yazdığı harflerle başlayan sahnedeki en alttaki kelimeyi parlat
+    let bestTarget = null;
+    let lowestTargetY = -999;
+    if (cleanVal.length > 0) {
+        for (let i = 0; i < typingRushState.fallingWords.length; i++) {
+            const fw = typingRushState.fallingWords[i];
+            if (fw.en.toLowerCase().startsWith(cleanVal)) {
+                if (fw.y > lowestTargetY) {
+                    lowestTargetY = fw.y;
+                    bestTarget = fw;
+                }
+            }
+        }
+    }
+    // Tüm kelimelerin targeted class'ını güncelle
+    typingRushState.fallingWords.forEach(fw => {
+        if (fw === bestTarget) {
+            fw.element.classList.add("fw-targeted");
+        } else {
+            fw.element.classList.remove("fw-targeted");
+        }
+    });
 
-        // Sahnedeki en aşağıya yakın (en tehlikeli) eşleşen kelimeyi bul
+    // 2. TAM EŞLEŞME KONTROLÜ (İngilizce kelime tamamlandığında veya Enter/Space basıldığında):
+    if (cleanVal.length >= 2) {
         let matchedIndex = -1;
         let lowestY = -999;
 
         for (let i = 0; i < typingRushState.fallingWords.length; i++) {
             const fw = typingRushState.fallingWords[i];
-            if (isTurkishTranslationMatch(val, fw.tr)) {
+            if (fw.en.toLowerCase() === cleanVal) {
                 if (fw.y > lowestY) {
                     lowestY = fw.y;
                     matchedIndex = i;
@@ -549,12 +525,24 @@ function handleTypingInput(e) {
             // Diziden çıkar
             typingRushState.fallingWords.splice(matchedIndex, 1);
 
-            // Inputu temizle
+            // Inputu temizle ve hedefleri sıfırla
             inputEl.value = "";
-        } else if (e.key === "Enter") {
-            // Yanlış yazılıp Enter'a basıldıysa input kutusu hafifçe titrer
-            inputEl.style.transform = "translateX(5px)";
-            setTimeout(() => inputEl.style.transform = "translateX(0)", 150);
+            typingRushState.fallingWords.forEach(fw => fw.element.classList.remove("fw-targeted"));
+            return;
+        }
+    }
+
+    // 3. ENTER veya SPACE TUŞUNA BASILDIYSA VE EŞLEŞME YOKSA:
+    if (e.key === "Enter" || e.key === " ") {
+        if (e.key === " ") {
+            e.preventDefault(); // Boşluk karakterinin inputta kalmasını önle
+        }
+        if (cleanVal.length > 0) {
+            // Hatalı yazımda input titremesi (feedback)
+            inputEl.classList.remove("input-shake-error");
+            void inputEl.offsetWidth; // Reflow
+            inputEl.classList.add("input-shake-error");
+            setTimeout(() => inputEl.classList.remove("input-shake-error"), 300);
         }
     }
 }
@@ -570,9 +558,10 @@ function destroyWord(item) {
         pronounceSentence(item.en, 1.2);
     }
 
-    // Skor hesaplama: Aşağı indikçe daha yüksek risk = daha çok puan
-    const heightBonus = Math.max(50, Math.round(item.y / 3));
-    const earnedPoints = 100 + heightBonus;
+    // Skor hesaplama: Kelime harf uzunluğu ve yükseklik riski bonusu
+    const letterBonus = Math.max(1, item.en.length) * 15;
+    const heightBonus = Math.max(40, Math.round(item.y / 3));
+    const earnedPoints = 80 + letterBonus + heightBonus;
     typingRushState.score += earnedPoints;
     typingRushState.wordsDestroyed++;
 
@@ -580,16 +569,21 @@ function destroyWord(item) {
     createFloatingScore(earnedPoints, item.element.style.left, `${item.y}px`);
 
     // Patlama animasyonu
+    item.element.classList.remove("fw-targeted");
     item.element.classList.add("destroyed");
-    setTimeout(() => item.element.remove(), 350);
+    setTimeout(() => {
+        if (item.element && item.element.parentNode) {
+            item.element.remove();
+        }
+    }, 350);
 
     // Zorluk Seviyesini Kontrol Et & Artır
     const prevLevel = typingRushState.level;
     let newLevel = 1;
-    if (typingRushState.score >= 2300) newLevel = 5;
-    else if (typingRushState.score >= 1500) newLevel = 4;
-    else if (typingRushState.score >= 850) newLevel = 3;
-    else if (typingRushState.score >= 350) newLevel = 2;
+    if (typingRushState.score >= 2000) newLevel = 5;
+    else if (typingRushState.score >= 1300) newLevel = 4;
+    else if (typingRushState.score >= 700) newLevel = 3;
+    else if (typingRushState.score >= 250) newLevel = 2;
 
     if (newLevel > prevLevel) {
         typingRushState.level = newLevel;
@@ -703,9 +697,12 @@ function endTypingRushGame() {
     }
 
     // Modalı Doldur ve Göster
-    document.getElementById("trFinalScore").innerText = typingRushState.score;
-    document.getElementById("trFinalDestroyed").innerText = typingRushState.wordsDestroyed;
-    document.getElementById("trFinalLost").innerText = typingRushState.wordsLost;
+    const finalScoreEl = document.getElementById("trFinalScore");
+    const finalDestroyedEl = document.getElementById("trFinalDestroyed");
+    const finalLostEl = document.getElementById("trFinalLost");
+    if (finalScoreEl) finalScoreEl.innerText = typingRushState.score;
+    if (finalDestroyedEl) finalDestroyedEl.innerText = typingRushState.wordsDestroyed;
+    if (finalLostEl) finalLostEl.innerText = typingRushState.wordsLost;
 
     const modal = document.getElementById("typingRushModal");
     if (modal) modal.style.display = "flex";
@@ -743,4 +740,17 @@ if (typeof window !== 'undefined') {
     window.handleTypingInput = handleTypingInput;
     window.restartTypingRush = restartTypingRush;
     window.exitTypingRushToMenu = exitTypingRushToMenu;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        TYPING_RUSH_DIFFICULTY,
+        typingRushState,
+        prepareTieredPools,
+        getNextWordForCurrentLevel,
+        handleTypingInput,
+        destroyWord,
+        startTypingRushGame,
+        endTypingRushGame
+    };
 }

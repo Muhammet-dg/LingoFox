@@ -492,23 +492,48 @@
     40%, 80% { transform: translateX(6px); }
 }
 
-/* --- 3. TYPING RUSH GAME VIEW (DÜŞEN KELİMELER) --- */
+/* --- 3. TYPING RUSH GAME VIEW (DÜŞEN KELİMELER - TAM EKRAN DİNAMİK SAHNE) --- */
 
-/* Desktop & Standard Layout (Masaüstü Uyumu ve Ortalanmış Kart Tasarımı) */
+body.in-arcade-mode {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden !important;
+}
+
+body.in-arcade-mode .app-container {
+    height: calc(100dvh - 60px);
+    max-height: calc(100dvh - 60px);
+    display: flex;
+    flex-direction: column;
+    padding-top: 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
 #typingRushView {
     width: 100%;
+    height: 100%;
 }
 
 #typingRushView.view.active {
-    display: block;
+    display: flex !important;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    gap: 8px;
 }
 
 #typingRushView .sections-header {
-    margin-bottom: 12px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
 }
 
 #typingRushView .sections-title {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
 }
 
 #typingRushView .sections-subtitle {
@@ -517,37 +542,45 @@
 }
 
 #typingRushView .arcade-header-bar {
-    margin-bottom: 14px;
-    padding: 10px 20px;
-    min-height: 48px;
-    gap: 12px;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    min-height: 42px;
+    flex-shrink: 0;
+    gap: 10px;
 }
 
 #typingRushView .lives-box {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
 #typingRushView .arcade-stat-pill {
-    padding: 6px 16px;
-    font-size: 0.9rem;
+    padding: 5px 14px;
+    font-size: 0.85rem;
 }
 
 .typing-rush-container {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    width: 100%;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    gap: 10px;
 }
 
+/* Sahne (Stage) - Tüm boşluğu kaplar, asla yarım sayfa kalmaz */
 .typing-stage {
     position: relative;
     width: 100%;
-    height: 480px;
-    min-height: 480px;
-    background: linear-gradient(180deg, rgba(248, 250, 252, 0.7) 0%, rgba(241, 245, 249, 0.95) 100%);
+    flex: 1;
+    min-height: 280px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, rgba(241, 245, 249, 0.95) 100%);
     border: 2px solid var(--border-color);
     border-radius: var(--radius-lg);
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03), var(--shadow-card);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04), var(--shadow-card);
     overflow: hidden;
     user-select: none;
     transition: background 0.3s ease;
@@ -555,168 +588,96 @@
 }
 
 [data-theme="dark"] .typing-stage {
-    background: linear-gradient(180deg, #090d1a 0%, #060914 100%);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(8, 11, 24, 0.98) 100%);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Mobile & PWA Dynamic Layout (@media max-width: 768px) */
+/* Yazma Giriş Alanı */
+.typing-rush-input-row {
+    width: 100%;
+    flex-shrink: 0;
+    padding-bottom: 2px;
+}
+
+.typing-input {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: center;
+    border-radius: var(--radius-md, 12px);
+    border: 2px solid var(--border-color);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #0f172a);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .typing-input {
+    background: rgba(30, 41, 59, 0.9);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.typing-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+}
+
+.typing-input.input-shake-error {
+    animation: inputShakeErr 0.3s ease-in-out;
+    border-color: #ef4444 !important;
+}
+
+@keyframes inputShakeErr {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* Mobil PWA ve Sanal Klavye Uyumu */
 @media (max-width: 768px) {
-    body.in-arcade-mode {
-        height: 100dvh;
-        overflow: hidden;
-    }
-
-    body.in-arcade-mode .app-container {
-        display: flex;
-        flex-direction: column;
-        height: calc(100dvh - 58px - env(safe-area-inset-top, 0px));
-        min-height: 0;
-        padding-top: 6px;
-        padding-bottom: max(6px, env(safe-area-inset-bottom));
-        box-sizing: border-box;
-    }
-
-    #typingRushView.view.active {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
-    }
-
-    #typingRushView .sections-header {
-        margin-bottom: 4px;
-        padding-bottom: 0;
-    }
-
-    #typingRushView .sections-title {
-        font-size: 1.15rem;
-    }
-
     #typingRushView .sections-subtitle {
-        display: none; /* Mobilde ekstra yer kazanmak için alt başlığı gizle */
+        display: none;
     }
 
-    #typingRushView .arcade-header-bar {
-        margin-bottom: 6px;
-        padding: 6px 12px;
-        min-height: 38px;
-        gap: 6px;
-    }
-
-    #typingRushView .lives-box {
-        font-size: 1.05rem;
-    }
-
-    #typingRushView .arcade-stat-pill {
-        padding: 4px 10px;
-        font-size: 0.8rem;
-    }
-
-    .typing-rush-container {
-        flex: 1;
-        min-height: 0;
-        gap: 8px;
-    }
-
-    .typing-stage {
-        flex: 1;
-        min-height: 190px;
-        height: auto;
-    }
-
-    /* Klavye açıldığında ultra-kompakt mod */
     #typingRushView.keyboard-open .sections-header {
         display: none !important;
     }
 
     #typingRushView.keyboard-open .arcade-header-bar {
-        height: 34px !important;
         min-height: 32px !important;
-        max-height: 36px !important;
         margin-bottom: 4px !important;
-        padding: 2px 10px !important;
-        gap: 6px !important;
-    }
-
-    #typingRushView.keyboard-open .lives-box {
-        font-size: 0.95rem !important;
-        gap: 2px !important;
-    }
-
-    #typingRushView.keyboard-open .arcade-stat-pill {
-        padding: 2px 8px !important;
-        font-size: 0.75rem !important;
-        min-height: 24px !important;
+        padding: 3px 10px !important;
     }
 
     #typingRushView.keyboard-open .typing-stage {
-        flex: 1 !important;
-        min-height: 140px !important;
-    }
-
-    #typingRushView.keyboard-open .typing-rush-input-row {
-        position: sticky !important;
-        bottom: 0 !important;
-        z-index: 50 !important;
-        padding: 4px 0 !important;
-        background: var(--bg-color) !important;
+        min-height: 180px !important;
     }
 
     #typingRushView.keyboard-open .typing-input {
-        font-size: 16px !important;
         min-height: 42px !important;
-        padding: 8px 14px !important;
+        font-size: 1.05rem !important;
     }
 }
 
-/* 520px ve altı kısa ekranlar / sanal klavye açılma durumu */
 @media (max-height: 520px) {
     #typingRushView .sections-header {
         display: none !important;
     }
 
     #typingRushView .arcade-header-bar {
-        height: 34px !important;
         min-height: 32px !important;
-        max-height: 36px !important;
         margin-bottom: 4px !important;
         padding: 2px 10px !important;
-        gap: 6px !important;
-    }
-
-    #typingRushView .lives-box {
-        font-size: 0.95rem !important;
-        gap: 2px !important;
-    }
-
-    #typingRushView .arcade-stat-pill {
-        padding: 2px 8px !important;
-        font-size: 0.75rem !important;
-        min-height: 24px !important;
-    }
-
-    #typingRushView .typing-rush-container {
-        gap: 4px !important;
     }
 
     #typingRushView .typing-stage {
-        flex: 1 !important;
-        min-height: 130px !important;
-    }
-
-    #typingRushView .typing-rush-input-row {
-        position: sticky !important;
-        bottom: 0 !important;
-        z-index: 50 !important;
-        padding: 4px 0 !important;
-        background: var(--bg-color) !important;
-    }
-
-    #typingRushView .typing-input {
-        font-size: 16px !important;
-        min-height: 40px !important;
-        padding: 8px 12px !important;
+        min-height: 160px !important;
     }
 }
 
@@ -765,13 +726,11 @@
 /* Falling Word Element */
 .falling-word {
     position: absolute;
-    padding: 8px 16px;
+    padding: 7px 18px;
     border-radius: var(--radius-full);
     background: #ffffff;
     border: 2px solid #8b5cf6;
     color: #4f46e5;
-    font-size: 1.05rem;
-    font-weight: 800;
     box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
     white-space: nowrap;
     max-width: calc(100% - 28px);
@@ -783,12 +742,42 @@
     will-change: transform;
     transition: border-color 0.15s, box-shadow 0.15s;
     pointer-events: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.falling-word .fw-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    line-height: 1.15;
+}
+
+.falling-word .fw-hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.78;
+    line-height: 1;
+    text-transform: capitalize;
+}
+
+.falling-word.fw-targeted {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.75), 0 0 4px #06b6d4 !important;
 }
 
 [data-theme="dark"] .falling-word {
     background: #1e1b4b;
     border-color: #a78bfa;
     color: #e0e7ff;
+}
+
+[data-theme="dark"] .falling-word .fw-hint {
+    color: rgba(255, 255, 255, 0.8);
 }
 
 /* Falling Word Tier Visual Styles */
