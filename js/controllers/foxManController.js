@@ -15,58 +15,98 @@ const foxManState = {
 };
 
 /**
- * Kelime veritabanından FoxMan için tek kelimelik temiz havuz oluşturur
+ * 3000 Kelimelik Oxford CEFR veritabanından kolaydan zora (A1 -> A2 -> B1 -> B2 -> C1)
+ * sıralanmış, tek kelimelik temiz FoxMan havuzu oluşturur.
  */
 function extractFoxManPool() {
-    const rawList = [];
+    const rawTiers = {
+        A1_short: [],
+        A1_rest: [],
+        A2: [],
+        B1: [],
+        B2: [],
+        C1: []
+    };
     const seen = new Set();
 
-    if (typeof wordDatabase !== 'undefined') {
+    let rawList = [];
+    if (typeof window !== 'undefined' && Array.isArray(window.vocabularyList) && window.vocabularyList.length > 0) {
+        rawList = window.vocabularyList;
+    } else if (typeof vocabularyList !== 'undefined' && Array.isArray(vocabularyList) && vocabularyList.length > 0) {
+        rawList = vocabularyList;
+    } else if (typeof wordDatabase !== 'undefined') {
         for (const catKey in wordDatabase) {
             const sections = wordDatabase[catKey];
             for (const secKey in sections) {
                 const list = sections[secKey];
                 list.forEach(item => {
-                    if (!item || !item.question || !item.correct_answer) return;
-                    const match = item.question.match(/'([^'']+)'/);
-                    const en = (match ? match[1] : item.question).trim();
-                    const tr = item.correct_answer.trim();
-
-                    // Sadece tek kelimelik, 4-9 harf arası, harflerden oluşan kelimeleri al
-                    if (/^[a-zA-Z]{4,9}$/.test(en) && tr.length > 0 && tr.length <= 25) {
-                        const key = en.toLowerCase();
-                        if (!seen.has(key)) {
-                            seen.add(key);
-                            rawList.push({ en: en.toUpperCase(), tr: tr });
-                        }
-                    }
+                    if (item && item.word && item.meaning) rawList.push(item);
                 });
             }
         }
     }
 
-    // Yedek kelime havuzu
-    if (rawList.length < 10) {
-        const fallbacks = [
-            { en: "FOX", tr: "Tilki" },
-            { en: "ORANGE", tr: "Portakal" },
-            { en: "CASTLE", tr: "Kale" },
-            { en: "FOREST", tr: "Orman" },
-            { en: "JOURNEY", tr: "Yolculuk" },
-            { en: "FREEDOM", tr: "Özgürlük" },
-            { en: "VICTORY", tr: "Zafer" },
-            { en: "LANGUAGE", tr: "Dil" }
-        ];
-        rawList.push(...fallbacks);
-    }
+    rawList.forEach(item => {
+        if (!item || !item.word || !item.meaning) return;
+        const en = item.word.replace(/\([^)]*\)/g, '').split(',')[0].trim();
+        const tr = item.meaning.replace(/\([^)]*\)/g, '').split(/[,/]/)[0].trim();
+        const level = (item.level || 'A1').toUpperCase();
 
-    // Karıştır
-    for (let i = rawList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [rawList[i], rawList[j]] = [rawList[j], rawList[i]];
-    }
+        // FoxMan için tek kelimelik, sadece İngilizce harfler (A-Z), 3-10 harf arası
+        if (/^[a-zA-Z]{3,10}$/.test(en) && tr.length > 0 && tr.length <= 25) {
+            const key = en.toLowerCase();
+            if (!seen.has(key)) {
+                seen.add(key);
+                const wordEntry = {
+                    en: en.toUpperCase(),
+                    tr: tr,
+                    level: level,
+                    length: en.length
+                };
 
-    return rawList;
+                if (level === 'A1') {
+                    if (en.length <= 5) rawTiers.A1_short.push(wordEntry);
+                    else rawTiers.A1_rest.push(wordEntry);
+                } else if (level === 'A2') {
+                    rawTiers.A2.push(wordEntry);
+                } else if (level === 'B1') {
+                    rawTiers.B1.push(wordEntry);
+                } else if (level === 'B2') {
+                    rawTiers.B2.push(wordEntry);
+                } else if (level === 'C1') {
+                    rawTiers.C1.push(wordEntry);
+                } else {
+                    rawTiers.A2.push(wordEntry);
+                }
+            }
+        }
+    });
+
+    // Her seviyeyi kendi içinde karıştır
+    const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    };
+
+    shuffle(rawTiers.A1_short);
+    shuffle(rawTiers.A1_rest);
+    shuffle(rawTiers.A2);
+    shuffle(rawTiers.B1);
+    shuffle(rawTiers.B2);
+    shuffle(rawTiers.C1);
+
+    // Kesin kolaydan zora hiyerarşisi: A1 (Kısa) -> A1 (Standart) -> A2 -> B1 -> B2 -> C1
+    return [
+        ...rawTiers.A1_short,
+        ...rawTiers.A1_rest,
+        ...rawTiers.A2,
+        ...rawTiers.B1,
+        ...rawTiers.B2,
+        ...rawTiers.C1
+    ];
 }
 
 /**
@@ -123,7 +163,10 @@ function renderFoxManUI() {
     if (scoreEl) scoreEl.innerText = `🏆 ${foxManState.score}`;
 
     const roundEl = document.getElementById("foxManRound");
-    if (roundEl) roundEl.innerText = `Tur ${foxManState.round}`;
+    if (roundEl) {
+        const lvlBadge = word.level ? ` • ${word.level}` : '';
+        roundEl.innerText = `Tur ${foxManState.round}${lvlBadge}`;
+    }
 
     // Canlar (Kalpler)
     renderFoxManLives();
@@ -463,8 +506,9 @@ function showFoxManResultModal(isWin) {
     if (isWin) {
         if (titleEl) titleEl.innerText = "🎉 Muhteşem Zafer!";
         if (descEl) {
+            const lvlBadge = foxManState.currentWord.level ? ` [${foxManState.currentWord.level}]` : '';
             descEl.innerHTML = `
-                Kelime: <strong>${foxManState.currentWord.en}</strong> (${foxManState.currentWord.tr})<br>
+                Kelime: <strong>${foxManState.currentWord.en}</strong> (${foxManState.currentWord.tr})${lvlBadge}<br>
                 Tilkiyi başarıyla kurtardın! <strong>+${100 + foxManState.lives * 25} Puan</strong> ve <strong>+20 XP</strong> kazandın.
             `;
         }
@@ -477,8 +521,9 @@ function showFoxManResultModal(isWin) {
     } else {
         if (titleEl) titleEl.innerText = "💔 Canların Tükendi!";
         if (descEl) {
+            const lvlBadge = foxManState.currentWord.level ? ` [${foxManState.currentWord.level}]` : '';
             descEl.innerHTML = `
-                Doğru Kelime: <strong>${foxManState.currentWord.en}</strong> (${foxManState.currentWord.tr})<br>
+                Doğru Kelime: <strong>${foxManState.currentWord.en}</strong> (${foxManState.currentWord.tr})${lvlBadge}<br>
                 Bu kelime pekiştirmen için <strong>Hata Defterine</strong> eklendi.
             `;
         }
@@ -501,6 +546,8 @@ function nextFoxManRound() {
 function restartFoxManGame() {
     foxManState.score = 0;
     foxManState.round = 1;
+    foxManState.pool = extractFoxManPool(); // Taze kolaydan zora sıralı havuz oluştur
+    foxManState.poolIndex = 0;
     startFoxManRound();
 }
 

@@ -30,36 +30,88 @@ function shuffleArray(arr) {
 }
 
 /**
- * wordDatabase içerisindeki tüm kelimeleri temizleyerek eşleştirme havuzu oluşturur
+ * 3000 Kelimelik Oxford CEFR veritabanından kolaydan zora (A1 -> A2 -> B1 -> B2 -> C1)
+ * sıralanmış dinamik eşleştirme havuzu oluşturur.
  */
 function extractSpeedMatchPool() {
-    const rawPool = [];
+    const pools = {
+        A1_short: [],
+        A1_rest: [],
+        A2: [],
+        B1: [],
+        B2: [],
+        C1: []
+    };
     const seen = new Set();
 
-    if (typeof wordDatabase !== 'undefined') {
+    // Veri kaynağını bağla (Öncelik: vocabularyList, Alternatif: wordDatabase)
+    let rawList = [];
+    if (typeof window !== 'undefined' && Array.isArray(window.vocabularyList) && window.vocabularyList.length > 0) {
+        rawList = window.vocabularyList;
+    } else if (typeof vocabularyList !== 'undefined' && Array.isArray(vocabularyList) && vocabularyList.length > 0) {
+        rawList = vocabularyList;
+    } else if (typeof wordDatabase !== 'undefined') {
         for (const catKey in wordDatabase) {
             const sections = wordDatabase[catKey];
             for (const secKey in sections) {
                 const list = sections[secKey];
                 list.forEach(item => {
-                    if (!item || !item.question || !item.correct_answer) return;
-                    const match = item.question.match(/'([^'']+)'/);
-                    const en = (match ? match[1] : item.question).trim();
-                    const tr = item.correct_answer.trim();
-
-                    if (en.length > 0 && en.length <= 22 && tr.length > 0 && tr.length <= 26) {
-                        const key = `${en.toLowerCase()}:::${tr.toLowerCase()}`;
-                        if (!seen.has(key)) {
-                            seen.add(key);
-                            rawPool.push({ en, tr });
-                        }
+                    if (item && item.word && item.meaning) {
+                        rawList.push(item);
                     }
                 });
             }
         }
     }
 
-    return shuffleArray(rawPool);
+    rawList.forEach(item => {
+        if (!item || !item.word || !item.meaning) return;
+        // Parantez içi ekleri ve alternatif virgülleri temizle
+        const en = item.word.replace(/\([^)]*\)/g, '').split(',')[0].trim();
+        const tr = item.meaning.replace(/\([^)]*\)/g, '').split(/[,/]/)[0].trim();
+        const level = (item.level || 'A1').toUpperCase();
+
+        if (en.length >= 2 && en.length <= 22 && tr.length >= 1 && tr.length <= 25) {
+            const key = en.toLowerCase();
+            if (!seen.has(key)) {
+                seen.add(key);
+                const entry = { en, tr, level };
+
+                if (level === 'A1') {
+                    if (en.length <= 5) pools.A1_short.push(entry);
+                    else pools.A1_rest.push(entry);
+                } else if (level === 'A2') {
+                    pools.A2.push(entry);
+                } else if (level === 'B1') {
+                    pools.B1.push(entry);
+                } else if (level === 'B2') {
+                    pools.B2.push(entry);
+                } else if (level === 'C1') {
+                    pools.C1.push(entry);
+                } else {
+                    pools.A2.push(entry);
+                }
+            }
+        }
+    });
+
+    // Her seviyeyi kendi içinde rastgele karıştır
+    shuffleArray(pools.A1_short);
+    shuffleArray(pools.A1_rest);
+    shuffleArray(pools.A2);
+    shuffleArray(pools.B1);
+    shuffleArray(pools.B2);
+    shuffleArray(pools.C1);
+
+    // Kesin Kolaydan Zora Sıralama: Kolay A1 -> Standart A1 -> A2 -> B1 -> B2 -> C1
+    return [
+        ...pools.A1_short,
+        ...pools.A1_rest,
+        ...pools.A2,
+        ...pools.B1,
+        ...pools.B2,
+        ...pools.C1
+    ];
 }
 
 /**
@@ -69,7 +121,7 @@ function openSpeedMatchMode() {
     playSound('click');
     switchView("active", "speedMatchView");
 
-    // Havuzu hazırla
+    // Havuzu hazırla (A1'den başlayan kolaydan zora havuz)
     speedMatchState.pool = extractSpeedMatchPool();
     speedMatchState.poolIndex = 0;
 
@@ -82,6 +134,9 @@ function openSpeedMatchMode() {
 function startSpeedMatchGame() {
     // Reset state
     clearInterval(speedMatchState.timerInterval);
+    // Her yeni oyunda taze ve seviye sıralı havuz oluştur
+    speedMatchState.pool = extractSpeedMatchPool();
+    speedMatchState.poolIndex = 0;
     speedMatchState.score = 0;
     speedMatchState.combo = 1;
     speedMatchState.highestCombo = 1;
@@ -116,13 +171,13 @@ function getNextWordPair() {
     if (speedMatchState.pool.length === 0) return null;
     if (speedMatchState.poolIndex >= speedMatchState.pool.length) {
         speedMatchState.poolIndex = 0; // Başa dön
-        shuffleArray(speedMatchState.pool);
     }
     const item = speedMatchState.pool[speedMatchState.poolIndex++];
     return {
         pairId: 'pair_' + Math.random().toString(36).substring(2, 9),
         en: item.en,
-        tr: item.tr
+        tr: item.tr,
+        level: item.level || 'A1'
     };
 }
 

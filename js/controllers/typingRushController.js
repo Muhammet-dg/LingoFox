@@ -4,11 +4,11 @@
 
 // Zorluk Kademeleri ve Hız/Aralık Yapılandırması:
 const TYPING_RUSH_DIFFICULTY = {
-    1: { name: "Başlangıç", baseSpeed: 0.65, spawnIntervalMs: 3000 },
-    2: { name: "Kolay", baseSpeed: 0.85, spawnIntervalMs: 2600 },
-    3: { name: "Orta", baseSpeed: 1.05, spawnIntervalMs: 2200 },
-    4: { name: "İleri", baseSpeed: 1.25, spawnIntervalMs: 1850 },
-    5: { name: "Usta", baseSpeed: 1.45, spawnIntervalMs: 1550 }
+    1: { name: "A1 Başlangıç", baseSpeed: 0.65, spawnIntervalMs: 3000 },
+    2: { name: "A2 Kolay", baseSpeed: 0.85, spawnIntervalMs: 2600 },
+    3: { name: "B1 Orta", baseSpeed: 1.05, spawnIntervalMs: 2200 },
+    4: { name: "B2 İleri", baseSpeed: 1.25, spawnIntervalMs: 1850 },
+    5: { name: "C1 Usta", baseSpeed: 1.45, spawnIntervalMs: 1550 }
 };
 
 const typingRushState = {
@@ -77,60 +77,79 @@ function isTurkishTranslationMatch(userInput, targetTurkish) {
 }
 
 /**
- * wordDatabase içerisindeki tüm kelimeleri 5 belirgin zorluk kademesine (Tier) ayırır.
- * Tier 1: Çok Kolay (Kısa, temel A1 kelimeleri, tek kelimelik kısa Türkçe anlamlar: Day, Red, Dog, Car, vb.)
- * Tier 2: Kolay (A1/A2 temel kelimeler: Happy, Water, Apple, Money, vb.)
- * Tier 3: Orta (A2/B1 kelimeleri: Family, Travel, Strong, vb.)
- * Tier 4: İleri Orta (B1/B2 kelimeleri)
- * Tier 5: Zor / Usta (B2/C1 ve Mesleki kelimeler)
+ * 3000 Kelimelik Oxford CEFR veritabanını 5 zorluk kademesine (Tier) ayırır:
+ * Tier 1: A1 Seviyesi (Başlangıç - Kısa ve kolay kelimeler)
+ * Tier 2: A2 Seviyesi (Kolay)
+ * Tier 3: B1 Seviyesi (Orta)
+ * Tier 4: B2 Seviyesi (İleri)
+ * Tier 5: C1 Seviyesi (Usta / Zor)
  */
 function prepareTieredPools() {
     const tiers = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+    const a1Short = [];
+    const a1Rest = [];
     const seen = new Set();
 
-    if (typeof wordDatabase !== 'undefined') {
+    let rawList = [];
+    if (typeof window !== 'undefined' && Array.isArray(window.vocabularyList) && window.vocabularyList.length > 0) {
+        rawList = window.vocabularyList;
+    } else if (typeof vocabularyList !== 'undefined' && Array.isArray(vocabularyList) && vocabularyList.length > 0) {
+        rawList = vocabularyList;
+    } else if (typeof wordDatabase !== 'undefined') {
         for (const catKey in wordDatabase) {
             const sections = wordDatabase[catKey];
             for (const secKey in sections) {
                 sections[secKey].forEach(item => {
-                    if (!item || !item.question || !item.correct_answer) return;
-                    const m = item.question.match(/'([^']+)'/);
-                    const en = (m ? m[1] : item.question).trim();
-                    const tr = item.correct_answer.trim();
-
-                    if (!en || !tr || en.length < 2 || en.length > 24) return;
-                    const key = `${en.toLowerCase()}:::${tr.toLowerCase()}`;
-                    if (seen.has(key)) return;
-                    seen.add(key);
-
-                    const trMain = tr.split(/[/,]/)[0].trim();
-                    const isSingleWord = !trMain.includes(' ');
-
-                    // Seviye ve kelime uzunluğuna göre kademelere ata:
-                    if (catKey === 'a1' && en.length <= 5 && isSingleWord && trMain.length <= 7) {
-                        tiers[1].push({ en, tr, tier: 1 });
-                    } else if ((catKey === 'a1' || catKey === 'a2') && en.length <= 6 && trMain.length <= 8) {
-                        tiers[2].push({ en, tr, tier: 2 });
-                    } else if ((catKey === 'a2' || catKey === 'b1') && en.length <= 8 && trMain.length <= 11) {
-                        tiers[3].push({ en, tr, tier: 3 });
-                    } else if (catKey === 'b1' || catKey === 'b2') {
-                        tiers[4].push({ en, tr, tier: 4 });
-                    } else {
-                        tiers[5].push({ en, tr, tier: 5 });
-                    }
+                    if (item && item.word && item.meaning) rawList.push(item);
                 });
             }
         }
     }
 
-    // Her kademeyi karıştır
-    for (let t = 1; t <= 5; t++) {
-        const pool = tiers[t];
-        for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [pool[i], pool[j]] = [pool[j], pool[i]];
+    rawList.forEach(item => {
+        if (!item || !item.word || !item.meaning) return;
+        const en = item.word.replace(/\([^)]*\)/g, '').split(',')[0].trim();
+        const tr = item.meaning.replace(/\([^)]*\)/g, '').trim();
+        const level = (item.level || 'A1').toUpperCase();
+
+        if (!en || !tr || en.length < 2 || en.length > 20) return;
+        const key = en.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        if (level === 'A1') {
+            if (en.length <= 5) a1Short.push({ en, tr, tier: 1 });
+            else a1Rest.push({ en, tr, tier: 1 });
+        } else if (level === 'A2') {
+            tiers[2].push({ en, tr, tier: 2 });
+        } else if (level === 'B1') {
+            tiers[3].push({ en, tr, tier: 3 });
+        } else if (level === 'B2') {
+            tiers[4].push({ en, tr, tier: 4 });
+        } else if (level === 'C1') {
+            tiers[5].push({ en, tr, tier: 5 });
+        } else {
+            tiers[2].push({ en, tr, tier: 2 });
         }
-    }
+    });
+
+    const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    };
+
+    // Tier 1 için: Önce kısa 3-5 harfli A1 kelimeleri, ardından diğer A1 kelimeleri gelsin
+    shuffle(a1Short);
+    shuffle(a1Rest);
+    tiers[1] = [...a1Short, ...a1Rest];
+
+    shuffle(tiers[2]);
+    shuffle(tiers[3]);
+    shuffle(tiers[4]);
+    shuffle(tiers[5]);
 
     typingRushState.tiers = tiers;
     typingRushState.tierIndices = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
