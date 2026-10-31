@@ -5,7 +5,6 @@
 /* Temel Kart Boyutlandırma & Düzen */
 .card {
     width: 100%;
-    min-height: 136px;
     overflow: hidden;
     border-radius: 20px;
     position: relative;
@@ -26,6 +25,17 @@
         box-shadow 0.15s ease-out,
         border-color 0.15s ease-out,
         background 0.15s ease-out;
+}
+
+/* Seviye kartları dikey ferahlık için 136px boyunu alır; sesli pratik ve arcade kartları kendi boyutunu korur */
+.category-btn {
+    min-height: 136px;
+}
+
+.practice-card,
+.arcade-card {
+    min-height: auto;
+    align-items: center;
 }
 
 /* ========================================================================= */

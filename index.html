@@ -432,7 +432,8 @@
             <div class="tab-content-panel" id="tabVoice" role="tabpanel">
                 <div class="practice-modes-grid">
                     <!-- Dikte Modu Kartı -->
-                    <button class="practice-card mode-dictation" id="dictationMenuBtn" onclick="openDictationMode()">
+                    <button class="card practice-card mode-dictation" id="dictationMenuBtn" data-cat="DİKTE" onclick="openDictationMode()">
+                        <div class="cat-indicator"></div>
                         <div class="practice-card-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -458,7 +459,8 @@
                     </button>
 
                     <!-- Telaffuz Modu Kartı -->
-                    <button class="practice-card mode-speaking" id="speakingMenuBtn" onclick="openSpeakingMode()">
+                    <button class="card practice-card mode-speaking" id="speakingMenuBtn" data-cat="SES" onclick="openSpeakingMode()">
+                        <div class="cat-indicator"></div>
                         <div class="practice-card-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -483,7 +485,8 @@
                     </button>
 
                     <!-- Cümle Yapbozu Modu Kartı -->
-                    <button class="practice-card mode-scramble" id="scrambleMenuBtn" onclick="openScrambleMode()">
+                    <button class="card practice-card mode-scramble" id="scrambleMenuBtn" data-cat="YAPBOZ" onclick="openScrambleMode()">
+                        <div class="cat-indicator"></div>
                         <div class="practice-card-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -514,7 +517,8 @@
             <div class="tab-content-panel" id="tabArcade" role="tabpanel">
                 <div class="arcade-modes-grid">
                     <!-- ⚡ Hızlı Eşleştirme (Speed Match) -->
-                    <button class="arcade-card mode-speed" id="speedMatchMenuBtn" onclick="openSpeedMatchMode()">
+                    <button class="card arcade-card mode-speed" id="speedMatchMenuBtn" data-cat="SPEED" onclick="openSpeedMatchMode()">
+                        <div class="cat-indicator"></div>
                         <div class="arcade-card-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -537,7 +541,8 @@
                     </button>
 
                     <!-- 👾 Düşen Kelimeler (Typing Rush) -->
-                    <button class="arcade-card mode-rush" id="typingRushMenuBtn" onclick="openTypingRushMode()">
+                    <button class="card arcade-card mode-rush" id="typingRushMenuBtn" data-cat="RUSH" onclick="openTypingRushMode()">
+                        <div class="cat-indicator"></div>
                         <div class="arcade-card-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -563,7 +568,8 @@
                     </button>
 
                     <!-- 🦊 FoxMan: Adam Asmaca (Kelime & Harf Tahmini) -->
-                    <button class="arcade-card mode-foxman" id="foxManMenuBtn" onclick="openFoxManMode()">
+                    <button class="card arcade-card mode-foxman" id="foxManMenuBtn" data-cat="FOX" onclick="openFoxManMode()">
+                        <div class="cat-indicator"></div>
                         <div class="arcade-card-icon">
                             <svg width="28" height="28" viewBox="0 0 100 100" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">

@@ -36,15 +36,17 @@
         grid-template-columns: 1fr;
         gap: 12px;
     }
+    .card.arcade-card,
     .arcade-card {
-        padding: 14px 16px;
-        gap: 14px;
-        min-height: 52px;
+        padding: 12px 14px 12px 0;
+        gap: 12px;
+        min-height: auto;
     }
     .arcade-card-icon {
         width: 44px;
         height: 44px;
         min-width: 44px;
+        margin-left: 10px;
     }
     .arcade-card-icon svg {
         width: 22px;
@@ -54,21 +56,19 @@
         font-size: 1.05rem;
     }
     .arcade-card-desc {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
     }
 }
 
+/* --- ARCADE CARDS (A1-A2 KART TASARIMI VE RENKLERİ İLE BİREBİR AYNI) --- */
+.card.arcade-card,
 .arcade-card {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
-    border-radius: var(--radius-lg);
-    padding: 22px 20px;
+    min-height: auto;
+    border-radius: 20px;
+    padding: 16px 18px 16px 0;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -85,85 +85,75 @@
                 background 0.15s ease-out;
 }
 
-[data-theme="light"] .arcade-card {
-    border-top: 1px solid rgba(255, 255, 255, 0.45);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+/* Sol Kenar Renkli Gösterge Çizgisi */
+.arcade-card .cat-indicator {
+    width: 4px;
+    align-self: stretch;
+    background: var(--accent-color, #fbbf24);
+    flex-shrink: 0;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-shadow: 0 0 10px var(--accent-color, #fbbf24);
+    transition: width 0.15s ease-out;
 }
 
-.arcade-card:hover {
-    transform: translateY(-2px);
-    border-top-color: rgba(255, 255, 255, 0.38);
+.arcade-card:hover .cat-indicator {
+    width: 6px;
 }
 
-.arcade-card:active {
-    transform: translateY(2px) scale(0.985);
-    box-shadow:
-        inset 0 2px 4px 0 rgba(0, 0, 0, 0.50),
-        0 1px 2px 0 rgba(0, 0, 0, 0.25);
-    transition-duration: 0.08s;
+/* Renk Haritası (B2, C1/Eng, Primary Temalarıyla Birebir Eşleşme) */
+.mode-speed {
+    --accent-color: #f59e0b;
+    --accent-color-rgb: 245, 158, 11;
+    --accent-glow: rgba(245, 158, 11, 0.25);
+}
+[data-theme="dark"] .mode-speed {
+    --accent-color: #fbbf24;
+    --accent-color-rgb: 251, 191, 36;
+    --accent-glow: rgba(251, 191, 36, 0.25);
 }
 
-/* Speed Match Card Gradient */
-.arcade-card.mode-speed {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.68) 0%, rgba(234, 88, 12, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(245, 158, 11, 0.35);
+.mode-rush {
+    --accent-color: #ec4899;
+    --accent-color-rgb: 236, 72, 153;
+    --accent-glow: rgba(236, 72, 153, 0.25);
+}
+[data-theme="dark"] .mode-rush {
+    --accent-color: #f472b6;
+    --accent-color-rgb: 244, 114, 182;
+    --accent-glow: rgba(244, 114, 182, 0.25);
 }
 
-.arcade-card.mode-speed:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.78) 0%, rgba(234, 88, 12, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(245, 158, 11, 0.50),
-        0 0 16px rgba(245, 158, 11, 0.35);
+.mode-foxman {
+    --accent-color: #ea580c;
+    --accent-color-rgb: 234, 88, 12;
+    --accent-glow: rgba(234, 88, 12, 0.25);
 }
-
-/* Typing Rush Card Gradient */
-.arcade-card.mode-rush {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.68) 0%, rgba(236, 72, 153, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(139, 92, 246, 0.35);
-}
-
-.arcade-card.mode-rush:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.78) 0%, rgba(236, 72, 153, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(139, 92, 246, 0.50),
-        0 0 16px rgba(139, 92, 246, 0.35);
+[data-theme="dark"] .mode-foxman {
+    --accent-color: #fb923c;
+    --accent-color-rgb: 251, 146, 60;
+    --accent-glow: rgba(251, 146, 60, 0.25);
 }
 
 .arcade-card-icon {
-    width: 54px;
-    height: 54px;
-    min-width: 54px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 14px;
+    background: rgba(var(--accent-color-rgb, 245, 158, 11), 0.14);
+    border: 1px solid rgba(var(--accent-color-rgb, 245, 158, 11), 0.25);
+    color: var(--accent-color, #fbbf24);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s ease;
+    margin-left: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .arcade-card:hover .arcade-card-icon {
-    transform: scale(1.1) rotate(-6deg);
+    transform: scale(1.08) rotate(-4deg);
+    background: rgba(var(--accent-color-rgb, 245, 158, 11), 0.22);
 }
 
 .arcade-card-content {
@@ -171,46 +161,91 @@
     flex-direction: column;
     gap: 3px;
     flex-grow: 1;
+    position: relative;
+    z-index: 2;
 }
 
 .arcade-card-title {
-    font-size: 1.15rem;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-size: 1.1rem;
     font-weight: 800;
     letter-spacing: -0.01em;
-    color: #ffffff;
+    color: #f8fafc;
+}
+
+[data-theme="light"] .arcade-card-title {
+    color: #0f172a;
 }
 
 .arcade-card-desc {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    color: #94a3b8;
     line-height: 1.35;
+}
+
+[data-theme="light"] .arcade-card-desc {
+    color: #475569;
 }
 
 .arcade-card-badge {
     align-self: flex-start;
-    margin-top: 6px;
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     font-weight: 800;
-    padding: 3px 10px;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.24);
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    background: var(--accent-color, #fbbf24);
     color: #ffffff;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    margin-bottom: 2px;
 }
 
 .arcade-card-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
-    opacity: 0.85;
-    transition: transform 0.25s ease;
+    opacity: 0.65;
+    color: #94a3b8;
+    margin-right: 4px;
+    flex-shrink: 0;
+    transition: transform 0.15s ease-out, opacity 0.15s ease-out, color 0.15s ease-out;
+}
+
+[data-theme="light"] .arcade-card-arrow {
+    color: #64748b;
 }
 
 .arcade-card:hover .arcade-card-arrow {
-    transform: translateX(4px);
+    transform: translateX(3px);
     opacity: 1;
+    color: #f8fafc;
+}
+
+[data-theme="light"] .arcade-card:hover .arcade-card-arrow {
+    color: #0f172a;
+}
+
+/* Kart İçi Soluk Filigran */
+.arcade-card::after {
+    content: attr(data-cat);
+    position: absolute;
+    right: 12px;
+    bottom: -6px;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--accent-color, #fbbf24);
+    opacity: 0.07;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.arcade-card:hover::after {
+    opacity: 0.14;
+    transform: translateY(-2px);
 }
 
 /* --- 2. SPEED MATCH GAME VIEW --- */
@@ -1097,25 +1132,7 @@
 /* --- 5. FOXMAN: ADAM ASMACA (ARCADE GAME 3) STYLES --- */
 /* ========================================================================= */
 
-.arcade-card.mode-foxman {
-    background: linear-gradient(135deg, rgba(234, 88, 12, 0.68) 0%, rgba(194, 65, 12, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(234, 88, 12, 0.35);
-}
 
-.arcade-card.mode-foxman:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(234, 88, 12, 0.78) 0%, rgba(194, 65, 12, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(234, 88, 12, 0.50),
-        0 0 16px rgba(234, 88, 12, 0.35);
-}
 
 /* Canlar Pili (Lives Bar) */
 .foxman-lives-pill {

@@ -40,14 +40,17 @@
         grid-template-columns: 1fr;
         gap: 12px;
     }
+    .card.practice-card,
     .practice-card {
-        padding: 14px 16px;
-        gap: 14px;
-        min-height: 52px;
+        padding: 12px 14px 12px 0;
+        gap: 12px;
+        min-height: auto;
     }
     .practice-card-icon {
         width: 44px;
         height: 44px;
+        min-width: 44px;
+        margin-left: 10px;
     }
     .practice-card-icon svg {
         width: 22px;
@@ -57,30 +60,27 @@
         font-size: 1.05rem;
     }
     .practice-card-desc {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
     }
 }
 
+/* --- PRACTICE CARDS (A1-A2 KART TASARIMI VE RENKLERİ İLE BİREBİR AYNI) --- */
+.card.practice-card,
 .practice-card {
-    border-radius: var(--radius-md);
-    padding: 20px 22px;
+    min-height: auto;
+    border-radius: 20px;
+    padding: 16px 18px 16px 0;
     cursor: pointer;
     text-align: left;
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: center;
-    gap: 18px;
-    color: white;
+    gap: 14px;
     outline: none;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    user-select: none;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    user-select: none;
     transform: translateZ(0);
     will-change: transform, box-shadow;
     transition: transform 0.15s ease-out,
@@ -89,93 +89,76 @@
                 background 0.15s ease-out;
 }
 
-/* Dikte Modu Kartı - Indigo Frosted Glass */
-.practice-card.mode-dictation {
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.65) 0%, rgba(55, 48, 163, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(79, 70, 229, 0.35);
+/* Sol Kenar Renkli Gösterge Çizgisi */
+.practice-card .cat-indicator {
+    width: 4px;
+    align-self: stretch;
+    background: var(--accent-color, #38bdf8);
+    flex-shrink: 0;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-shadow: 0 0 10px var(--accent-color, #38bdf8);
+    transition: width 0.15s ease-out;
 }
 
-.practice-card.mode-dictation:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.76) 0%, rgba(55, 48, 163, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(79, 70, 229, 0.50),
-        0 0 16px rgba(79, 70, 229, 0.35);
+.practice-card:hover .cat-indicator {
+    width: 6px;
 }
 
-/* Telaffuz Modu Kartı - Emerald Frosted Glass */
-.practice-card.mode-speaking {
-    background: linear-gradient(135deg, rgba(5, 150, 105, 0.65) 0%, rgba(6, 95, 70, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(5, 150, 105, 0.35);
+/* Renk Haritası (A1, B1, A2 Temalarıyla Birebir Eşleşme) */
+.mode-dictation {
+    --accent-color: #3b82f6;
+    --accent-color-rgb: 59, 130, 246;
+    --accent-glow: rgba(59, 130, 246, 0.25);
+}
+[data-theme="dark"] .mode-dictation {
+    --accent-color: #38bdf8;
+    --accent-color-rgb: 56, 189, 248;
+    --accent-glow: rgba(56, 189, 248, 0.25);
 }
 
-.practice-card.mode-speaking:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(5, 150, 105, 0.76) 0%, rgba(6, 95, 70, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(5, 150, 105, 0.50),
-        0 0 16px rgba(5, 150, 105, 0.35);
+.mode-speaking {
+    --accent-color: #10b981;
+    --accent-color-rgb: 16, 185, 129;
+    --accent-glow: rgba(16, 185, 129, 0.25);
+}
+[data-theme="dark"] .mode-speaking {
+    --accent-color: #34d399;
+    --accent-color-rgb: 52, 211, 153;
+    --accent-glow: rgba(52, 211, 153, 0.25);
 }
 
-/* Cümle Yapbozu Kartı - Cyan & Violet Frosted Glass */
-.practice-card.mode-scramble {
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.65) 0%, rgba(99, 102, 241, 0.78) 100%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
-        0 2px 4px 0 rgba(0, 0, 0, 0.20),
-        0 8px 20px -2px rgba(2, 132, 199, 0.35);
+.mode-scramble {
+    --accent-color: #06b6d4;
+    --accent-color-rgb: 6, 182, 212;
+    --accent-glow: rgba(6, 182, 212, 0.25);
 }
-
-.practice-card.mode-scramble:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.76) 0%, rgba(99, 102, 241, 0.88) 100%);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-        0 4px 8px 0 rgba(0, 0, 0, 0.25),
-        0 14px 28px -4px rgba(2, 132, 199, 0.50),
-        0 0 16px rgba(2, 132, 199, 0.35);
-}
-
-.practice-card:active {
-    transform: translateY(2px) scale(0.985);
-    box-shadow:
-        inset 0 2px 4px 0 rgba(0, 0, 0, 0.50),
-        0 1px 2px 0 rgba(0, 0, 0, 0.25);
-    transition-duration: 0.08s;
+[data-theme="dark"] .mode-scramble {
+    --accent-color: #2dd4bf;
+    --accent-color-rgb: 45, 212, 191;
+    --accent-glow: rgba(45, 212, 191, 0.25);
 }
 
 .practice-card-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 14px;
+    background: rgba(var(--accent-color-rgb, 59, 130, 246), 0.14);
+    border: 1px solid rgba(var(--accent-color-rgb, 59, 130, 246), 0.25);
+    color: var(--accent-color, #38bdf8);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    backdrop-filter: blur(8px);
-    transition: transform 0.3s ease;
+    margin-left: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .practice-card:hover .practice-card-icon {
     transform: scale(1.08) rotate(-4deg);
+    background: rgba(var(--accent-color-rgb, 59, 130, 246), 0.22);
 }
 
 .practice-card-content {
@@ -183,45 +166,91 @@
     flex-direction: column;
     gap: 3px;
     flex-grow: 1;
+    position: relative;
+    z-index: 2;
 }
 
 .practice-card-title {
-    font-size: 1.12rem;
-    font-weight: 700;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-size: 1.1rem;
+    font-weight: 800;
     letter-spacing: -0.01em;
-    color: #ffffff;
+    color: #f8fafc;
+}
+
+[data-theme="light"] .practice-card-title {
+    color: #0f172a;
 }
 
 .practice-card-desc {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+    color: #94a3b8;
     line-height: 1.35;
+}
+
+[data-theme="light"] .practice-card-desc {
+    color: #475569;
 }
 
 .practice-card-badge {
     align-self: flex-start;
-    margin-top: 4px;
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    background: var(--accent-color, #38bdf8);
     color: #ffffff;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    margin-bottom: 2px;
 }
 
 .practice-card-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.85;
-    transition: transform 0.25s ease;
+    opacity: 0.65;
+    color: #94a3b8;
+    margin-right: 4px;
+    flex-shrink: 0;
+    transition: transform 0.15s ease-out, opacity 0.15s ease-out, color 0.15s ease-out;
+}
+
+[data-theme="light"] .practice-card-arrow {
+    color: #64748b;
 }
 
 .practice-card:hover .practice-card-arrow {
-    transform: translateX(4px);
+    transform: translateX(3px);
     opacity: 1;
+    color: #f8fafc;
+}
+
+[data-theme="light"] .practice-card:hover .practice-card-arrow {
+    color: #0f172a;
+}
+
+/* Kart İçi Soluk Filigran */
+.practice-card::after {
+    content: attr(data-cat);
+    position: absolute;
+    right: 12px;
+    bottom: -6px;
+    font-family: var(--font-heading, "Outfit", sans-serif);
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--accent-color, #38bdf8);
+    opacity: 0.07;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.practice-card:hover::after {
+    opacity: 0.14;
+    transform: translateY(-2px);
 }
 
 /* --- PRACTICE VIEW PANELS (DICTATION & SPEAKING) --- */
@@ -435,9 +464,11 @@
     0% {
         box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65), 0 0 0 0 rgba(239, 68, 68, 0.3);
     }
+
     50% {
         box-shadow: 0 0 0 16px rgba(239, 68, 68, 0.25), 0 0 0 32px rgba(239, 68, 68, 0);
     }
+
     100% {
         box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 0 0 0 rgba(239, 68, 68, 0);
     }
@@ -480,9 +511,17 @@
     gap: 6px;
 }
 
-.score-pass { color: var(--correct); }
-.score-warn { color: #f59e0b; }
-.score-fail { color: var(--incorrect); }
+.score-pass {
+    color: var(--correct);
+}
+
+.score-warn {
+    color: #f59e0b;
+}
+
+.score-fail {
+    color: var(--incorrect);
+}
 
 .word-diff-flow {
     font-size: 1.25rem;
@@ -782,8 +821,8 @@ body.in-quiz-mode .app-container {
     background: linear-gradient(145deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.92) 100%);
     border: 1.5px solid rgba(129, 140, 248, 0.32);
     box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.55),
-                0 0 24px rgba(99, 102, 241, 0.12),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 0 24px rgba(99, 102, 241, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Ambient subtle radial glow inside card */
@@ -883,10 +922,12 @@ body.in-quiz-mode .app-container {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6);
     }
+
     50% {
         transform: scale(1.16);
         box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
     }
+
     100% {
         transform: scale(1);
         box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
@@ -966,9 +1007,9 @@ body.in-quiz-mode .app-container {
     width: 100%;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.2s ease,
-                background-color 0.2s ease,
-                box-shadow 0.2s ease;
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
     will-change: transform, box-shadow, background-color;
     user-select: none;
     overflow: visible;
@@ -1071,10 +1112,12 @@ body.in-quiz-mode .app-container {
         opacity: 0;
         transform: scale(0.2) rotate(-20deg);
     }
+
     70% {
         opacity: 1;
         transform: scale(1.2) rotate(6deg);
     }
+
     100% {
         opacity: 1;
         transform: scale(1) rotate(0deg);
@@ -1182,10 +1225,12 @@ body.in-quiz-mode .app-container {
         opacity: 0;
         transform: translateY(8px) scale(0.7);
     }
+
     30% {
         opacity: 1;
         transform: translateY(-6px) scale(1.06);
     }
+
     100% {
         opacity: 0;
         transform: translateY(-26px) scale(0.95);
@@ -1204,15 +1249,27 @@ body.in-quiz-mode .app-container {
     animation: particleBurstUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.mini-xp-particle.p-0 { background: #34d399; box-shadow: 0 0 6px #34d399; }
-.mini-xp-particle.p-1 { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
-.mini-xp-particle.p-2 { background: #a7f3d0; box-shadow: 0 0 6px #10b981; }
+.mini-xp-particle.p-0 {
+    background: #34d399;
+    box-shadow: 0 0 6px #34d399;
+}
+
+.mini-xp-particle.p-1 {
+    background: #fbbf24;
+    box-shadow: 0 0 6px #fbbf24;
+}
+
+.mini-xp-particle.p-2 {
+    background: #a7f3d0;
+    box-shadow: 0 0 6px #10b981;
+}
 
 @keyframes particleBurstUp {
     0% {
         opacity: 1;
         transform: translate(0, 0) scale(0.5);
     }
+
     100% {
         opacity: 0;
         transform: translate(var(--tx, 0px), var(--ty, -28px)) scale(1.15);
@@ -1233,6 +1290,7 @@ body.in-quiz-mode .app-container {
         opacity: 1;
         transform: translateX(0) scale(1);
     }
+
     100% {
         opacity: 0;
         transform: translateX(-28px) scale(0.98);
@@ -1244,6 +1302,7 @@ body.in-quiz-mode .app-container {
         opacity: 0;
         transform: translateX(28px) scale(0.98);
     }
+
     100% {
         opacity: 1;
         transform: translateX(0) scale(1);
@@ -1252,16 +1311,39 @@ body.in-quiz-mode .app-container {
 
 /* Keyframes: bounceShort, shakeSoft, correctPulseGlow */
 @keyframes bounceShort {
-    0% { transform: translateY(0); }
-    40% { transform: translateY(-5px); }
-    75% { transform: translateY(1px); }
-    100% { transform: translateY(0); }
+    0% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-5px);
+    }
+
+    75% {
+        transform: translateY(1px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
 }
 
 @keyframes shakeSoft {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-7px); }
-    40%, 80% { transform: translateX(7px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-7px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(7px);
+    }
 }
 
 @keyframes correctPulseGlow {
@@ -1269,6 +1351,7 @@ body.in-quiz-mode .app-container {
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
         transform: scale(1);
     }
+
     100% {
         box-shadow: 0 0 18px 2px rgba(16, 185, 129, 0.45);
         transform: scale(1.01);
@@ -1288,35 +1371,43 @@ body.in-quiz-mode .app-container {
 }
 
 /* Mobil & Dar Ekran Dengelemesi (Taşmasız 100dvh) */
-@media (max-height: 700px), (max-width: 480px) {
+@media (max-height: 700px),
+(max-width: 480px) {
     #quizView.active {
         gap: 8px;
         padding-bottom: 4px;
     }
+
     .flashcard-wrapper {
         min-height: 130px;
         max-height: 185px;
     }
+
     .flashcard {
         min-height: 130px;
     }
+
     .flashcard-front,
     .flashcard-back {
         padding: 14px 16px;
     }
+
     .flashcard-word,
     .question-word {
         font-size: 1.9rem;
     }
+
     .options-grid,
     .quiz-options-container {
         gap: 8px;
     }
+
     .quiz-option-btn,
     .option-btn {
         padding: 11px 14px;
         font-size: 0.96rem;
     }
+
     .option-indicator {
         width: 30px;
         height: 30px;
