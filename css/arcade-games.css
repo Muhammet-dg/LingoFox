@@ -1158,186 +1158,213 @@
 }
 
 /* =========================================================================
-   FOXMAN / ADAM ASMACA - SAHNE & DİNAMİK PARÇA DÜŞME ANİMASYONLARI
+   STICKMAN (ÇUBUK ADAM) - KOPAN PARÇA & ADAM ASMACA ANİMASYONLARI
    ========================================================================= */
+
+:root {
+    --sm-stroke: #ea580c;
+    --sm-head-fill: #ffffff;
+    --sm-eye-fill: #0f172a;
+    --sm-ground: rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] {
+    --sm-stroke: #f97316;
+    --sm-head-fill: #1e293b;
+    --sm-eye-fill: #ffffff;
+    --sm-ground: rgba(255, 255, 255, 0.22);
+}
 
 .foxman-mascot-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 6px 0 12px;
-    min-height: 185px;
+    margin: 4px 0 10px;
+    min-height: 180px;
     position: relative;
     overflow: visible;
 }
 
-.hangman-stage {
-    width: 260px;
-    height: 185px;
+.stickman-stage {
+    width: 230px;
+    height: 180px;
     max-width: 95%;
     display: block;
     margin: 0 auto;
-    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.22));
     overflow: visible;
-    transition: transform 0.3s ease;
 }
 
-/* 1. Darağacı ve İp */
-.gallows-group {
-    transition: filter 0.3s ease;
+/* Çubuk Adam Hatları */
+.sm-limb {
+    stroke: var(--sm-stroke, #ea580c);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: opacity 0.2s ease;
 }
 
-.rope-assembly {
-    transform-origin: 156px 20px;
-    transition: transform 0.3s ease;
+.sm-joint {
+    fill: var(--sm-stroke, #ea580c);
 }
 
-.rope-assembly.rope-sway {
-    animation: gallowsRopeSway 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+.sm-head-circle {
+    fill: var(--sm-head-fill, #ffffff);
+    stroke: var(--sm-stroke, #ea580c);
+    stroke-width: 3.5;
+    transition: all 0.3s ease;
 }
 
-@keyframes gallowsRopeSway {
-    0% { transform: rotate(0deg); }
-    20% { transform: rotate(8deg); }
-    40% { transform: rotate(-7deg); }
-    60% { transform: rotate(4deg); }
-    80% { transform: rotate(-2deg); }
-    100% { transform: rotate(0deg); }
+.sm-eye {
+    fill: var(--sm-eye-fill, #0f172a);
+    transition: all 0.2s ease;
 }
 
-/* 2. Düşen/Giden Tahta İskele Parçaları (Her Bilinmeyen Cevapta Bir Parça Gider) */
-.scaffold-plank {
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    transform-origin: center center;
+.sm-mouth {
+    stroke: var(--sm-eye-fill, #0f172a);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    transition: all 0.2s ease;
 }
 
-.scaffold-plank.plank-dropping {
-    animation: plankTumbleDrop 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+.stickman-ground {
+    stroke: var(--sm-ground, rgba(255, 255, 255, 0.2));
+    stroke-width: 3.5;
+    stroke-linecap: round;
 }
 
-@keyframes plankTumbleDrop {
-    0% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-    }
-    20% {
-        transform: translate(2px, 6px) rotate(15deg) scale(1.05);
-        opacity: 0.95;
-    }
-    50% {
-        transform: translate(6px, 32px) rotate(55deg) scale(0.9);
-        opacity: 0.8;
-    }
-    100% {
-        transform: translate(14px, 85px) rotate(110deg) scale(0.6);
-        opacity: 0;
-    }
+.sm-sweat {
+    fill: #38bdf8;
+    filter: drop-shadow(0 2px 4px rgba(56, 189, 248, 0.5));
+    animation: sweatDropDrip 1.2s infinite ease-in;
 }
 
-.scaffold-plank.plank-saved {
-    fill: #10b981 !important;
-    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6));
-    animation: plankGlowSave 0.6s ease-out;
+@keyframes sweatDropDrip {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { transform: translateY(0); opacity: 1; }
+    80% { transform: translateY(6px); opacity: 1; }
+    100% { transform: translateY(12px); opacity: 0; }
 }
 
-@keyframes plankGlowSave {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+/* 1. HATA: Sağ Bacak Kopuşu */
+.limb-break-right-leg {
+    animation: rightLegSnapDrop 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+    transform-origin: 110px 110px;
 }
 
-.stilt-collapse {
-    animation: stiltFall 0.7s forwards ease-in;
-    transform-origin: bottom center;
+@keyframes rightLegSnapDrop {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    20% { transform: translate(6px, -4px) rotate(20deg); opacity: 1; }
+    50% { transform: translate(18px, 25px) rotate(65deg); opacity: 0.85; }
+    100% { transform: translate(32px, 80px) rotate(120deg); opacity: 0; }
 }
 
-@keyframes stiltFall {
-    0% { transform: rotate(0deg); opacity: 1; }
-    50% { transform: rotate(35deg) translate(5px, 10px); opacity: 0.6; }
-    100% { transform: rotate(70deg) translate(15px, 40px); opacity: 0; }
+/* 2. HATA: Sol Bacak Kopuşu */
+.limb-break-left-leg {
+    animation: leftLegSnapDrop 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+    transform-origin: 110px 110px;
 }
 
-/* 3. Adam Asmaca Figür Parçaları Belirme Animasyonu */
-.hm-part {
-    transition: opacity 0.3s ease;
-    transform-origin: 156px 54px;
+@keyframes leftLegSnapDrop {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    20% { transform: translate(-6px, -4px) rotate(-20deg); opacity: 1; }
+    50% { transform: translate(-18px, 25px) rotate(-65deg); opacity: 0.85; }
+    100% { transform: translate(-32px, 80px) rotate(-120deg); opacity: 0; }
 }
 
-.hm-part.hm-pop {
-    animation: hmPartSpringPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+/* 3. HATA: Sağ Kol Kopuşu */
+.limb-break-right-arm {
+    animation: rightArmSnapFly 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    transform-origin: 110px 72px;
 }
 
-@keyframes hmPartSpringPop {
-    0% {
-        opacity: 0;
-        transform: scale(0.2) translateY(-10px);
-    }
-    65% {
-        opacity: 1;
-        transform: scale(1.18) translateY(2px);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+@keyframes rightArmSnapFly {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    30% { transform: translate(15px, -12px) rotate(45deg); opacity: 0.95; }
+    70% { transform: translate(35px, 25px) rotate(115deg); opacity: 0.7; }
+    100% { transform: translate(50px, 75px) rotate(190deg); opacity: 0; }
 }
 
-/* 4. Toz / Kıvılcım Parçacıkları (Plank Break Particles) */
-.dust-particle {
-    animation: dustParticleExplode 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+/* 4. HATA: Sol Kol Kopuşu */
+.limb-break-left-arm {
+    animation: leftArmSnapFly 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    transform-origin: 110px 72px;
 }
 
-@keyframes dustParticleExplode {
-    0% {
-        opacity: 0.9;
-        transform: translate(0, 0) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--dx, 10px), var(--dy, -15px)) scale(0.2);
-    }
+@keyframes leftArmSnapFly {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    30% { transform: translate(-15px, -12px) rotate(-45deg); opacity: 0.95; }
+    70% { transform: translate(-35px, 25px) rotate(-115deg); opacity: 0.7; }
+    100% { transform: translate(-50px, 75px) rotate(-190deg); opacity: 0; }
 }
 
-/* 5. Kritik Aşama (5. Hata) ve Yenilgi (6. Hata) */
-.hangman-stage.stage-danger {
-    animation: stagePulseWarning 1.2s ease-in-out infinite alternate;
+/* 5. HATA: Gövde Kopuşu ("Kafası Kalana Kadar") */
+.limb-break-body {
+    animation: bodySnapDrop 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+    transform-origin: 110px 56px;
 }
 
-@keyframes stagePulseWarning {
-    0% { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28)); }
-    100% { filter: drop-shadow(0 6px 18px rgba(239, 68, 68, 0.45)); }
+@keyframes bodySnapDrop {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    30% { transform: translate(2px, 12px) rotate(15deg); opacity: 0.9; }
+    100% { transform: translate(6px, 80px) rotate(35deg); opacity: 0; }
 }
 
-.hangman-stage.state-defeated .hangman-figure {
-    animation: defeatedSadSway 2.8s ease-in-out infinite;
-    transform-origin: 156px 51px;
-    transform: translateY(6px);
-    transition: transform 0.45s ease-out;
+/* Sadece Kafa Kaldığında Panik Titremesi */
+.head-only-panic {
+    animation: headTerrorTremble 0.25s infinite alternate ease-in-out;
+    transform-origin: 110px 40px;
 }
 
-@keyframes defeatedSadSway {
-    0%, 100% { transform: translateY(6px) rotate(0deg); }
-    25% { transform: translateY(6px) rotate(5deg); }
-    75% { transform: translateY(6px) rotate(-5deg); }
+@keyframes headTerrorTremble {
+    0% { transform: translate(-2px, -1px) rotate(-3deg); }
+    100% { transform: translate(2px, 1px) rotate(3deg); }
 }
 
-/* 6. Zafer (Kurtarma) Durumu */
-.hangman-stage.state-victory #ropeLine,
-.hangman-stage.state-victory #ropeNoose {
-    opacity: 0;
-    transition: opacity 0.35s ease-out;
+/* 6. HATA: Canlar Bittiğinde Kafanın Yere Düşmesi (Crash & Roll) */
+.head-crash-down {
+    animation: headCrashAndRoll 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    transform-origin: 110px 40px;
 }
 
-.hangman-stage.state-victory .hangman-figure {
-    animation: victoryBounceCelebrate 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    transform-origin: 156px 140px;
+@keyframes headCrashAndRoll {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(0, 105px) rotate(180deg); }
+    60% { transform: translate(10px, 92px) rotate(230deg); }
+    80% { transform: translate(18px, 105px) rotate(260deg); }
+    100% { transform: translate(22px, 105px) rotate(270deg); }
 }
 
-@keyframes victoryBounceCelebrate {
+/* Kıvılcım / Kopma Parçacıkları */
+.spark-particle {
+    animation: sparkFlyOut 0.55s ease-out forwards;
+}
+
+@keyframes sparkFlyOut {
+    0% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+
+/* Vurulduğunda Sarsılma */
+.stickman-figure.hit-shake {
+    animation: stickmanHitShake 0.4s ease-in-out;
+}
+
+@keyframes stickmanHitShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* Zafer Dansı */
+.stickman-figure.victory-dance {
+    animation: stickmanVictoryHop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate;
+    transform-origin: 110px 150px;
+}
+
+@keyframes stickmanVictoryHop {
     0% { transform: translateY(0) scale(1); }
-    25% { transform: translateY(6px) scale(1.06, 0.94); }
-    50% { transform: translateY(-16px) scale(0.96, 1.05); }
-    75% { transform: translateY(-4px) scale(1.02); }
-    100% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-16px) scale(1.05); }
 }
 
 /* İpucu Kartı */
