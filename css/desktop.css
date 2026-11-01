@@ -1,8 +1,8 @@
 /* ========================================================================= */
 /* --- LINGOFOX DESKTOP & WIDESCREEN RESPONSIVE DESIGN SYSTEM --- */
 /* ========================================================================= */
-/* This stylesheet provides modern, full-width desktop ergonomics for PC/Mac */
-/* displays while preserving 100% of the mobile PWA experience below 768px. */
+/* Provides modern, full-width desktop ergonomics for PC/Mac displays       */
+/* while preserving 100% of the mobile PWA experience below 768px.          */
 /* ========================================================================= */
 
 /* ========================================================================= */
@@ -539,58 +539,7 @@
         box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.25);
     }
 
-    /* --- Game & Quiz Stage Arena (Pixel-Aligned, Focused Layout) --- */
-    #quizView {
-        max-width: 780px !important;
-        margin: 0 auto !important;
-    }
-
-    #quizView .quiz-top-header {
-        max-width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #quizView .flashcard-wrapper {
-        max-width: 100% !important;
-        margin: 20px 0 26px 0 !important;
-    }
-
-    #quizView .flashcard {
-        min-height: 230px;
-        border-radius: 24px;
-        padding: 28px;
-    }
-
-    #quizView .flashcard-word {
-        font-size: 2.3rem;
-        font-weight: 800;
-    }
-
-    .options-grid,
-    .quiz-options-container {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 14px !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-    }
-
-    .quiz-option-btn,
-    .option-btn {
-        min-height: 60px;
-        font-size: 1.05rem;
-        padding: 14px 18px;
-        border-radius: 16px;
-        cursor: pointer;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .quiz-option-btn:hover,
-    .option-btn:hover {
-        transform: translateY(-2px);
-    }
-
-    /* Result View Card */
+    /* --- Result View Card --- */
     #resultView {
         max-width: 620px !important;
         margin: 0 auto !important;
@@ -609,7 +558,7 @@
         gap: 16px;
     }
 
-    /* Dictation & Speaking Practice Panels */
+    /* --- Dictation & Speaking Practice Panels --- */
     #dictationView,
     #speakingView {
         max-width: 820px !important;
@@ -630,7 +579,7 @@
         padding: 16px 18px;
     }
 
-    /* Scramble Sentence View */
+    /* --- Scramble Sentence View --- */
     #scrambleView {
         max-width: 820px !important;
         margin: 0 auto !important;
@@ -644,13 +593,15 @@
         margin-right: auto;
     }
 
-    /* Speed Match Grid */
+    /* --- Speed Match Grid --- */
     #speedMatchView {
+        width: 100% !important;
         max-width: 820px !important;
         margin: 0 auto !important;
     }
 
     .speed-match-grid {
+        width: 100% !important;
         max-width: 760px;
         margin: 0 auto;
         gap: 14px;
@@ -663,35 +614,9 @@
         cursor: pointer;
     }
 
-    /* Typing Rush Stage */
-    #typingRushView {
-        max-width: 840px !important;
-        margin: 0 auto !important;
-    }
-
-    .typing-rush-container {
-        max-width: 100%;
-        margin: 0 auto;
-    }
-
-    .typing-stage {
-        height: 500px;
-        border-radius: 22px;
-    }
-
-    .typing-rush-input-row {
-        max-width: 540px;
-        margin: 20px auto 0 auto;
-    }
-
-    .typing-input {
-        font-size: 1.15rem;
-        padding: 14px 20px;
-        border-radius: 16px;
-    }
-
-    /* FoxMan Hangman View */
+    /* --- FoxMan Hangman View --- */
     #foxManView {
+        width: 100% !important;
         max-width: 860px !important;
         margin: 0 auto !important;
     }
@@ -748,7 +673,335 @@
 }
 
 /* ========================================================================= */
-/* 3. WIDESCREEN MONITORS (>= 1440px)                                       */
+/* 3. DESKTOP QUIZ VIEW OVERHAUL (PERFECT VERTICAL CLEARANCE & SPACING)       */
+/* ========================================================================= */
+@media (min-width: 768px) {
+    /* Prevent mobile height lock on desktop */
+    body.in-quiz-mode {
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+    }
+
+    body.in-quiz-mode .app-container {
+        height: auto !important;
+        min-height: calc(100vh - 68px) !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 24px 32px 56px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+    }
+
+    #quizView {
+        width: 100% !important;
+        max-width: 780px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Quiz view must NOT use space-between on desktop; natural compact stack */
+    #quizView.active {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        gap: 16px !important;
+        padding: 0 0 40px 0 !important;
+    }
+
+    #quizView .quiz-top-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 2px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #quizView .progress-container {
+        width: 100% !important;
+        margin-bottom: 12px !important;
+        height: 6px !important;
+        border-radius: 4px !important;
+    }
+
+    #quizView .flashcard-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 180px !important;
+        max-height: 220px !important;
+        margin: 0 0 16px 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    #quizView .flashcard {
+        min-height: 180px !important;
+        max-height: 220px !important;
+        border-radius: 22px !important;
+        padding: 20px 28px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    #quizView .flashcard-word {
+        font-size: 2.1rem !important;
+        font-weight: 800 !important;
+        margin: 4px 0 !important;
+    }
+
+    #quizView .flashcard-prompt-hint {
+        font-size: 0.88rem !important;
+        opacity: 0.85 !important;
+    }
+
+    /* Quiz 2x2 Options Grid with ample clearance from bottom edge */
+    .options-grid,
+    .quiz-options-container {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 28px 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .quiz-option-btn,
+    .option-btn {
+        min-height: 56px !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        padding: 13px 18px !important;
+        border-radius: 16px !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    .quiz-option-btn:hover,
+    .option-btn:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .quiz-option-btn:active,
+    .option-btn:active {
+        transform: translateY(1px) !important;
+    }
+}
+
+/* ========================================================================= */
+/* 4. DESKTOP TYPING RUSH OVERHAUL (FULL-WIDTH MODERN ARCADE BOARD)         */
+/* ========================================================================= */
+@media (min-width: 768px) {
+    /* Unlock body height locks on desktop */
+    body.in-arcade-mode {
+        height: auto !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+    }
+
+    body.in-arcade-mode .app-container {
+        height: auto !important;
+        min-height: calc(100vh - 68px) !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 24px 32px 56px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+    }
+
+    #typingRushView {
+        width: 100% !important;
+        max-width: 920px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        /* Do NOT put display: flex here so that inactive view stays display: none */
+    }
+
+    #typingRushView.active,
+    #typingRushView.view.active {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        gap: 14px !important;
+        padding-bottom: 36px !important;
+    }
+
+    #typingRushView .sections-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 8px !important;
+    }
+
+    #typingRushView .arcade-header-bar {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 12px 24px !important;
+        min-height: 52px !important;
+        border-radius: 18px !important;
+        margin-bottom: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    #typingRushView .lives-box {
+        font-size: 1.4rem !important;
+        gap: 6px !important;
+    }
+
+    #typingRushView .arcade-stat-pill {
+        padding: 7px 18px !important;
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Container fills full 920px width */
+    .typing-rush-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Full-width widescreen arcade stage */
+    .typing-stage {
+        width: 100% !important;
+        height: 500px !important;
+        min-height: 500px !important;
+        border-radius: 24px !important;
+        border: 2px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    [data-theme="light"] .typing-stage {
+        border: 2px solid rgba(0, 0, 0, 0.08) !important;
+        box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.1), inset 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+    }
+
+    .laser-baseline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ef4444 0%, #f43f5e 50%, #ef4444 100%);
+        box-shadow: 0 0 16px #ef4444, 0 0 30px #f43f5e;
+    }
+
+    .laser-danger-glow {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        background: linear-gradient(to top, rgba(239, 68, 68, 0.18) 0%, transparent 100%);
+        pointer-events: none;
+    }
+
+    /* Desktop Input Row */
+    .typing-rush-input-row {
+        width: 100% !important;
+        max-width: 640px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .typing-input {
+        width: 100% !important;
+        min-height: 56px !important;
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        border-radius: 18px !important;
+        padding: 14px 24px !important;
+        text-align: center !important;
+        letter-spacing: 0.8px !important;
+        box-sizing: border-box !important;
+        background: var(--card-bg) !important;
+        border: 2px solid var(--border-color) !important;
+        color: var(--text-main) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .typing-input:focus {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 4px var(--primary-glow), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+        outline: none !important;
+    }
+
+    /* Falling Words on Desktop */
+    .falling-word {
+        padding: 10px 24px !important;
+        border-radius: 9999px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 3px !important;
+    }
+
+    .falling-word .fw-text {
+        font-size: 1.35rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.2px !important;
+    }
+
+    .falling-word .fw-hint {
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+    }
+}
+
+/* ========================================================================= */
+/* 5. SHORT LAPTOP SCREENS (max-height: 740px)                               */
+/* ========================================================================= */
+@media (min-width: 768px) and (max-height: 740px) {
+    #quizView .flashcard-wrapper,
+    #quizView .flashcard {
+        min-height: 150px !important;
+        max-height: 185px !important;
+        padding: 14px 22px !important;
+    }
+
+    #quizView .flashcard-word {
+        font-size: 1.75rem !important;
+    }
+
+    .quiz-option-btn,
+    .option-btn {
+        min-height: 48px !important;
+        padding: 10px 16px !important;
+        font-size: 0.98rem !important;
+    }
+
+    .typing-stage {
+        height: 380px !important;
+        min-height: 380px !important;
+    }
+}
+
+/* ========================================================================= */
+/* 6. WIDESCREEN MONITORS (>= 1440px)                                       */
 /* ========================================================================= */
 @media (min-width: 1440px) {
     .top-app-bar-container {
