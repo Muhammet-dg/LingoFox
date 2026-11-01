@@ -943,26 +943,53 @@
                     <div id="dictationProgressFill" class="dictation-progress-fill" style="width: 10%;"></div>
                 </div>
 
-                <!-- Dinleme Kontrolleri (Hero Audio Hub) -->
+                <!-- Dinleme Kontrolleri (Hero Audio Hub & Birleşik Hız Kutusu) -->
                 <div class="dictation-audio-dock">
-                    <button class="dictation-btn-hero" onclick="dictationPlayAudio(1.0)" title="Cümleyi Dinle (Normal Hız)">
+                    <button class="dictation-btn-hero" onclick="dictationPlayAudio()" title="Cümleyi Dinle">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                         </svg>
-                        <span>Dinle (1.0x)</span>
+                        <span>Dinle</span>
                     </button>
 
-                    <button class="dictation-btn-sub slow" onclick="dictationPlayAudio(0.75)" title="Yavaş Hızda Dinle (0.75x)">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        <span>Yavaş (0.75x)</span>
-                    </button>
+                    <!-- Hız Seçim Kutusu (1.0x, 0.75x, 0.5x Alt Alta Açılan Menü) -->
+                    <div class="dictation-speed-box" id="dictationSpeedBox">
+                        <button type="button" class="dictation-speed-btn" onclick="toggleDictationSpeedMenu(event)" id="dictationSpeedBtn" title="Oynatma Hızını Seç" aria-haspopup="true" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span id="dictationSpeedLabel">1.0x</span>
+                            <svg class="speed-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
 
+                        <div class="dictation-speed-menu" id="dictationSpeedMenu" role="menu">
+                            <div class="speed-menu-header">Ses Hızı</div>
+                            <button type="button" class="speed-menu-item active" data-speed="1.0" onclick="selectDictationSpeed(1.0, event)" role="menuitem">
+                                <span class="speed-badge">1.0x</span>
+                                <span class="speed-title">Normal</span>
+                                <span class="speed-check">✓</span>
+                            </button>
+                            <button type="button" class="speed-menu-item" data-speed="0.75" onclick="selectDictationSpeed(0.75, event)" role="menuitem">
+                                <span class="speed-badge">0.75x</span>
+                                <span class="speed-title">Yavaş</span>
+                                <span class="speed-check">✓</span>
+                            </button>
+                            <button type="button" class="speed-menu-item" data-speed="0.5" onclick="selectDictationSpeed(0.5, event)" role="menuitem">
+                                <span class="speed-badge">0.5x</span>
+                                <span class="speed-title">Çok Yavaş</span>
+                                <span class="speed-check">✓</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- İpucu Butonu -->
                     <button class="dictation-btn-sub hint" onclick="toggleDictationHint()" title="Türkçe İpucu Göster">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">

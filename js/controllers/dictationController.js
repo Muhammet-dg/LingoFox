@@ -6,7 +6,8 @@
         const dictationState = {
             list: [...mockSentences],
             currentIndex: 0,
-            isWeakOnly: false
+            isWeakOnly: false,
+            currentSpeed: 1.0
         };
 
         function openDictationMode(filterWeak = false) {
@@ -90,19 +91,81 @@
                 if (inputEl) inputEl.focus();
             }, 400);
 
-            // İlk açılışta veya geçişte cümleyi dinlet
+            // İlk açılışta veya geçişte cümleyi seçilen hızda dinlet
             if (autoPlay) {
                 setTimeout(() => {
-                    dictationPlayAudio(1.0);
+                    dictationPlayAudio(dictationState.currentSpeed || 1.0);
                 }, 450);
             }
         }
 
-        function dictationPlayAudio(rate = 1.0) {
+        function dictationPlayAudio(rate) {
+            const playRate = (typeof rate === 'number') ? rate : (dictationState.currentSpeed || 1.0);
             const current = dictationState.list[dictationState.currentIndex];
             if (current) {
-                pronounceSentence(current.english_sentence, rate);
+                pronounceSentence(current.english_sentence, playRate);
             }
+        }
+
+        function toggleDictationSpeedMenu(e) {
+            if (e) {
+                e.stopPropagation();
+            }
+            const menu = document.getElementById("dictationSpeedMenu");
+            const btn = document.getElementById("dictationSpeedBtn");
+            if (!menu) return;
+            const isOpen = menu.classList.toggle("is-open");
+            if (btn) {
+                btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            }
+        }
+
+        function selectDictationSpeed(speed, e) {
+            if (e) {
+                e.stopPropagation();
+            }
+            dictationState.currentSpeed = speed;
+
+            // UI Label Güncelle (1.0x, 0.75x, 0.5x)
+            const labelEl = document.getElementById("dictationSpeedLabel");
+            if (labelEl) {
+                labelEl.innerText = `${speed}x`;
+            }
+
+            // Aktif Sınıfı Güncelle
+            const items = document.querySelectorAll(".speed-menu-item");
+            items.forEach(item => {
+                const s = parseFloat(item.getAttribute("data-speed"));
+                if (Math.abs(s - speed) < 0.01) {
+                    item.classList.add("active");
+                } else {
+                    item.classList.remove("active");
+                }
+            });
+
+            // Menüyü Kapat
+            const menu = document.getElementById("dictationSpeedMenu");
+            if (menu) menu.classList.remove("is-open");
+            const btn = document.getElementById("dictationSpeedBtn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+
+            // Seçilen hızda cümleyi anında dinlet
+            dictationPlayAudio(speed);
+        }
+
+        // Dropdown dışına tıklandığında menüyü kapat
+        if (typeof document !== 'undefined') {
+            document.addEventListener("click", (e) => {
+                const box = document.getElementById("dictationSpeedBox");
+                if (box && !box.contains(e.target)) {
+                    const menu = document.getElementById("dictationSpeedMenu");
+                    if (menu && menu.classList.contains("is-open")) {
+                        menu.classList.remove("is-open");
+                        const btn = document.getElementById("dictationSpeedBtn");
+                        if (btn) btn.setAttribute("aria-expanded", "false");
+                    }
+                }
+            });
         }
 
         function toggleDictationHint() {
@@ -238,4 +301,6 @@ if (typeof window !== 'undefined') {
     window.dictationCheck = dictationCheck;
     window.dictationNext = dictationNext;
     window.dictationPrev = dictationPrev;
+    window.toggleDictationSpeedMenu = toggleDictationSpeedMenu;
+    window.selectDictationSpeed = selectDictationSpeed;
 }
