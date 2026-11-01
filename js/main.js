@@ -793,3 +793,21 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+
+
+// --- URL Parameter View Router (Deep-Linking & Direct Testing) ---
+window.addEventListener("load", () => {
+    try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const reqView = urlParams.get('view');
+        if (reqView === 'dictation' && typeof openDictationMode === 'function') {
+            setTimeout(() => openDictationMode(), 150);
+        } else if (reqView === 'speaking' && typeof openSpeakingMode === 'function') {
+            setTimeout(() => openSpeakingMode(), 150);
+        } else if (reqView === 'typingRush' && typeof openTypingRushMode === 'function') {
+            setTimeout(() => openTypingRushMode(), 150);
+        }
+    } catch (e) {
+        console.warn('URL view router error:', e);
+    }
+});

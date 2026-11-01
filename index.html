@@ -925,63 +925,68 @@
                 </div>
             </div>
 
-            <div class="practice-panel">
+            <div class="practice-panel dictation-panel">
+                <!-- Üst Bilgi Barı (Seviye & Sayaç & Zayıf Filtre) -->
                 <div class="practice-top-bar">
-                    <div style="display: flex; align-items: center; gap: 8px;">
+                    <div class="dictation-header-meta">
                         <span id="dictationLevelTag" class="sentence-level-tag">A1</span>
                         <span id="dictationCounter" class="sentence-counter-badge">Cümle 1 / 10</span>
                     </div>
-                    <div style="display: flex; gap: 8px;">
-                        <button id="dictationWeakFilterBtn" class="filter-weak-badge"
-                            onclick="toggleDictationWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
-                            🎯 Zayıf Cümleler
-                        </button>
-                    </div>
+                    <button id="dictationWeakFilterBtn" class="filter-weak-badge"
+                        onclick="toggleDictationWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
+                        🎯 Zayıf Cümleler
+                    </button>
                 </div>
 
-                <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px;">
-                    Aşağıdaki ses butonlarına tıklayarak cümleyi dinleyin ve duyduğunuz İngilizce cümleyi yazın.
-                </p>
+                <!-- İlerleme Çubuğu -->
+                <div class="dictation-progress-track">
+                    <div id="dictationProgressFill" class="dictation-progress-fill" style="width: 10%;"></div>
+                </div>
 
-                <!-- Dinleme Butonları -->
-                <div class="audio-buttons-row">
-                    <button class="sound-play-btn" onclick="dictationPlayAudio(1.0)" title="Normal hızda dinle">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Dinleme Kontrolleri (Hero Audio Hub) -->
+                <div class="dictation-audio-dock">
+                    <button class="dictation-btn-hero" onclick="dictationPlayAudio(1.0)" title="Cümleyi Dinle (Normal Hız)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                         </svg>
                         <span>Dinle (1.0x)</span>
                     </button>
 
-                    <button class="sound-play-btn slow" onclick="dictationPlayAudio(0.75)" title="Yavaş hızda dinle">
+                    <button class="dictation-btn-sub slow" onclick="dictationPlayAudio(0.75)" title="Yavaş Hızda Dinle (0.75x)">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span>Yavaş Dinle (0.75x)</span>
+                        <span>Yavaş (0.75x)</span>
                     </button>
 
-                    <button class="sound-play-btn" style="border-style: dashed;" onclick="toggleDictationHint()"
-                        title="Türkçe ipucunu aç/kapa">
-                        💡 İpucu
+                    <button class="dictation-btn-sub hint" onclick="toggleDictationHint()" title="Türkçe İpucu Göster">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                        </svg>
+                        <span>İpucu</span>
                     </button>
                 </div>
 
                 <!-- Türkçe İpucu Kutusu (Varsayılan gizli) -->
-                <div id="dictationHintBox"
-                    style="display: none; text-align: center; margin-bottom: 16px; font-size: 0.95rem; color: var(--primary); font-weight: 500; background: var(--primary-light); padding: 8px 16px; border-radius: 20px;">
+                <div id="dictationHintBox" class="dictation-hint-box" style="display: none;">
                     <!-- JS tarafından doldurulur -->
                 </div>
 
-                <!-- Metin Kutusu -->
-                <textarea id="dictationInput" class="dictation-textarea"
-                    placeholder="Duyduğunuz cümleyi buraya yazın..." onkeydown="handleDictationKey(event)"></textarea>
-
-                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
-                    <button class="btn btn-secondary" onclick="dictationClearInput()">Temizle</button>
-                    <button class="btn btn-primary" onclick="dictationCheck()">Kontrol Et</button>
+                <!-- Metin Giriş Alanı -->
+                <div class="dictation-input-container">
+                    <textarea id="dictationInput" class="dictation-textarea"
+                        placeholder="Duyduğunuz İngilizce cümleyi buraya yazın..."
+                        onkeydown="handleDictationKey(event)" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+                    <div class="dictation-input-hint">
+                        <span>↵ Enter ile kontrol et</span>
+                    </div>
                 </div>
 
                 <!-- Sonuç & Analiz Bölümü -->
@@ -989,25 +994,39 @@
                     <!-- JS tarafından dinamik oluşturulur -->
                 </div>
 
-                <!-- Gezinme Çubuğu -->
-                <div class="practice-actions-nav">
-                    <button class="btn-nav-secondary" onclick="dictationPrev()" title="Önceki Cümleye Dön">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                <!-- Birleştirilmiş Tek Sıra Aksiyon Çubuğu -->
+                <div class="dictation-action-bar">
+                    <button id="dictationPrevBtn" class="btn-dict-nav btn-dict-prev" onclick="dictationPrev()" title="Önceki Cümle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
+                            <polyline points="15 18 9 12 15 6"></polyline>
                         </svg>
-                        Önceki
+                        <span>Önceki</span>
                     </button>
-                    <button class="btn-nav-ghost" onclick="dictationPlayAudio(1.0)" title="Cümleyi tekrar dinle">
-                        🔊 Tekrar Dinle
-                    </button>
-                    <button class="btn-nav-primary" onclick="dictationNext()" title="Sonraki Cümleye Geç">
-                        Sonraki
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+
+                    <div class="dictation-action-center">
+                        <button class="btn-dict-clear" onclick="dictationClearInput()" title="Metni Temizle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            <span>Temizle</span>
+                        </button>
+                        <button class="btn-dict-check" onclick="dictationCheck()" title="Cevabı Kontrol Et (Enter)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Kontrol Et</span>
+                        </button>
+                    </div>
+
+                    <button id="dictationNextBtn" class="btn-dict-nav btn-dict-next" onclick="dictationNext()" title="Sonraki Cümleye Geç">
+                        <span>Sonraki</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
+                            <polyline points="9 18 15 12 9 6"></polyline>
                         </svg>
                     </button>
                 </div>

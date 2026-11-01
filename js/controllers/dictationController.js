@@ -40,9 +40,25 @@
             if (!current) return;
 
             // UI Elemanları
-            document.getElementById("dictationLevelTag").innerText = current.difficulty_level || 'A1';
-            document.getElementById("dictationCounter").innerText = `Cümle ${dictationState.currentIndex + 1} / ${dictationState.list.length}`;
+            const levelTag = document.getElementById("dictationLevelTag");
+            if (levelTag) levelTag.innerText = current.difficulty_level || 'A1';
+
+            const counterEl = document.getElementById("dictationCounter");
+            if (counterEl) counterEl.innerText = `Cümle ${dictationState.currentIndex + 1} / ${dictationState.list.length}`;
             
+            // İlerleme Çubuğu Güncelleme
+            const progressFill = document.getElementById("dictationProgressFill");
+            if (progressFill && dictationState.list.length > 0) {
+                const percent = Math.round(((dictationState.currentIndex + 1) / dictationState.list.length) * 100);
+                progressFill.style.width = `${percent}%`;
+            }
+
+            // Önceki butonu ilk cümlede pasif
+            const prevBtn = document.getElementById("dictationPrevBtn");
+            if (prevBtn) {
+                prevBtn.disabled = dictationState.currentIndex === 0;
+            }
+
             const filterBtn = document.getElementById("dictationWeakFilterBtn");
             if (filterBtn) {
                 filterBtn.innerText = dictationState.isWeakOnly ? "✓ Zayıf Cümleler (Aktif)" : "🎯 Zayıf Cümleler";
@@ -51,21 +67,27 @@
 
             // Input ve İpucu Sıfırla
             const inputEl = document.getElementById("dictationInput");
-            inputEl.value = "";
-            inputEl.disabled = false;
+            if (inputEl) {
+                inputEl.value = "";
+                inputEl.disabled = false;
+            }
             
             const hintBox = document.getElementById("dictationHintBox");
-            hintBox.style.display = "none";
-            hintBox.innerText = `💡 Çeviri: ${current.turkish_translation}`;
+            if (hintBox) {
+                hintBox.style.display = "none";
+                hintBox.innerText = `💡 Çeviri: ${current.turkish_translation}`;
+            }
 
             // Sonuç kutusu gizle
             const resBox = document.getElementById("dictationResultBox");
-            resBox.style.display = "none";
-            resBox.innerHTML = "";
+            if (resBox) {
+                resBox.style.display = "none";
+                resBox.innerHTML = "";
+            }
 
             // Otomatik odaklan
             setTimeout(() => {
-                inputEl.focus();
+                if (inputEl) inputEl.focus();
             }, 400);
 
             // İlk açılışta veya geçişte cümleyi dinlet
@@ -178,6 +200,10 @@
                     <strong style="color: var(--text-muted);">Türkçe Çeviri:</strong> ${current.turkish_translation}
                 </div>
             `;
+
+            setTimeout(() => {
+                resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
         }
 
         function dictationNext() {
