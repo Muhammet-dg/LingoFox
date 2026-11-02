@@ -61,9 +61,9 @@
     --brand-emerald: #10b981;
     --brand-emerald-hover: #059669;
     
-    /* Fresh EdTech Background: Crisp Slate / Cool Off-White */
-    --bg-gradient: radial-gradient(circle at 50% 0%, #c8d1f8 0%, #b7c3f3 45%, #8185d5 100%);
-    --bg-color: #b7c3f3;
+    /* Fresh EdTech Background: Unified Soft Indigo-Slate (No top/bottom edge separation) */
+    --bg-gradient: linear-gradient(180deg, #6e76cc 0%, #747cd0 50%, #6e76cc 100%);
+    --bg-color: #6e76cc;
     
     /* Pure White Surface with Subtle Translucency */
     --card-bg: rgba(255, 255, 255, 0.9);
@@ -123,8 +123,8 @@
 
 /* Dark Mode: Derin Kozmik Safir / Midnight Obsidian, Luminous Ambient & Glassmorphism */
 [data-theme="dark"] {
-    --bg-color: #060919;
-    --bg-gradient: radial-gradient(120% 85% at 50% -10%, #1e245a 0%, #0d1233 42%, #05071a 100%);
+    --bg-color: #070a1e;
+    --bg-gradient: linear-gradient(180deg, #070a1e 0%, #0b102d 50%, #070a1e 100%);
     --card-bg: rgba(18, 22, 50, 0.65);
     --card-inner-bg: rgba(10, 14, 36, 0.72);
     --text-main: #f8fafc;
@@ -263,6 +263,7 @@ html, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    background-color: var(--bg-color);
 }
 
 body {
@@ -675,11 +676,13 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 /* ========================================================================= */
 .grain-gradient-bg {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
+    top: -40px;
+    left: -40px;
+    right: -40px;
+    bottom: -40px;
+    width: calc(100vw + 80px);
+    height: calc(100vh + 80px);
+    height: calc(100lvh + 80px);
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
@@ -699,7 +702,7 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 /* GÜNDÜZ MODU (LIGHT / DAY) */
 .grain-base-rect,
 [data-theme="light"] .grain-base-rect {
-    fill: #b7c3f3;
+    fill: #6e76cc;
 }
 
 .grain-rect-grad1,
@@ -719,14 +722,14 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 
 .grain-noise-rect,
 [data-theme="light"] .grain-noise-rect {
-    opacity: 0.38;
+    opacity: 0.32;
     mix-blend-mode: overlay;
     fill: url(#creaticaGrainPattern);
 }
 
 /* GECE MODU (DARK / NIGHT) */
 [data-theme="dark"] .grain-base-rect {
-    fill: #060919;
+    fill: #070a1e;
 }
 
 [data-theme="dark"] .grain-rect-grad1 {

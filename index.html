@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" id="themeMetaColor" content="#f5f7fa">
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" id="themeMetaColor" content="#6e76cc">
     <script>
         // Set theme immediately to prevent layout / color flash
         (function () {
@@ -14,7 +14,7 @@
             document.documentElement.setAttribute("data-theme", savedTheme);
             const meta = document.getElementById("themeMetaColor");
             if (meta) {
-                meta.setAttribute("content", savedTheme === "dark" ? "#0c1719" : "#f5f7fa");
+                meta.setAttribute("content", savedTheme === "dark" ? "#070a1e" : "#6e76cc");
             }
             window.addEventListener("DOMContentLoaded", function () {
                 const toggle = document.getElementById("toggle");
@@ -26,7 +26,7 @@
     </script>
     <title>LingoFox - English Vocabulary Learning & Quiz</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="LingoFox">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" id="appleTouchIcon" href="icons/icon-192.png">
@@ -69,29 +69,29 @@
                     <rect width="160" height="160" filter="url(#creaticaGrainFilter)" fill="#ffffff"></rect>
                 </pattern>
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(161, 0.5, 0.5)" id="creaticaLinearGrad1">
-                    <stop stop-color="#8185d5" offset="0"></stop>
-                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                    <stop stop-color="#6e76cc" offset="0"></stop>
+                    <stop stop-color="rgba(110, 118, 204, 0)" offset="1"></stop>
                 </linearGradient>
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(69, 0.5, 0.5)" id="creaticaLinearGrad2">
-                    <stop stop-color="#3e4095" offset="0"></stop>
-                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                    <stop stop-color="#5860ba" offset="0"></stop>
+                    <stop stop-color="rgba(110, 118, 204, 0)" offset="1"></stop>
                 </linearGradient>
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(179, 0.5, 0.5)" id="creaticaLinearGrad3">
-                    <stop stop-color="#000c66" offset="0"></stop>
-                    <stop stop-color="rgba(14, 183, 44, 0)" offset="1"></stop>
+                    <stop stop-color="#6e76cc" offset="0"></stop>
+                    <stop stop-color="rgba(110, 118, 204, 0)" offset="1"></stop>
                 </linearGradient>
                 <!-- Gece Modu Gradientleri -->
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(161, 0.5, 0.5)" id="creaticaLinearGradDark1">
-                    <stop stop-color="#2c3072" offset="0"></stop>
-                    <stop stop-color="rgba(8, 11, 28, 0)" offset="1"></stop>
+                    <stop stop-color="#0d1333" offset="0"></stop>
+                    <stop stop-color="rgba(7, 10, 30, 0)" offset="1"></stop>
                 </linearGradient>
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(69, 0.5, 0.5)" id="creaticaLinearGradDark2">
-                    <stop stop-color="#191c4d" offset="0"></stop>
-                    <stop stop-color="rgba(8, 11, 28, 0)" offset="1"></stop>
+                    <stop stop-color="#131942" offset="0"></stop>
+                    <stop stop-color="rgba(7, 10, 30, 0)" offset="1"></stop>
                 </linearGradient>
                 <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" gradientTransform="rotate(179, 0.5, 0.5)" id="creaticaLinearGradDark3">
-                    <stop stop-color="#04061a" offset="0"></stop>
-                    <stop stop-color="rgba(4, 6, 26, 0)" offset="1"></stop>
+                    <stop stop-color="#070a1e" offset="0"></stop>
+                    <stop stop-color="rgba(7, 10, 30, 0)" offset="1"></stop>
                 </linearGradient>
             </defs>
             <rect width="100%" height="100%" class="grain-base-rect"></rect>
@@ -1249,6 +1249,13 @@
 
             <!-- Arcade Header Bar -->
             <div class="arcade-header-bar">
+                <button class="arcade-inline-back-btn" onclick="exitTypingRushToMenu()" title="Ana Menüye Dön" aria-label="Geri">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
                 <div class="lives-box" id="typingRushLives">
                     <span class="heart-icon">❤️</span>
                     <span class="heart-icon">❤️</span>
@@ -1256,7 +1263,7 @@
                 </div>
                 <div class="arcade-stat-pill score-pill" id="typingRushScore">🏆 0</div>
                 <div class="arcade-stat-pill" id="typingRushLevel"
-                    style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.3);">
+                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">
                     Lv. 1</div>
             </div>
 
@@ -1269,9 +1276,14 @@
 
                 <!-- Yazma Giriş Alanı -->
                 <div class="typing-rush-input-row">
-                    <input type="text" id="typingRushInput" class="typing-input"
-                        placeholder="Düşen İngilizce kelimeyi yazın..."
-                        onkeydown="handleTypingInput(event)" oninput="handleTypingInput(event)" autocomplete="off">
+                    <div class="typing-input-wrapper">
+                        <span class="typing-input-icon" aria-hidden="true">⌨️</span>
+                        <input type="text" id="typingRushInput" class="typing-input"
+                            placeholder="İngilizce kelimeyi buraya yaz..."
+                            inputmode="text" enterkeyhint="done"
+                            autocapitalize="off" autocorrect="off" spellcheck="false"
+                            onkeydown="handleTypingInput(event)" oninput="handleTypingInput(event)" autocomplete="off">
+                    </div>
                 </div>
             </div>
 

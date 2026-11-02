@@ -23,6 +23,19 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
+/* Mobil görünümde web sitesi gibi üst bar renk ayrımını ve çizgisini kaldır */
+@media (max-width: 767px) {
+    .top-app-bar,
+    [data-theme="dark"] .top-app-bar,
+    [data-theme="light"] .top-app-bar {
+        background: transparent !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+}
+
 .top-app-bar-container {
     max-width: 680px;
     margin: 0 auto;
@@ -588,10 +601,14 @@
 }
 
 [data-theme="light"] .tab-segment-btn.active {
-    background: #ffffff;
-    color: var(--text-main);
-    border-color: rgba(226, 232, 240, 0.9);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="light"] .tab-segment-btn.active .tab-seg-label {
+    color: #0f172a !important;
 }
 
 /* --- TAB PANELS --- */

@@ -107,8 +107,9 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
     // Her sayfa geçişinde önceki ekranın tüm arka plan süreçlerini temizle
     cleanupActiveScreen();
 
-    // Quiz ekranında 100dvh kilitli görünüm (sıfır scrollbar flicker)
+    // Quiz ve Düşen Kelimeler ekranlarında kilitli tam ekran görünüm
     document.body.classList.toggle('in-quiz-mode', toId === 'quizView');
+    document.body.classList.toggle('in-arcade-mode', toId === 'typingRushView');
     document.body.classList.add('view-transitioning');
 
     // PWA Standalone & Mobil Kaydırma/Geri Butonları için History Entegrasyonu
@@ -320,7 +321,7 @@ function updateToolsBadgeDot() {
 function updateThemeMetaColor(theme) {
     const meta = document.getElementById("themeMetaColor");
     if (meta) {
-        meta.setAttribute("content", theme === "dark" ? "#0c1719" : "#f5f7fa");
+        meta.setAttribute("content", theme === "dark" ? "#070a1e" : "#6e76cc");
     }
 }
 

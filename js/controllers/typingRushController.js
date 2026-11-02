@@ -4,11 +4,11 @@
 
 // Zorluk Kademeleri ve Hız/Aralık Yapılandırması:
 const TYPING_RUSH_DIFFICULTY = {
-    1: { name: "3-4 Harf (Çok Kolay)", baseSpeed: 0.65, spawnIntervalMs: 3000 },
-    2: { name: "5 Harf (Kolay)", baseSpeed: 0.85, spawnIntervalMs: 2600 },
-    3: { name: "6-7 Harf (Orta)", baseSpeed: 1.05, spawnIntervalMs: 2200 },
-    4: { name: "8-9 Harf (İleri)", baseSpeed: 1.25, spawnIntervalMs: 1850 },
-    5: { name: "10+ Harf (Usta)", baseSpeed: 1.45, spawnIntervalMs: 1550 }
+    1: { name: "3-4 Harf (Çok Kolay)", shortName: "Çok Kolay", baseSpeed: 0.65, spawnIntervalMs: 3000 },
+    2: { name: "5 Harf (Kolay)", shortName: "Kolay", baseSpeed: 0.85, spawnIntervalMs: 2600 },
+    3: { name: "6-7 Harf (Orta)", shortName: "Orta", baseSpeed: 1.05, spawnIntervalMs: 2200 },
+    4: { name: "8-9 Harf (İleri)", shortName: "İleri", baseSpeed: 1.25, spawnIntervalMs: 1850 },
+    5: { name: "10+ Harf (Usta)", shortName: "Usta", baseSpeed: 1.45, spawnIntervalMs: 1550 }
 };
 
 const typingRushState = {
@@ -173,8 +173,8 @@ function getNextWordForCurrentLevel() {
  */
 function openTypingRushMode() {
     playSound('click');
-    document.body.classList.add('in-arcade-mode');
     switchView("active", "typingRushView");
+    document.body.classList.add('in-arcade-mode');
 
     // Kademeli havuzu hazırla
     prepareTieredPools();
@@ -269,15 +269,24 @@ function spawnFallingWord() {
     const item = getNextWordForCurrentLevel();
     if (!item) return;
 
-    // Yatay eksende güvenli aralık (%20 ile %80 arası), ekran kenarlarına taşmayı önler
-    const randomXPercent = Math.floor(Math.random() * 60) + 20;
+    // Yatay eksende güvenli aralık (%22 ile %78 arası) ve üst üste binmeyi önleyen konum seçimi
+    let randomXPercent = Math.floor(Math.random() * 56) + 22;
+    const recentWords = typingRushState.fallingWords.filter(w => w.y < 90 && typeof w.xPercent === 'number');
+    for (let attempt = 0; attempt < 8; attempt++) {
+        const candidate = Math.floor(Math.random() * 56) + 22;
+        const tooClose = recentWords.some(w => Math.abs(w.xPercent - candidate) < 26);
+        if (!tooClose) {
+            randomXPercent = candidate;
+            break;
+        }
+    }
 
     // DOM Elementi oluştur: İngilizce kelime üstte büyük ve belirgin, Türkçe anlamı altta ipucu olarak
     const wordEl = document.createElement("div");
     wordEl.className = `falling-word tier-${item.tier || 1}`;
     wordEl.innerHTML = `<span class="fw-text">${item.en.toUpperCase()}</span><span class="fw-hint">${item.tr}</span>`;
     wordEl.style.left = `${randomXPercent}%`;
-    wordEl.style.transform = `translate3d(-50%, -35px, 0)`;
+    wordEl.style.transform = `translate3d(-50%, 8px, 0)`;
 
     stage.appendChild(wordEl);
 
@@ -290,7 +299,8 @@ function spawnFallingWord() {
         en: item.en,
         tr: item.tr,
         tier: item.tier || 1,
-        y: -35,
+        xPercent: randomXPercent,
+        y: 8,
         speed: wordSpeed,
         element: wordEl
     });
@@ -435,33 +445,45 @@ function rescaleFallingWords(newHeight) {
 /**
  * VisualViewport API ile Mobil Klavyeyi Dinler
  */
+function syncTypingRushViewport() {
+    if (typeof window === 'undefined') return;
+    const vv = window.visualViewport;
+    const vvh = vv ? Math.round(vv.height) : window.innerHeight;
+    const vvTop = vv ? Math.round(vv.offsetTop) : 0;
+
+    document.documentElement.style.setProperty('--tr-vvh', `${vvh}px`);
+    document.documentElement.style.setProperty('--tr-vv-top', `${vvTop}px`);
+
+    const view = document.getElementById("typingRushView");
+    if (!view || !view.classList.contains("active")) return;
+
+    const isKeyboardOpen = (vv && vv.height < window.innerHeight * 0.82) || (window.innerWidth <= 767 && window.innerHeight <= 560);
+    view.classList.toggle("keyboard-open", isKeyboardOpen);
+    document.body.classList.toggle("keyboard-open", isKeyboardOpen);
+
+    // Sahneyi anında yeni görünür yüksekliğe göre uyarla
+    requestAnimationFrame(() => {
+        const stage = document.getElementById("typingStage");
+        if (stage && typingRushState.isPlaying) {
+            rescaleFallingWords(stage.clientHeight);
+        }
+    });
+
+    // Klavye açıldığında sayfanın kontrolsüz kaymasını sıfırla
+    if (window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+    }
+}
+
 function setupVisualViewportListener() {
-    if (typeof window !== 'undefined' && window.visualViewport) {
-        const handleViewportChange = () => {
-            const view = document.getElementById("typingRushView");
-            if (!view || !view.classList.contains("active")) return;
-
-            const isKeyboardOpen = window.visualViewport.height < window.innerHeight * 0.80;
-            view.classList.toggle("keyboard-open", isKeyboardOpen);
-            document.body.classList.toggle("keyboard-open", isKeyboardOpen);
-
-            // Sahneyi anında yeni görünür yüksekliğe göre uyarla
-            const stage = document.getElementById("typingStage");
-            if (stage && typingRushState.isPlaying) {
-                rescaleFallingWords(stage.clientHeight);
-            }
-
-            // Klavye açıldığında sayfanın kontrolsüz kaymasını sıfırla
-            window.scrollTo(0, 0);
-        };
-
-        window.visualViewport.addEventListener('resize', handleViewportChange);
-        window.visualViewport.addEventListener('scroll', () => {
-            const view = document.getElementById("typingRushView");
-            if (view && view.classList.contains("active")) {
-                window.scrollTo(0, 0);
-            }
-        });
+    syncTypingRushViewport();
+    if (typeof window !== 'undefined' && !window.__trViewportBound) {
+        window.__trViewportBound = true;
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', syncTypingRushViewport);
+            window.visualViewport.addEventListener('scroll', syncTypingRushViewport);
+        }
+        window.addEventListener('resize', syncTypingRushViewport);
     }
 }
 
@@ -643,8 +665,11 @@ function updateTypingRushUI() {
 
     if (scoreEl) scoreEl.innerText = `🏆 ${typingRushState.score}`;
     if (levelEl) {
-        const config = TYPING_RUSH_DIFFICULTY[typingRushState.level] || { name: "Usta" };
-        levelEl.innerText = `Lv. ${typingRushState.level} (${config.name})`;
+        const config = TYPING_RUSH_DIFFICULTY[typingRushState.level] || { name: "Usta", shortName: "Usta" };
+        const isMobile = typeof window !== 'undefined' && window.innerWidth <= 767;
+        levelEl.innerText = isMobile
+            ? `Lv. ${typingRushState.level} • ${config.shortName || config.name}`
+            : `Lv. ${typingRushState.level} (${config.name})`;
     }
 
     if (livesBox) {
