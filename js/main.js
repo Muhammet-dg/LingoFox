@@ -277,6 +277,30 @@ function openMistakesFromTools(e) {
     if (typeof openMistakeModal === 'function') openMistakeModal();
 }
 
+function openAchievementsFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof AchievementService !== 'undefined' && AchievementService.openModal) {
+        AchievementService.openModal();
+    }
+}
+
+function openMascotFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof MascotService !== 'undefined' && MascotService.openModal) {
+        MascotService.openModal();
+    }
+}
+
+function openBackupFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof BackupService !== 'undefined' && BackupService.openModal) {
+        BackupService.openModal();
+    }
+}
+
 function toggleNotificationFromTools(e) {
     if (e) {
         e.preventDefault();
@@ -655,6 +679,17 @@ window.addEventListener("DOMContentLoaded", () => {
     // 📓 Hata Defteri Rozetini Güncelle
     if (typeof MistakeService !== 'undefined') {
         MistakeService.updateBadge();
+    }
+
+    // 🦊 LingoFox Maskot Kartını Çiz
+    if (typeof MascotService !== 'undefined') {
+        MascotService.renderWidget();
+    }
+
+    // 🏆 Başarılar Servisini Başlat & Rozetleri Güncelle
+    if (typeof AchievementService !== 'undefined') {
+        AchievementService.checkAchievements('init');
+        AchievementService.updateBadge();
     }
 
     // Streak badge button listener

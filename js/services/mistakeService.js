@@ -89,6 +89,9 @@ class MistakeService {
             // 2 kez doğru bilindi -> Hata defterinden mezun oldu!
             list.splice(idx, 1);
             this.saveMistakes(list);
+            if (typeof AchievementService !== 'undefined') {
+                AchievementService.checkAchievements('mistake_cleared');
+            }
             return { removed: true, english: item.english };
         } else {
             this.saveMistakes(list);

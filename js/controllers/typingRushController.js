@@ -710,6 +710,13 @@ function endTypingRushGame() {
         QuestService.recordProgress('arcade', 1);
     }
 
+    if (typeof AchievementService !== 'undefined') {
+        AchievementService.checkAchievements('arcade_game', {
+            arcadeScore: typingRushState.score,
+            typingRushDestroyed: typingRushState.wordsDestroyed
+        });
+    }
+
     // Supabase Loglama (Bağlantı varsa)
     if (typeof window !== 'undefined' && window.dbService && window.dbService.isReady()) {
         window.dbService.logPracticeAttempt({

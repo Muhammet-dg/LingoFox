@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="css/arcade-games.css">
     <link rel="stylesheet" href="chart.css">
     <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/gamification.css">
 </head>
 
 <body>
@@ -307,6 +308,42 @@
                                 </div>
                                 <div class="tool-switch-pill is-on" id="soundSwitchStatus">Açık</div>
                             </button>
+
+                            <!-- 6. Başarılar & Kupalar -->
+                            <button class="tool-item-card" id="achievementsBtn" onclick="openAchievementsFromTools(event)" role="menuitem" title="Başarılar & Kupalar">
+                                <div class="tool-item-icon-box quest-box">
+                                    <span class="tool-emoji">🏆</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">Kupa & Başarılar</div>
+                                    <div class="tool-item-desc">Kazanılan rozetler ve hedefler</div>
+                                </div>
+                                <div class="tool-item-pill quest-pill" id="achievementsBadgeCount">0/13</div>
+                            </button>
+
+                            <!-- 7. Maskot Gardırobu -->
+                            <button class="tool-item-card" id="mascotClosetBtn" onclick="openMascotFromTools(event)" role="menuitem" title="Maskot Gardırobu">
+                                <div class="tool-item-icon-box flame-box">
+                                    <span class="tool-emoji">🦊</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">Tilki Gardırobu</div>
+                                    <div class="tool-item-desc">Aksesuarlar & Tilki Odası</div>
+                                </div>
+                                <div class="tool-item-pill flame-pill user-xp-display">0 XP</div>
+                            </button>
+
+                            <!-- 8. Veri Yedekleme & Aktarma -->
+                            <button class="tool-item-card" id="backupDataBtn" onclick="openBackupFromTools(event)" role="menuitem" title="Veri Yedekleme & Aktarma">
+                                <div class="tool-item-icon-box sound-box">
+                                    <span class="tool-emoji">💾</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">Veri Yedekleme</div>
+                                    <div class="tool-item-desc">Yedek indir veya aktar</div>
+                                </div>
+                                <div class="tool-item-pill" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3);">JSON</div>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -317,8 +354,8 @@
     <div class="app-container">
         <!-- MENU VIEW -->
         <div id="menuView" class="view active">
-            <!-- Kompakt Karşılama Başlığı -->
-
+            <!-- 🦊 Kompakt Karşılama & LingoFox Maskot Kartı -->
+            <div id="mascotHeroWidget" class="mascot-hero-widget"></div>
 
             <!-- Segmented Control (Kategori Sekmeleri) -->
             <div class="tab-segmented-control" role="tablist">
@@ -339,6 +376,9 @@
 
             <!-- TAB PANEL 1: SEVİYELER & KELİMELER -->
             <div class="tab-content-panel active" id="tabLevels" role="tabpanel">
+                <!-- 📊 KELİME HAKİMİYET MATRİSİ -->
+                <div id="vocabularyMasteryWidget" class="vocab-mastery-widget"></div>
+
                 <!-- Kompakt Seviye Kartları Grid'i -->
                 <div class="category-grid" id="categoryGrid">
                     <!-- A1 Level -->
@@ -1595,6 +1635,106 @@
         </div>
     </div>
 
+    <!-- 🦊 MASCOT CLOSET MODAL -->
+    <div id="mascotModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) MascotService.closeModal()">
+        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
+            <div class="lingofox-modal-header">
+                <div class="lingofox-modal-title-group">
+                    <span class="lingofox-modal-header-icon">🦊</span>
+                    <div>
+                        <div class="lingofox-modal-title">LingoFox Gardırobu</div>
+                        <div class="lingofox-modal-subtitle">XP ile havalı aksesuarlar aç ve giydir</div>
+                    </div>
+                </div>
+                <button class="lingofox-modal-close-btn" onclick="MascotService.closeModal()" title="Kapat">✕</button>
+            </div>
+            <div class="lingofox-modal-body" id="mascotModalContent">
+                <!-- MascotService.renderModalContent() tarafından çizilir -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏆 ACHIEVEMENTS & TROPHIES MODAL -->
+    <div id="achievementsModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) AchievementService.closeModal()">
+        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
+            <div class="lingofox-modal-header">
+                <div class="lingofox-modal-title-group">
+                    <span class="lingofox-modal-header-icon">🏆</span>
+                    <div>
+                        <div class="lingofox-modal-title">Başarılar & Kupalar</div>
+                        <div class="lingofox-modal-subtitle">Hedefleri tamamla, XP ve madalyalar kazan</div>
+                    </div>
+                </div>
+                <button class="lingofox-modal-close-btn" onclick="AchievementService.closeModal()" title="Kapat">✕</button>
+            </div>
+            <div class="lingofox-modal-body" id="achievementsModalContent">
+                <!-- AchievementService.renderModalContent() tarafından çizilir -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 💾 DATA BACKUP & RESTORE MODAL -->
+    <div id="backupModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) BackupService.closeModal()">
+        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
+            <div class="lingofox-modal-header">
+                <div class="lingofox-modal-title-group">
+                    <span class="lingofox-modal-header-icon">💾</span>
+                    <div>
+                        <div class="lingofox-modal-title">Veri Yedekleme & Aktarma</div>
+                        <div class="lingofox-modal-subtitle">İlerlemeni kaydet veya başka cihaza aktar</div>
+                    </div>
+                </div>
+                <button class="lingofox-modal-close-btn" onclick="BackupService.closeModal()" title="Kapat">✕</button>
+            </div>
+            <div class="lingofox-modal-body">
+                <!-- 1. Dışa Aktar -->
+                <div class="backup-option-card">
+                    <div class="backup-card-head">
+                        <span class="backup-card-icon">📥</span>
+                        <div>
+                            <div class="backup-card-title">Yedek İndir (Dışa Aktar)</div>
+                            <div class="backup-card-desc">Tüm kelime ilerlemeni, serilerini ve hata defterini tek tıkla cihazına kaydet.</div>
+                        </div>
+                    </div>
+                    <div class="backup-btn-group">
+                        <button class="btn-backup btn-export" onclick="BackupService.exportToFile()">
+                            <span>💾 JSON Dosyası İndir</span>
+                        </button>
+                        <button class="btn-backup btn-copy" onclick="BackupService.copyToClipboard()">
+                            <span>📋 Panoya Kopyala</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. İçe Aktar -->
+                <div class="backup-option-card">
+                    <div class="backup-card-head">
+                        <span class="backup-card-icon">📤</span>
+                        <div>
+                            <div class="backup-card-title">Yedek Yükle (İçe Aktar)</div>
+                            <div class="backup-card-desc">Daha önce indirdiğin LingoFox JSON dosyasını veya metnini yükle.</div>
+                        </div>
+                    </div>
+
+                    <label class="backup-upload-box" for="backupFileInput">
+                        <div class="backup-upload-icon">📁</div>
+                        <div class="backup-upload-text">JSON Dosyası Seç</div>
+                        <div class="backup-upload-hint">veya tıkla dosya seç</div>
+                        <input type="file" id="backupFileInput" accept=".json" style="display: none;" onchange="BackupService.handleFileSelect(event)">
+                    </label>
+
+                    <textarea class="backup-json-textarea" id="backupJsonInput" placeholder="Veya yedek JSON metnini buraya doğrudan yapıştırın..." oninput="BackupService.processJsonInput(this.value)"></textarea>
+
+                    <div class="backup-preview-banner" id="backupPreviewBanner"></div>
+
+                    <button id="btnApplyRestore" class="btn-backup btn-export" style="display: none; width: 100%; margin-top: 6px;" onclick="BackupService.applyRestore()">
+                        <span>🔄 Yedeği Uygula ve Yenile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ========================================================================= -->
     <!-- --- MODULAR JAVASCRIPT ARCHITECTURE --- -->
     <!-- ========================================================================= -->
@@ -1617,6 +1757,9 @@
     <script defer src="js/services/questService.js"></script>
     <script defer src="js/services/mistakeService.js"></script>
     <script defer src="js/services/notificationService.js"></script>
+    <script defer src="js/services/mascotService.js"></script>
+    <script defer src="js/services/achievementService.js"></script>
+    <script defer src="js/services/backupService.js"></script>
 
     <!-- 2.5 Modular Gamified UI Components -->
     <script defer src="js/components/LevelCard.js"></script>

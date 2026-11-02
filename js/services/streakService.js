@@ -111,6 +111,13 @@ class StreakService {
         // UI elemanlarını anında güncelle
         this.updateTopBarBadge(data.streak);
 
+        if (typeof AchievementService !== 'undefined') {
+            AchievementService.checkAchievements('streak');
+        }
+        if (typeof MascotService !== 'undefined' && MascotService.renderWidget) {
+            MascotService.renderWidget();
+        }
+
         return data;
     }
 

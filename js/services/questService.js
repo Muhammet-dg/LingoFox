@@ -125,6 +125,26 @@ class QuestService {
         if (changed) {
             this.saveQuests(data);
             this.renderWidget();
+
+            if (typeof AchievementService !== 'undefined') {
+                AchievementService.checkAchievements('quest_progress');
+            }
+        }
+    }
+
+    /**
+     * Kullanıcı XP'sini harcar
+     */
+    static spendXP(amount) {
+        try {
+            const current = this.getUserXP();
+            const updated = Math.max(0, current - amount);
+            localStorage.setItem(this.XP_STORAGE_KEY, String(updated));
+            this.updateXPUI();
+            return true;
+        } catch (e) {
+            console.warn("XP spend error:", e);
+            return false;
         }
     }
 
