@@ -450,3 +450,4 @@ class AchievementService {
 if (typeof window !== 'undefined') {
     window.AchievementService = AchievementService;
 }
+

@@ -422,14 +422,26 @@ class LevelProgressService {
     }
 
     /**
+     * Kelime Hakimiyet Matrisi Modalı Aç / Kapat
+     */
+    static openMasteryModal() {
+        const modal = document.getElementById('masteryModal');
+        if (!modal) return;
+        this.renderMasteryMatrix();
+        modal.classList.add('is-open');
+    }
+
+    static closeMasteryModal() {
+        const modal = document.getElementById('masteryModal');
+        if (modal) modal.classList.remove('is-open');
+    }
+
+    /**
      * 3004 Kelimelik Oxford CEFR Kelime Hakimiyet Matrisini Hesaplar ve DOM'a Çizer
      */
     static renderMasteryMatrix() {
-        const container = document.getElementById('vocabularyMasteryWidget');
-        if (!container) return;
-
-        const wordsMap = this.getAllWords();
-        const stagesMap = this.getAllStages();
+        const wordsMap = (typeof PracticeStorage !== 'undefined' && PracticeStorage.getAllWords) ? PracticeStorage.getAllWords() : {};
+        const stagesMap = (typeof PracticeStorage !== 'undefined' && PracticeStorage.getAllStages) ? PracticeStorage.getAllStages() : {};
         const mistakes = (typeof MistakeService !== 'undefined') ? MistakeService.getMistakes() : [];
         const mistakeSet = new Set(mistakes.map(m => m.english ? m.english.toLowerCase().trim() : ''));
 
@@ -475,13 +487,24 @@ class LevelProgressService {
         const learningPercent = totalWords > 0 ? Math.round((learningWords / totalWords) * 100) : 0;
         const unseenPercent = Math.max(0, 100 - masteredPercent - learningPercent);
 
+        // Araçlar menüsündeki rozet hapını güncelle
+        const toolsPill = document.getElementById('toolsMasteryPercentagePill');
+        if (toolsPill) {
+            toolsPill.innerText = `%${masteredPercent}`;
+        }
+
+        const modalContainer = document.getElementById('masteryModalContent');
+        const widgetContainer = document.getElementById('vocabularyMasteryWidget');
+        const targetContainers = [modalContainer, widgetContainer].filter(Boolean);
+        if (targetContainers.length === 0) return;
+
         let levelsHtml = '';
         for (const k in levelBreakdown) {
             const lb = levelBreakdown[k];
             const p = Math.round((lb.mastered / lb.total) * 100);
             levelsHtml += `
                 <div class="mastery-level-row">
-                    <span class="mastery-lvl-name">${lb.name.split(' ')[0]}</span>
+                    <span class="mastery-lvl-name">${lb.name}</span>
                     <div class="mastery-lvl-bar-wrap">
                         <div class="mastery-lvl-bar-fill" style="width: ${Math.max(2, p)}%;"></div>
                     </div>
@@ -490,61 +513,67 @@ class LevelProgressService {
             `;
         }
 
-        const isDetailOpen = container.dataset.expanded === "true";
+        targetContainers.forEach(container => {
+            const isModal = container.id === 'masteryModalContent';
+            const isDetailOpen = isModal ? true : (container.dataset.expanded === "true");
 
-        container.innerHTML = `
-            <div class="vocab-mastery-card">
-                <div class="mastery-header-row">
-                    <div class="mastery-title-wrap">
-                        <div class="mastery-icon-box">📊</div>
-                        <div>
-                            <div class="mastery-title">Kelime Hakimiyet Matrisi</div>
-                            <div class="mastery-subtitle">${totalWords} Oxford CEFR Kelimesi</div>
+            container.innerHTML = `
+                <div class="vocab-mastery-card ${isModal ? 'in-modal' : ''}">
+                    <div class="mastery-header-row">
+                        <div class="mastery-title-wrap">
+                            <div class="mastery-icon-box">📊</div>
+                            <div>
+                                <div class="mastery-title">Kelime Dağarcığı Durumu</div>
+                                <div class="mastery-subtitle">${totalWords} Oxford CEFR Kelimesi</div>
+                            </div>
+                        </div>
+                        <span class="mastery-overall-badge">%${masteredPercent} Hakim</span>
+                    </div>
+
+                    <div class="mastery-progress-track">
+                        <div class="mastery-bar-seg mastered" style="width: ${masteredPercent}%;" title="Tam Öğrenildi: %${masteredPercent}"></div>
+                        <div class="mastery-bar-seg learning" style="width: ${learningPercent}%;" title="Geliştirilmeli: %${learningPercent}"></div>
+                        <div class="mastery-bar-seg unseen" style="width: ${unseenPercent}%;" title="Henüz Görülmedi: %${unseenPercent}"></div>
+                    </div>
+
+                    <div class="mastery-stats-grid">
+                        <div class="mastery-stat-item">
+                            <span class="mastery-dot mastered"></span>
+                            <div class="mastery-stat-meta">
+                                <span class="mastery-stat-num">${masteredWords}</span>
+                                <span class="mastery-stat-lbl">Tam Öğrenildi</span>
+                            </div>
+                        </div>
+                        <div class="mastery-stat-item">
+                            <span class="mastery-dot learning"></span>
+                            <div class="mastery-stat-meta">
+                                <span class="mastery-stat-num">${learningWords}</span>
+                                <span class="mastery-stat-lbl">Geliştirilmeli</span>
+                            </div>
+                        </div>
+                        <div class="mastery-stat-item">
+                            <span class="mastery-dot unseen"></span>
+                            <div class="mastery-stat-meta">
+                                <span class="mastery-stat-num">${unseenWords}</span>
+                                <span class="mastery-stat-lbl">Keşfedilmemiş</span>
+                            </div>
                         </div>
                     </div>
-                    <span class="mastery-overall-badge">%${masteredPercent} Hakimiyet</span>
-                </div>
 
-                <div class="mastery-progress-track">
-                    <div class="mastery-bar-seg mastered" style="width: ${masteredPercent}%;" title="Tam Öğrenildi: %${masteredPercent}"></div>
-                    <div class="mastery-bar-seg learning" style="width: ${learningPercent}%;" title="Geliştirilmeli: %${learningPercent}"></div>
-                    <div class="mastery-bar-seg unseen" style="width: ${unseenPercent}%;" title="Henüz Görülmedi: %${unseenPercent}"></div>
-                </div>
+                    ${!isModal ? `
+                    <button type="button" class="mastery-accordion-toggle ${isDetailOpen ? 'is-open' : ''}" onclick="LevelProgressService.toggleMasteryDetail()">
+                        <span>${isDetailOpen ? 'Seviye Detaylarını Gizle' : 'Seviye Detaylarını Göster (A1 - C1)'}</span>
+                        <span class="mastery-chevron-icon">▾</span>
+                    </button>
+                    ` : ''}
 
-                <div class="mastery-stats-grid">
-                    <div class="mastery-stat-item">
-                        <span class="mastery-dot mastered"></span>
-                        <div class="mastery-stat-meta">
-                            <span class="mastery-stat-num">${masteredWords}</span>
-                            <span class="mastery-stat-lbl">Tam Öğrenildi</span>
-                        </div>
-                    </div>
-                    <div class="mastery-stat-item">
-                        <span class="mastery-dot learning"></span>
-                        <div class="mastery-stat-meta">
-                            <span class="mastery-stat-num">${learningWords}</span>
-                            <span class="mastery-stat-lbl">Geliştirilmeli</span>
-                        </div>
-                    </div>
-                    <div class="mastery-stat-item">
-                        <span class="mastery-dot unseen"></span>
-                        <div class="mastery-stat-meta">
-                            <span class="mastery-stat-num">${unseenWords}</span>
-                            <span class="mastery-stat-lbl">Keşfedilmemiş</span>
-                        </div>
+                    <div class="mastery-levels-detail" id="masteryLevelsDetail" style="display: ${isDetailOpen ? 'flex' : 'none'};">
+                        <div style="font-size: 0.74rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px;">Seviye İlerlemesi</div>
+                        ${levelsHtml}
                     </div>
                 </div>
-
-                <button type="button" class="mastery-accordion-toggle ${isDetailOpen ? 'is-open' : ''}" onclick="LevelProgressService.toggleMasteryDetail()">
-                    <span>${isDetailOpen ? 'Seviye Detaylarını Gizle' : 'Seviye Detaylarını Göster (A1 - C1)'}</span>
-                    <span class="mastery-chevron-icon">▾</span>
-                </button>
-
-                <div class="mastery-levels-detail" id="masteryLevelsDetail" style="display: ${isDetailOpen ? 'flex' : 'none'};">
-                    ${levelsHtml}
-                </div>
-            </div>
-        `;
+            `;
+        });
     }
 
     static toggleMasteryDetail() {

@@ -344,8 +344,8 @@ class MascotService {
      */
     static patMascot() {
         const state = this.getState();
-        const avatarBox = document.getElementById('mascotAvatarBox');
-        if (avatarBox) {
+        const avatarBoxes = document.querySelectorAll('.mascot-avatar-box, .dressing-avatar-stage, #mascotModalAvatarStage');
+        avatarBoxes.forEach(avatarBox => {
             avatarBox.classList.remove('is-wiggling');
             void avatarBox.offsetWidth; // reflow
             avatarBox.classList.add('is-wiggling');
@@ -357,7 +357,7 @@ class MascotService {
             heart.style.setProperty('--tx', `${(Math.random() * 28) - 14}px`);
             avatarBox.appendChild(heart);
             setTimeout(() => heart.remove(), 800);
-        }
+        });
 
         if (typeof playSound === 'function') {
             playSound('correct');
@@ -374,13 +374,13 @@ class MascotService {
                 QuestService.addXP(5);
                 QuestService.showDailyRewardToast("Mırrr! Tilkini sevdin ve +5 XP kazandın! 🦊❤️");
             }
-        } else {
-            // Sadece konuşma balonunu güncelle
-            const bubble = document.getElementById('mascotSpeechBubble');
-            if (bubble) {
-                bubble.innerText = "Mırrr! Sevilmek çok güzel 🥰";
-            }
         }
+
+        // Konuşma balonlarını güncelle
+        const bubbles = document.querySelectorAll('.mascot-speech-bubble, #mascotSpeechBubble, #modalMascotSpeech');
+        bubbles.forEach(bubble => {
+            bubble.innerText = "Mırrr! Sevilmek çok güzel 🥰";
+        });
 
         // Başarı kontrolünü tetikle
         if (typeof AchievementService !== 'undefined') {
@@ -532,9 +532,11 @@ class MascotService {
         if (!container) return;
 
         const state = this.getState();
+        const emotion = this.getEmotion();
+        const speech = this.getRandomSpeech();
         const currentCategory = this.activeCategory || 'head';
         const userXP = typeof QuestService !== 'undefined' ? QuestService.getUserXP() : 0;
-        const previewSVG = this.generateFoxSVG(state.equipped, 'happy');
+        const previewSVG = this.generateFoxSVG(state.equipped, emotion);
 
         const filteredItems = this.ACCESSORIES.filter(a => a.category === currentCategory);
 
@@ -563,13 +565,35 @@ class MascotService {
         });
 
         container.innerHTML = `
-            <div class="mascot-dressing-room">
-                <div class="dressing-avatar-stage">
+            <div class="mascot-modal-stage">
+                <div class="mascot-modal-top-meta">
+                    <span class="mascot-status-pill ${emotion}">
+                        ${emotion === 'happy' ? 'Enerjik & Mutlu 🌟' : 'Biraz Uykulu 💤'}
+                    </span>
+                    <div class="dressing-xp-badge">
+                        <span>🌟 Bakiyen: <strong>${userXP} XP</strong></span>
+                    </div>
+                </div>
+
+                <div class="dressing-avatar-stage ${emotion === 'sleepy' ? 'sleepy-state' : ''}" 
+                     id="mascotModalAvatarStage" 
+                     onclick="MascotService.patMascot()" 
+                     title="Tilkini sevmek için tıkla!">
                     ${previewSVG}
+                    ${emotion === 'sleepy' ? '<span class="mascot-sleepy-zzz">Zzz</span>' : ''}
                 </div>
-                <div class="dressing-xp-badge">
-                    <span>🌟 Bakiyen: <strong>${userXP} XP</strong></span>
+
+                <div class="mascot-speech-bubble" id="modalMascotSpeech">
+                    ${speech}
                 </div>
+
+                <button class="mascot-pet-modal-btn" onclick="MascotService.patMascot()">
+                    <span>🐾 Sev & Pati Ver (+5 XP)</span>
+                </button>
+            </div>
+
+            <div class="closet-divider-heading">
+                <span>👗 Tilki Gardırobu</span>
             </div>
 
             <div class="closet-tabs-row">
@@ -595,3 +619,4 @@ class MascotService {
 if (typeof window !== 'undefined') {
     window.MascotService = MascotService;
 }
+

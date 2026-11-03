@@ -321,19 +321,31 @@
                                 <div class="tool-item-pill quest-pill" id="achievementsBadgeCount">0/13</div>
                             </button>
 
-                            <!-- 7. Maskot Gardırobu -->
-                            <button class="tool-item-card" id="mascotClosetBtn" onclick="openMascotFromTools(event)" role="menuitem" title="Maskot Gardırobu">
+                            <!-- 7. Tilki Maskotu & Odası -->
+                            <button class="tool-item-card" id="mascotClosetBtn" onclick="openMascotFromTools(event)" role="menuitem" title="Tilki Maskotu & Odası">
                                 <div class="tool-item-icon-box flame-box">
                                     <span class="tool-emoji">🦊</span>
                                 </div>
                                 <div class="tool-item-info">
-                                    <div class="tool-item-name">Tilki Gardırobu</div>
-                                    <div class="tool-item-desc">Aksesuarlar & Tilki Odası</div>
+                                    <div class="tool-item-name">Tilki Maskotu</div>
+                                    <div class="tool-item-desc">Sev, giydir ve durumunu gör</div>
                                 </div>
-                                <div class="tool-item-pill flame-pill user-xp-display">0 XP</div>
+                                <div class="tool-item-pill flame-pill user-xp-display" id="toolsMascotStatusPill">0 XP</div>
                             </button>
 
-                            <!-- 8. Veri Yedekleme & Aktarma -->
+                            <!-- 8. Kelime Hakimiyeti -->
+                            <button class="tool-item-card" id="masteryMatrixBtn" onclick="openMasteryFromTools(event)" role="menuitem" title="Kelime Hakimiyet Matrisi">
+                                <div class="tool-item-icon-box quest-box">
+                                    <span class="tool-emoji">📊</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">Kelime Hakimiyeti</div>
+                                    <div class="tool-item-desc">3004 Oxford kelime analizi</div>
+                                </div>
+                                <div class="tool-item-pill" id="toolsMasteryPercentagePill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">%0</div>
+                            </button>
+
+                            <!-- 9. Veri Yedekleme & Aktarma -->
                             <button class="tool-item-card" id="backupDataBtn" onclick="openBackupFromTools(event)" role="menuitem" title="Veri Yedekleme & Aktarma">
                                 <div class="tool-item-icon-box sound-box">
                                     <span class="tool-emoji">💾</span>
@@ -354,8 +366,6 @@
     <div class="app-container">
         <!-- MENU VIEW -->
         <div id="menuView" class="view active">
-            <!-- 🦊 Kompakt Karşılama & LingoFox Maskot Kartı -->
-            <div id="mascotHeroWidget" class="mascot-hero-widget"></div>
 
             <!-- Segmented Control (Kategori Sekmeleri) -->
             <div class="tab-segmented-control" role="tablist">
@@ -376,8 +386,6 @@
 
             <!-- TAB PANEL 1: SEVİYELER & KELİMELER -->
             <div class="tab-content-panel active" id="tabLevels" role="tabpanel">
-                <!-- 📊 KELİME HAKİMİYET MATRİSİ -->
-                <div id="vocabularyMasteryWidget" class="vocab-mastery-widget"></div>
 
                 <!-- Kompakt Seviye Kartları Grid'i -->
                 <div class="category-grid" id="categoryGrid">
@@ -1635,6 +1643,25 @@
         </div>
     </div>
 
+    <!-- 📊 KELİME HAKİMİYET MATRİSİ MODALI -->
+    <div id="masteryModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) LevelProgressService.closeMasteryModal()">
+        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
+            <div class="lingofox-modal-header">
+                <div class="lingofox-modal-title-group">
+                    <span class="lingofox-modal-header-icon">📊</span>
+                    <div>
+                        <div class="lingofox-modal-title">Kelime Hakimiyet Matrisi</div>
+                        <div class="lingofox-modal-subtitle">Oxford 3000 & CEFR Kelime Dağarcığı Analizi</div>
+                    </div>
+                </div>
+                <button class="lingofox-modal-close-btn" onclick="LevelProgressService.closeMasteryModal()" title="Kapat">✕</button>
+            </div>
+            <div class="lingofox-modal-body" id="masteryModalContent">
+                <!-- LevelProgressService.renderMasteryMatrix() tarafından çizilir -->
+            </div>
+        </div>
+    </div>
+
     <!-- 🦊 MASCOT CLOSET MODAL -->
     <div id="mascotModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) MascotService.closeModal()">
         <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
@@ -1642,8 +1669,8 @@
                 <div class="lingofox-modal-title-group">
                     <span class="lingofox-modal-header-icon">🦊</span>
                     <div>
-                        <div class="lingofox-modal-title">LingoFox Gardırobu</div>
-                        <div class="lingofox-modal-subtitle">XP ile havalı aksesuarlar aç ve giydir</div>
+                        <div class="lingofox-modal-title">LingoFox Maskot Odası</div>
+                        <div class="lingofox-modal-subtitle">Tilkini sev, besle ve XP ile giydir</div>
                     </div>
                 </div>
                 <button class="lingofox-modal-close-btn" onclick="MascotService.closeModal()" title="Kapat">✕</button>

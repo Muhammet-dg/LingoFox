@@ -190,13 +190,18 @@ window.addEventListener('popstate', (e) => {
     const openModals = [
         document.getElementById('questsModal'),
         document.getElementById('mistakeModal'),
-        document.getElementById('streakModalBackdrop')
+        document.getElementById('streakModalBackdrop'),
+        document.getElementById('masteryModal'),
+        document.getElementById('mascotModal'),
+        document.getElementById('achievementsModal'),
+        document.getElementById('backupModal')
     ];
     let modalClosed = false;
     openModals.forEach(m => {
-        if (m && (m.style.display === 'flex' || m.classList.contains('active'))) {
+        if (m && (m.style.display === 'flex' || m.classList.contains('active') || m.classList.contains('is-open'))) {
             m.style.display = 'none';
             m.classList.remove('active');
+            m.classList.remove('is-open');
             document.body.style.overflow = '';
             modalClosed = true;
         }
@@ -290,6 +295,14 @@ function openMascotFromTools(e) {
     closeToolsMenu();
     if (typeof MascotService !== 'undefined' && MascotService.openModal) {
         MascotService.openModal();
+    }
+}
+
+function openMasteryFromTools(e) {
+    if (e) e.stopPropagation();
+    closeToolsMenu();
+    if (typeof LevelProgressService !== 'undefined' && LevelProgressService.openMasteryModal) {
+        LevelProgressService.openMasteryModal();
     }
 }
 
