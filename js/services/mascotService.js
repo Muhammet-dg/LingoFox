@@ -344,19 +344,19 @@ class MascotService {
      */
     static patMascot() {
         const state = this.getState();
-        const avatarBoxes = document.querySelectorAll('.mascot-avatar-box, .dressing-avatar-stage, #mascotModalAvatarStage');
-        avatarBoxes.forEach(avatarBox => {
-            avatarBox.classList.remove('is-wiggling');
-            void avatarBox.offsetWidth; // reflow
-            avatarBox.classList.add('is-wiggling');
+            const avatarBoxes = document.querySelectorAll('.mascot-avatar-box, .dressing-avatar-stage, #mascotModalAvatarStage');
+            avatarBoxes.forEach(avatarBox => {
+                avatarBox.classList.remove('is-wiggling');
+                void avatarBox.offsetWidth; // reflow
+                avatarBox.classList.add('is-wiggling');
 
-            // Floating heart efekti
-            const heart = document.createElement('div');
-            heart.className = 'mascot-pet-heart';
-            heart.innerText = ['❤️', '✨', '🐾', '🌟'][Math.floor(Math.random() * 4)];
-            heart.style.setProperty('--tx', `${(Math.random() * 28) - 14}px`);
-            avatarBox.appendChild(heart);
-            setTimeout(() => heart.remove(), 800);
+                // Floating heart efekti
+                const heart = document.createElement('div');
+                heart.className = 'mascot-pet-heart';
+                heart.innerText = ['❤️', '✨', '🐾', '🌟'][Math.floor(Math.random() * 4)];
+                heart.style.setProperty('--tx', `${(Math.random() * 28) - 14}px`);
+                avatarBox.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
         });
 
         if (typeof playSound === 'function') {

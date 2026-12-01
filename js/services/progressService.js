@@ -467,7 +467,7 @@ class LevelProgressService {
                 const isMistake = mistakeSet.has((w.word || '').toLowerCase().trim());
 
                 const isCompleted = (wRec && wRec.isCompleted) || (stRec && stRec.isCompleted);
-                
+
                 if (isCompleted && !isMistake) {
                     masteredWords++;
                     if (levelBreakdown[lvl]) levelBreakdown[lvl].mastered++;
@@ -518,7 +518,7 @@ class LevelProgressService {
             const isDetailOpen = isModal ? true : (container.dataset.expanded === "true");
 
             container.innerHTML = `
-                <div class="vocab-mastery-card ${isModal ? 'in-modal' : ''}">
+                < div class="vocab-mastery-card ${isModal ? 'in-modal' : ''}" >
                     <div class="mastery-header-row">
                         <div class="mastery-title-wrap">
                             <div class="mastery-icon-box">📊</div>
