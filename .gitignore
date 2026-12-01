@@ -1,7 +1,7 @@
-# Environment variables
+# Environment variables (keep .env.example tracked)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Node dependencies & logs
 node_modules/

@@ -3,17 +3,17 @@
 // =========================================================================
 
 /**
- * Veritabanı ve API anahtarlarının istemci tarafında yönetimi.
- * Anahtarlarınızı iki yöntemle girebilirsiniz:
- * 1. Doğrudan .env dosyasına yazarak (local web server / npx serve çalışırken otomatik okunur).
- * 2. Veya aşağıdaki değişkenlere doğrudan tırnaklar içerisine yazarak.
+ * Veritabanı ve API anahtarlarının ortam değişkenlerinden (environment variables) yönetimi.
+ * Kurulum için proje kök dizinindeki `.env.example` dosyasını `.env` olarak kopyalayıp
+ * kendi Supabase bilgilerinizi girin (yerel web sunucusu çalışırken otomatik okunur).
+ * İsteğe bağlı olarak üretim ortamında `window.__LINGOFOX_ENV__` üzerinden de enjekte edilebilir.
  */
 
 const DB_CONFIG = {
-    // Supabase URL (Örn: https://xyzcompany.supabase.co)
+    // Supabase URL (.env dosyasından veya window.__LINGOFOX_ENV__ üzerinden yüklenir)
     SUPABASE_URL: "",
-    
-    // Supabase Anon Public Key (sb_publishable_... veya JWT)
+
+    // Supabase Anon Public Key (.env dosyasından veya window.__LINGOFOX_ENV__ üzerinden yüklenir)
     SUPABASE_ANON_KEY: "",
 
     // URL formatını otomatik düzelt (Sonundaki /rest/v1 veya fazladan slash'leri temizler)
@@ -34,9 +34,35 @@ const DB_CONFIG = {
 };
 
 /**
- * Geliştirme ortamında (http://localhost...) .env dosyasını otomatik olarak okur
+ * Ortam değişkenlerindeki değerlerin yer tutucu (placeholder) olup olmadığını kontrol eder
+ */
+function isPlaceholderValue(val) {
+    if (!val) return true;
+    const lower = val.toLowerCase();
+    return (
+        lower.includes('your-project-id') ||
+        lower.includes('your-anon-key') ||
+        lower.includes('your-supabase-anon-key') ||
+        lower.endsWith('...')
+    );
+}
+
+/**
+ * Geliştirme ortamında (http://localhost...) .env dosyasını veya
+ * tanımlıysa window.__LINGOFOX_ENV__ nesnesini otomatik olarak okur
  */
 async function autoLoadEnvFile() {
+    // 1. Öncelikle runtime'da enjekte edilmiş ortam değişkenleri varsa oku
+    if (typeof window !== 'undefined' && window.__LINGOFOX_ENV__) {
+        const env = window.__LINGOFOX_ENV__;
+        if (env.SUPABASE_URL && !isPlaceholderValue(env.SUPABASE_URL)) {
+            DB_CONFIG.SUPABASE_URL = DB_CONFIG.cleanUrl(env.SUPABASE_URL);
+        }
+        if (env.SUPABASE_ANON_KEY && !isPlaceholderValue(env.SUPABASE_ANON_KEY)) {
+            DB_CONFIG.SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY.trim();
+        }
+    }
+
     try {
         // file:/// protokolünde tarayıcı güvenlik kısıtlaması nedeniyle fetch engellenebilir
         if (window.location.protocol === 'file:') {
@@ -44,7 +70,7 @@ async function autoLoadEnvFile() {
             return DB_CONFIG;
         }
 
-        const response = await fetch('/.env');
+        const response = await fetch('./.env', { cache: 'no-store' });
         if (response.ok) {
             const text = await response.text();
             const lines = text.split('\n');
@@ -54,11 +80,11 @@ async function autoLoadEnvFile() {
                     const eqIndex = trimmed.indexOf('=');
                     if (eqIndex > 0) {
                         const key = trimmed.substring(0, eqIndex).trim();
-                        const val = trimmed.substring(eqIndex + 1).trim();
-                        if (key === 'SUPABASE_URL' && val && !val.includes('your-project-id')) {
+                        const val = trimmed.substring(eqIndex + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
+                        if (key === 'SUPABASE_URL' && !isPlaceholderValue(val)) {
                             DB_CONFIG.SUPABASE_URL = DB_CONFIG.cleanUrl(val);
                         }
-                        if (key === 'SUPABASE_ANON_KEY' && val && !val.includes('your-anon-key')) {
+                        if (key === 'SUPABASE_ANON_KEY' && !isPlaceholderValue(val)) {
                             DB_CONFIG.SUPABASE_ANON_KEY = val;
                         }
                     }
@@ -67,7 +93,7 @@ async function autoLoadEnvFile() {
             console.log("✓ LingoFox: .env yapılandırması başarıyla yüklendi.");
         }
     } catch (err) {
-        console.warn("LingoFox: .env dosyası otomatik okunamadı, hazır yapılandırma ile devam ediliyor.");
+        console.warn("LingoFox: .env dosyası otomatik okunamadı, çevrimdışı (LocalStorage) veya mevcut yapılandırma ile devam ediliyor.");
     }
 
     DB_CONFIG.SUPABASE_URL = DB_CONFIG.cleanUrl(DB_CONFIG.SUPABASE_URL);

@@ -81,8 +81,8 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Ignore Supabase, Google Analytics, or non-HTTP schemes
-    if (!url.protocol.startsWith('http')) {
+    // Ignore Supabase, Google Analytics, .env files, or non-HTTP schemes
+    if (!url.protocol.startsWith('http') || url.pathname.endsWith('/.env')) {
         return;
     }
 
