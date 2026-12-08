@@ -14,6 +14,90 @@ let incorrectCount = 0;
 let isAnswered = false;
 let isSoundEnabled = true;
 let nextUnlockedStageInfo = null;
+let lessonMode = (typeof localStorage !== 'undefined' && localStorage.getItem('lingofox_lesson_mode')) || 'micro';
+let isSRSMode = false;
+let microSteps = []; // [{ phase: 'introduce'|'cloze'|'produce', groupIdx, groupTotal, q, englishOptions }]
+let microStepIndex = 0;
+let wordMasteryTracker = {}; // { [wordId]: { clozeOk, produceOk } }
+
+function getLessonMode() {
+    return lessonMode === 'classic' ? 'classic' : 'micro';
+}
+
+function setQuizLessonMode(mode) {
+    lessonMode = (mode === 'classic') ? 'classic' : 'micro';
+    try { localStorage.setItem('lingofox_lesson_mode', lessonMode); } catch (e) {}
+    updateLessonModeToggleUI();
+    if (!isSRSMode && currentCategory && currentSection) {
+        startQuiz(currentCategory, currentSection, currentSectionLabel);
+    }
+}
+
+function updateLessonModeToggleUI() {
+    const toggleWrap = document.getElementById("quizModeToggle");
+    const microBtn = document.getElementById("modeMicroBtn");
+    const classicBtn = document.getElementById("modeClassicBtn");
+    if (toggleWrap) toggleWrap.style.display = isSRSMode ? "none" : "inline-flex";
+    if (microBtn) microBtn.classList.toggle("active", getLessonMode() === 'micro');
+    if (classicBtn) classicBtn.classList.toggle("active", getLessonMode() === 'classic');
+}
+
+function buildEnglishOptions(targetQ, allPool) {
+    const cleanWord = (w) => String(w || "").replace(/\([^)]*\)/g, "").split(/[,/]/)[0].trim();
+    const targetEn = cleanWord(targetQ.word || targetQ.question);
+    const used = new Set([targetEn.toLowerCase()]);
+    const distractors = [];
+    const candidates = shuffle(allPool || []);
+    for (let i = 0; i < candidates.length && distractors.length < 3; i++) {
+        const candEn = cleanWord(candidates[i].word || candidates[i].question);
+        if (!candEn || used.has(candEn.toLowerCase())) continue;
+        used.add(candEn.toLowerCase());
+        distractors.push(candEn);
+    }
+    return shuffle([targetEn, ...distractors]);
+}
+
+function buildMicroLessonSteps(questions, cat) {
+    const GROUP_SIZE = 5;
+    const steps = [];
+    const totalGroups = Math.ceil(questions.length / GROUP_SIZE);
+
+    // Fallback distractor pool from same CEFR category if stage has < 4 words
+    let fallbackPool = [...questions];
+    if (fallbackPool.length < 6 && typeof wordDatabase !== 'undefined' && wordDatabase[cat]) {
+        const allCat = Object.values(wordDatabase[cat]).flat();
+        fallbackPool = [...fallbackPool, ...shuffle(allCat).slice(0, 20)];
+    }
+
+    for (let g = 0; g < totalGroups; g++) {
+        const group = questions.slice(g * GROUP_SIZE, (g + 1) * GROUP_SIZE);
+        // Faz 1: Tanı (Introduce)
+        group.forEach(q => {
+            steps.push({ phase: 'introduce', groupIdx: g + 1, groupTotal: totalGroups, q });
+        });
+        // Faz 2: Bağlamda Gör (Cloze)
+        shuffle(group).forEach(q => {
+            steps.push({
+                phase: 'cloze',
+                groupIdx: g + 1,
+                groupTotal: totalGroups,
+                q,
+                englishOptions: buildEnglishOptions(q, fallbackPool)
+            });
+        });
+        // Faz 3: Üret (Active Recall: TR -> EN)
+        shuffle(group).forEach(q => {
+            steps.push({
+                phase: 'produce',
+                groupIdx: g + 1,
+                groupTotal: totalGroups,
+                q,
+                englishOptions: buildEnglishOptions(q, fallbackPool)
+            });
+        });
+    }
+    return steps;
+}
 
 // Fisher-Yates array shuffling algorithm
 function shuffle(array) {
@@ -69,6 +153,7 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
     }
 
     if (typeof playSound === 'function') playSound('click');
+    isSRSMode = false;
     currentCategory = cat;
     currentSection = sectionKey;
     currentSectionLabel = sectionLabel;
@@ -92,11 +177,21 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
     }));
 
     currentWordResults = [];
+    wordMasteryTracker = {};
     currentIndex = 0;
+    microStepIndex = 0;
     correctCount = 0;
     incorrectCount = 0;
     isAnswered = false;
     nextUnlockedStageInfo = null;
+
+    if (getLessonMode() === 'micro') {
+        microSteps = buildMicroLessonSteps(quizQuestions, cat);
+    } else {
+        microSteps = [];
+    }
+
+    updateLessonModeToggleUI();
 
     const badgeNameEl = document.getElementById("quizCategoryName");
     if (badgeNameEl) {
@@ -110,6 +205,61 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
         progBar.offsetHeight; // force reflow
         progBar.style.transition = "width 0.35s cubic-bezier(0.4, 0, 0.2, 1)";
     }
+
+    if (getLessonMode() === 'micro' && microSteps.length > 0) {
+        renderMicroStep(false);
+    } else {
+        const phaseBar = document.getElementById("microPhaseBar");
+        if (phaseBar) phaseBar.style.display = "none";
+        renderQuestion(false);
+    }
+    switchView("active", "quizView");
+}
+
+/**
+ * Unutma Kalkanı (SRS) Tekrar Oturumunu Başlatır
+ */
+function startSRSReviewSession(dueWords) {
+    if (!Array.isArray(dueWords) || dueWords.length === 0) return;
+    if (typeof playSound === 'function') playSound('click');
+
+    isSRSMode = true;
+    currentCategory = "srs";
+    currentSection = "srs_review";
+    currentSectionLabel = "🛡️ Unutma Kalkanı Tekrarı";
+
+    quizQuestions = shuffle(dueWords).slice(0, 15).map(q => ({
+        id: q.id,
+        word: q.word || q.question,
+        meaning: q.meaning || q.correct_answer,
+        level: q.level || "A1",
+        stage: q.stage || 1,
+        type: q.type || "Kelime",
+        question: q.question || q.word,
+        correct_answer: q.correct_answer || q.meaning,
+        shuffledOptions: shuffle(q.options || [q.meaning || q.correct_answer]),
+        difficulty_reason: q.difficulty_reason || "",
+        wasAlreadyCompleted: true
+    }));
+
+    currentWordResults = [];
+    wordMasteryTracker = {};
+    microSteps = [];
+    currentIndex = 0;
+    correctCount = 0;
+    incorrectCount = 0;
+    isAnswered = false;
+    nextUnlockedStageInfo = null;
+
+    updateLessonModeToggleUI();
+    const phaseBar = document.getElementById("microPhaseBar");
+    if (phaseBar) phaseBar.style.display = "none";
+
+    const badgeNameEl = document.getElementById("quizCategoryName");
+    if (badgeNameEl) badgeNameEl.innerText = currentSectionLabel;
+
+    const progBar = document.getElementById("progressBar");
+    if (progBar) progBar.style.width = "0%";
 
     renderQuestion(false);
     switchView("active", "quizView");
@@ -172,7 +322,32 @@ function renderQuestion(isNextSlide = true) {
     const frontWordEl = document.getElementById("frontWord");
     if (frontWordEl) {
         frontWordEl.innerText = englishWord;
-        frontWordEl.classList.remove("is-question");
+        frontWordEl.classList.remove("is-question", "is-cloze-text");
+        frontWordEl.setAttribute("lang", "en");
+        frontWordEl.setAttribute("translate", "no");
+    }
+
+    const promptHintEl = document.querySelector("#flashcard .flashcard-prompt-hint");
+    if (promptHintEl) {
+        promptHintEl.innerText = "Doğru Türkçe karşılığını seçin";
+    }
+
+    const microContextBox = document.getElementById("microContextBox");
+    if (microContextBox) {
+        microContextBox.style.display = "none";
+        microContextBox.innerHTML = "";
+    }
+
+    const coachSlot = document.getElementById("quizL1CoachSlot");
+    if (coachSlot) {
+        if (typeof L1CoachService !== 'undefined') {
+            const coachHtml = L1CoachService.renderWordCoachBanner(englishWord);
+            coachSlot.innerHTML = coachHtml;
+            coachSlot.style.display = coachHtml ? "block" : "none";
+        } else {
+            coachSlot.innerHTML = "";
+            coachSlot.style.display = "none";
+        }
     }
 
     const frontTypeEl = document.getElementById("frontWordType");
@@ -192,19 +367,21 @@ function renderQuestion(isNextSlide = true) {
     };
 
     if (speakBtn) {
+        speakBtn.style.display = "";
         speakBtn.onclick = triggerPronunciation;
     }
     if (frontWordEl) {
         frontWordEl.onclick = triggerPronunciation;
     }
 
-    // Flashcard arka yüz bilgileri
+    // Flashcard arka yüz bilgileri (bağlamsal örnek cümle ile)
+    const ctx = (typeof ContextEngine !== 'undefined') ? ContextEngine.getWordContext(currentQuestion) : null;
     const backMeaningEl = document.getElementById("backMeaning");
     const backEnEl = document.getElementById("backSentenceEn");
     const backTrEl = document.getElementById("backSentenceTr");
     if (backMeaningEl) backMeaningEl.innerText = currentQuestion.correct_answer;
-    if (backEnEl) backEnEl.innerText = `${currentQuestion.level} • Bölüm ${currentQuestion.stage}`;
-    if (backTrEl) backTrEl.innerText = currentQuestion.difficulty_reason || details.tr || "";
+    if (backEnEl) backEnEl.innerText = ctx ? `"${ctx.sentenceEn}"` : `${currentQuestion.level} • Bölüm ${currentQuestion.stage}`;
+    if (backTrEl) backTrEl.innerText = ctx ? ctx.sentenceTr : (currentQuestion.difficulty_reason || details.tr || "");
 
     // Soru sayacı
     const counterEl = document.getElementById("questionCounter");
@@ -270,12 +447,15 @@ function handleAnswer(selectedBtn, selectedOption) {
 
     const isCorrect = (selectedOption === currentQuestion.correct_answer);
 
-    // Kelime bazlı sonucu kaydet
+    // Kelime bazlı sonucu kaydet + SRS (Unutma Kalkanı) takvimini güncelle
     currentWordResults.push({
         id: currentQuestion.id,
         word: currentQuestion.word,
         isCorrect: isCorrect
     });
+    if (typeof SRSService !== 'undefined') {
+        SRSService.recordReview(currentQuestion.id, isCorrect);
+    }
 
     // Cevaplandığı anda üst bar yağ gibi akıcı şekilde ilerlesin
     const answeredPercent = ((currentIndex + 1) / quizQuestions.length) * 100;
@@ -378,11 +558,11 @@ function finishQuiz() {
     const progBar = document.getElementById("progressBar");
     if (progBar) progBar.style.width = "100%";
 
-    const successRate = quizQuestions.length > 0
-        ? Math.round((correctCount / quizQuestions.length) * 100)
+    const successRate = (correctCount + incorrectCount) > 0
+        ? Math.round((correctCount / (correctCount + incorrectCount)) * 100)
         : 0;
 
-    // Bölüm ilerlemesini kaydet ve sonraki bölüm kilidini kontrol et
+    // Bölüm ilerlemesini kaydet ve sonraki bölüm kilidini kontrol et (SRS modunda stage kilidi etkileme)
     let stageOutcome = {
         passedNow: successRate >= 80,
         earnedStars: successRate >= 95 ? 3 : (successRate >= 85 ? 2 : (successRate >= 80 ? 1 : 0)),
@@ -391,13 +571,18 @@ function finishQuiz() {
         nextStageKey: null
     };
 
-    if (typeof LevelProgressService !== 'undefined') {
+    if (!isSRSMode && typeof LevelProgressService !== 'undefined') {
         stageOutcome = LevelProgressService.recordStageCompletion(
             currentCategory,
             currentSection,
             successRate,
             currentWordResults
         );
+    }
+
+    // Unutma Kalkanı (SRS) ana ekran banner'ını güncelle
+    if (typeof SRSService !== 'undefined') {
+        SRSService.renderDashboardBanner();
     }
 
     // Sonraki bölüm bilgisini hazırla
@@ -559,6 +744,10 @@ function renderAnimatedResultStars(earnedStars) {
 }
 
 function restartQuiz() {
+    if (isSRSMode && typeof SRSService !== 'undefined') {
+        SRSService.startReview();
+        return;
+    }
     startQuiz(currentCategory, currentSection, currentSectionLabel);
 }
 
@@ -573,18 +762,288 @@ function backToMenu() {
     if (typeof LevelProgressService !== 'undefined') {
         LevelProgressService.updateMainMenuUI();
     }
+    if (typeof SRSService !== 'undefined') {
+        SRSService.renderDashboardBanner();
+    }
     switchView("active", "menuView", "backward");
 }
 
 function backToSections() {
     if (typeof playSound === 'function') playSound('click');
+    if (isSRSMode) {
+        backToMenu();
+        return;
+    }
     selectCategory(currentCategory, currentCategoryLabel, "backward");
+}
+
+// =========================================================================
+// --- "TANI -> BAĞLAMDA GÖR -> ÜRET" MİKRO-DERS RENDER & DEĞERLENDİRME ---
+// =========================================================================
+function renderMicroStep(isNextSlide = true) {
+    isAnswered = false;
+    const step = microSteps[microStepIndex];
+    if (!step) {
+        finishMicroLesson();
+        return;
+    }
+
+    const q = step.q;
+    const cleanWord = String(q.word || q.question).replace(/\([^)]*\)/g, "").split(/[,/]/)[0].trim();
+    const ctx = (typeof ContextEngine !== 'undefined')
+        ? ContextEngine.getWordContext(q)
+        : { collocation: cleanWord, sentenceEn: cleanWord, sentenceTr: q.correct_answer, clozeEn: "______" };
+
+    // Üst Faz Çubuğu (1. Tanı -> 2. Bağlamda Gör -> 3. Üret)
+    const phaseBar = document.getElementById("microPhaseBar");
+    if (phaseBar) {
+        phaseBar.style.display = "flex";
+        const gEl = document.getElementById("microGroupLabel");
+        if (gEl) gEl.innerText = `Grup ${step.groupIdx}/${step.groupTotal}`;
+        ["introduce", "cloze", "produce"].forEach(p => {
+            const pill = document.getElementById(`phasePill_${p}`);
+            if (pill) pill.classList.toggle("active", step.phase === p);
+        });
+    }
+
+    const counterEl = document.getElementById("questionCounter");
+    if (counterEl) {
+        counterEl.innerText = `Adım ${microStepIndex + 1} / ${microSteps.length}`;
+    }
+
+    const progBar = document.getElementById("progressBar");
+    if (progBar) {
+        progBar.style.width = `${(microStepIndex / microSteps.length) * 100}%`;
+    }
+
+    const flashcardEl = document.getElementById("flashcard");
+    if (flashcardEl) {
+        flashcardEl.classList.remove("flipped", "flashcard-correct-bounce", "flashcard-wrong-shake", "question-slide-in", "quiz-slide-out-left", "quiz-slide-in-right");
+        flashcardEl.offsetHeight;
+        flashcardEl.classList.add(isNextSlide ? "quiz-slide-in-right" : "question-slide-in");
+    }
+
+    const frontWordEl = document.getElementById("frontWord");
+    const frontTypeEl = document.getElementById("frontWordType");
+    const promptHintEl = document.querySelector("#flashcard .flashcard-prompt-hint");
+    const speakBtn = document.getElementById("frontSpeakBtn");
+    const microContextBox = document.getElementById("microContextBox");
+    const coachSlot = document.getElementById("quizL1CoachSlot");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const backMeaningEl = document.getElementById("backMeaning");
+    const backEnEl = document.getElementById("backSentenceEn");
+    const backTrEl = document.getElementById("backSentenceTr");
+    if (backMeaningEl) backMeaningEl.innerText = `${cleanWord} = ${q.correct_answer}`;
+    if (backEnEl) backEnEl.innerText = `"${ctx.sentenceEn}"`;
+    if (backTrEl) backTrEl.innerText = ctx.sentenceTr;
+
+    if (optionsContainer) {
+        optionsContainer.innerHTML = "";
+        optionsContainer.classList.remove("answered", "quiz-slide-out-left");
+        optionsContainer.style.pointerEvents = "";
+    }
+
+    // L1 Coach Banner (Introduce fazında her zaman, diğerlerinde sadece ipucu olarak)
+    if (coachSlot) {
+        if (step.phase === 'introduce' && typeof L1CoachService !== 'undefined') {
+            const coachHtml = L1CoachService.renderWordCoachBanner(cleanWord);
+            coachSlot.innerHTML = coachHtml;
+            coachSlot.style.display = coachHtml ? "block" : "none";
+        } else {
+            coachSlot.innerHTML = "";
+            coachSlot.style.display = "none";
+        }
+    }
+
+    if (step.phase === 'introduce') {
+        // FAZ 1: TANI (Kelime + Eşdizim + Örnek Cümle)
+        if (frontTypeEl) frontTypeEl.innerText = `1. TANI • ${(q.type || "KELİME").toUpperCase()}`;
+        if (frontWordEl) {
+            frontWordEl.innerText = q.word;
+            frontWordEl.classList.remove("is-cloze-text");
+            frontWordEl.setAttribute("lang", "en");
+            frontWordEl.setAttribute("translate", "no");
+            frontWordEl.onclick = () => { if (typeof pronounceWord === 'function') pronounceWord(cleanWord); };
+        }
+        if (promptHintEl) promptHintEl.innerText = q.correct_answer;
+        if (speakBtn) {
+            speakBtn.style.display = "";
+            speakBtn.onclick = (e) => { if (e) e.stopPropagation(); if (typeof pronounceWord === 'function') pronounceWord(cleanWord); };
+        }
+        if (microContextBox) {
+            microContextBox.style.display = "block";
+            microContextBox.innerHTML = `
+                <div class="micro-collocation-row">
+                    <span class="micro-col-badge">Kalıp</span>
+                    <span class="micro-col-text notranslate" lang="en" translate="no">${ctx.collocation}</span>
+                </div>
+                <div class="micro-sentence-en notranslate" lang="en" translate="no">"${ctx.sentenceEn}"</div>
+                <div class="micro-sentence-tr">${ctx.sentenceTr}</div>
+                <button type="button" class="micro-listen-sentence-btn" onclick="pronounceSentence('${ctx.sentenceEn.replace(/'/g, "\\'")}', 0.95)">🔊 Cümleyi Dinle</button>
+            `;
+        }
+        if (optionsContainer) {
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "btn btn-primary micro-continue-btn";
+            nextBtn.style.gridColumn = "1 / -1";
+            nextBtn.innerText = "Anladım, Devam Et →";
+            nextBtn.onclick = () => {
+                if (typeof playSound === 'function') playSound('click');
+                microStepIndex++;
+                renderMicroStep(true);
+            };
+            optionsContainer.appendChild(nextBtn);
+        }
+    } else if (step.phase === 'cloze') {
+        // FAZ 2: BAĞLAMDA GÖR (Cümle içi boşluk doldurma)
+        if (frontTypeEl) frontTypeEl.innerText = `2. BAĞLAMDA GÖR • BOŞLUĞU DOLDUR`;
+        if (frontWordEl) {
+            frontWordEl.innerText = ctx.clozeEn;
+            frontWordEl.classList.add("is-cloze-text");
+            frontWordEl.setAttribute("lang", "en");
+            frontWordEl.setAttribute("translate", "no");
+            frontWordEl.onclick = null;
+        }
+        if (promptHintEl) promptHintEl.innerText = `💡 ${ctx.sentenceTr}`;
+        if (speakBtn) speakBtn.style.display = "none";
+        if (microContextBox) {
+            microContextBox.style.display = "none";
+            microContextBox.innerHTML = "";
+        }
+        renderMicroOptions(optionsContainer, step.englishOptions, cleanWord, q, 'cloze');
+    } else {
+        // FAZ 3: ÜRET (Aktif Hatırlama: Türkçe -> İngilizce)
+        if (frontTypeEl) frontTypeEl.innerText = `3. ÜRET • TÜRKÇE → İNGİLİZCE`;
+        if (frontWordEl) {
+            frontWordEl.innerText = q.correct_answer;
+            frontWordEl.classList.remove("is-cloze-text");
+            frontWordEl.setAttribute("lang", "tr");
+            frontWordEl.removeAttribute("translate");
+            frontWordEl.onclick = null;
+        }
+        if (promptHintEl) promptHintEl.innerText = "Doğru İngilizce karşılığını seçin";
+        if (speakBtn) speakBtn.style.display = "none";
+        if (microContextBox) {
+            microContextBox.style.display = "none";
+            microContextBox.innerHTML = "";
+        }
+        renderMicroOptions(optionsContainer, step.englishOptions, cleanWord, q, 'produce');
+    }
+}
+
+function renderMicroOptions(container, options, correctEn, q, phase) {
+    if (!container) return;
+    const optPrefix = ["A", "B", "C", "D"];
+    (options || []).forEach((optText, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn quiz-option-btn option-enter-anim";
+        btn.style.animationDelay = `${index * 0.04}s`;
+        btn.innerHTML = `
+            <div class="option-indicator">${optPrefix[index]}</div>
+            <span class="option-text notranslate" lang="en" translate="no">${optText}</span>
+            <span class="quiz-feedback-icon" aria-hidden="true"></span>
+        `;
+        btn.addEventListener("click", () => handleMicroAnswer(btn, optText, correctEn, q, phase));
+        container.appendChild(btn);
+    });
+}
+
+function handleMicroAnswer(selectedBtn, selectedEn, correctEn, q, phase) {
+    if (isAnswered) return;
+    isAnswered = true;
+
+    const optionsContainer = document.getElementById("optionsContainer");
+    const flashcardEl = document.getElementById("flashcard");
+    if (optionsContainer) {
+        optionsContainer.classList.add("answered");
+        optionsContainer.style.pointerEvents = "none";
+    }
+    const optionButtons = document.querySelectorAll(".option-btn, .quiz-option-btn");
+    optionButtons.forEach(btn => { btn.disabled = true; btn.style.pointerEvents = "none"; });
+
+    const isCorrect = selectedEn.trim().toLowerCase() === correctEn.trim().toLowerCase();
+    if (!wordMasteryTracker[q.id]) wordMasteryTracker[q.id] = { word: q.word, clozeOk: true, produceOk: true };
+    if (phase === 'cloze') wordMasteryTracker[q.id].clozeOk = isCorrect;
+    if (phase === 'produce') wordMasteryTracker[q.id].produceOk = isCorrect;
+
+    // SRS güncellemesi (üretim fazında nihai karar ver)
+    if (phase === 'produce' && typeof SRSService !== 'undefined') {
+        const overallOk = wordMasteryTracker[q.id].clozeOk && wordMasteryTracker[q.id].produceOk;
+        SRSService.recordReview(q.id, overallOk);
+    }
+
+    const progBar = document.getElementById("progressBar");
+    if (progBar) progBar.style.width = `${((microStepIndex + 1) / microSteps.length) * 100}%`;
+
+    if (isCorrect) {
+        correctCount++;
+        selectedBtn.classList.add("is-correct", "correct-choice", "btn-correct", "correct-anim", "answer-bounce-up");
+        const iconSpan = selectedBtn.querySelector(".quiz-feedback-icon");
+        if (iconSpan) { iconSpan.innerHTML = "✓"; iconSpan.classList.add("pop-in"); }
+
+        const earnedXP = phase === 'produce' ? (q.wasAlreadyCompleted ? 2 : 10) : 4;
+        if (typeof QuestService !== 'undefined') {
+            QuestService.addXP(earnedXP);
+            if (phase === 'produce') QuestService.recordProgress('quiz', 1);
+        }
+        spawnCorrectFeedbackFX(selectedBtn, earnedXP);
+        if (flashcardEl) flashcardEl.classList.add("flashcard-correct-bounce");
+        if (typeof playSound === 'function') playSound('correct');
+    } else {
+        incorrectCount++;
+        selectedBtn.classList.add("is-incorrect", "incorrect-choice", "btn-incorrect", "wrong-anim", "answer-shake-horizontal");
+        const iconSpan = selectedBtn.querySelector(".quiz-feedback-icon");
+        if (iconSpan) { iconSpan.innerHTML = "✕"; iconSpan.classList.add("pop-in"); }
+        if (flashcardEl) {
+            flashcardEl.classList.add("flashcard-wrong-shake");
+            setTimeout(() => { if (flashcardEl) flashcardEl.classList.add("flipped"); }, 220);
+        }
+        if (typeof playSound === 'function') playSound('incorrect');
+        if (typeof MistakeService !== 'undefined') {
+            MistakeService.recordMistake(q.question, q.correct_answer, 'quiz');
+        }
+        optionButtons.forEach(btn => {
+            const textSpan = btn.querySelector(".option-text");
+            if (textSpan && textSpan.innerText.trim().toLowerCase() === correctEn.trim().toLowerCase()) {
+                btn.classList.add("is-correct", "correct-choice", "btn-correct", "correct-reveal-pulse");
+                const cIcon = btn.querySelector(".quiz-feedback-icon");
+                if (cIcon) { cIcon.innerHTML = "✓"; cIcon.classList.add("pop-in"); }
+            }
+        });
+    }
+
+    const nextDelay = isCorrect ? 850 : 1450;
+    setTimeout(() => {
+        microStepIndex++;
+        if (microStepIndex < microSteps.length) {
+            renderMicroStep(true);
+        } else {
+            finishMicroLesson();
+        }
+    }, nextDelay);
+}
+
+function finishMicroLesson() {
+    currentWordResults = quizQuestions.map(q => {
+        const rec = wordMasteryTracker[q.id];
+        return {
+            id: q.id,
+            word: q.word,
+            isCorrect: rec ? (rec.clozeOk && rec.produceOk) : false
+        };
+    });
+    finishQuiz();
 }
 
 // Global Window & ES Module Export Compatibility
 if (typeof window !== 'undefined') {
     window.selectCategory = selectCategory;
     window.startQuiz = startQuiz;
+    window.startSRSReviewSession = startSRSReviewSession;
+    window.setQuizLessonMode = setQuizLessonMode;
     window.renderQuestion = renderQuestion;
     window.handleAnswer = handleAnswer;
     window.finishQuiz = finishQuiz;
