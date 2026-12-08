@@ -345,6 +345,30 @@
                                 <div class="tool-item-pill" id="toolsMasteryPercentagePill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">%0</div>
                             </button>
 
+                            <!-- 8.5 Adaptif Seviye Belirleme Sınavı -->
+                            <button class="tool-item-card" id="placementTestToolBtn" onclick="closeToolsMenu(); PlacementTestService.open();" role="menuitem" title="Seviye Belirleme Sınavı">
+                                <div class="tool-item-icon-box quest-box">
+                                    <span class="tool-emoji">🎯</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">Seviye Belirleme Testi</div>
+                                    <div class="tool-item-desc">12 soruda seviyeni ölç, kilitleri aç</div>
+                                </div>
+                                <div class="tool-item-pill quest-pill">12 Soru</div>
+                            </button>
+
+                            <!-- 8.6 Sahte Dost & Telaffuz Koçu -->
+                            <button class="tool-item-card" id="l1CoachToolBtn" onclick="closeToolsMenu(); L1CoachService.openCoachModal();" role="menuitem" title="Sahte Dost & Telaffuz Koçu">
+                                <div class="tool-item-icon-box mistake-box">
+                                    <span class="tool-emoji">🗣️</span>
+                                </div>
+                                <div class="tool-item-info">
+                                    <div class="tool-item-name">TR Tuzak & Telaffuz Koçu</div>
+                                    <div class="tool-item-desc">50+ Sahte Dost ve telaffuz kuralı</div>
+                                </div>
+                                <div class="tool-item-pill mistake-pill">TR</div>
+                            </button>
+
                             <!-- 9. Veri Yedekleme & Aktarma -->
                             <button class="tool-item-card" id="backupDataBtn" onclick="openBackupFromTools(event)" role="menuitem" title="Veri Yedekleme & Aktarma">
                                 <div class="tool-item-icon-box sound-box">
@@ -386,6 +410,21 @@
 
             <!-- TAB PANEL 1: SEVİYELER & KELİMELER -->
             <div class="tab-content-panel active" id="tabLevels" role="tabpanel">
+
+                <!-- Unutma Kalkanı (FSRS Günlük Tekrar Kuyruğu) -->
+                <div id="srsShieldBanner" class="srs-shield-banner" style="display: none;"></div>
+
+                <!-- Adaptif Seviye Belirleme Testi Banner'ı -->
+                <div id="placementTestBanner" class="placement-banner" style="display: none;">
+                    <div class="placement-banner-left">
+                        <span class="placement-banner-icon">🎯</span>
+                        <div>
+                            <div class="placement-banner-title">Seviyeni 2 Dakikada Belirle</div>
+                            <div class="placement-banner-sub">12 soruluk adaptif testle bildiğin seviyelerin kilidini anında aç!</div>
+                        </div>
+                    </div>
+                    <button type="button" class="placement-banner-btn" onclick="PlacementTestService.open()">Testi Başlat →</button>
+                </div>
 
                 <!-- Kompakt Seviye Kartları Grid'i -->
                 <div class="category-grid" id="categoryGrid">
@@ -824,12 +863,26 @@
                         </svg>
                         <span id="quizCategoryName">Category</span>
                     </div>
+                    <div class="quiz-mode-toggle" id="quizModeToggle" role="group" aria-label="Ders Modu">
+                        <button type="button" id="modeMicroBtn" class="quiz-mode-btn active" onclick="setQuizLessonMode('micro')" title="Tanı → Bağlamda Gör → Üret">🎓 Mikro-Ders</button>
+                        <button type="button" id="modeClassicBtn" class="quiz-mode-btn" onclick="setQuizLessonMode('classic')" title="Hızlı 4 şıklı test">⚡ Klasik</button>
+                    </div>
                     <div class="question-counter" id="questionCounter">Soru 1 / 15</div>
                 </div>
             </div>
 
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Mikro-Ders Faz Göstergesi (1. Tanı -> 2. Bağlamda Gör -> 3. Üret) -->
+            <div class="micro-phase-bar" id="microPhaseBar" style="display: none;">
+                <span class="micro-group-badge" id="microGroupLabel">Grup 1/3</span>
+                <span class="micro-phase-pill active" id="phasePill_introduce">1. Tanı</span>
+                <span class="micro-phase-arrow">→</span>
+                <span class="micro-phase-pill" id="phasePill_cloze">2. Bağlam</span>
+                <span class="micro-phase-arrow">→</span>
+                <span class="micro-phase-pill" id="phasePill_produce">3. Üret</span>
             </div>
 
             <!-- 3D Glassmorphic Language Card -->
@@ -852,6 +905,7 @@
                         <div class="flashcard-center-body">
                             <div class="flashcard-word notranslate" id="frontWord" lang="en" translate="no">Loading...</div>
                             <span class="flashcard-prompt-hint">Doğru Türkçe karşılığını seçin</span>
+                            <div class="micro-context-box" id="microContextBox" style="display: none;"></div>
                         </div>
                     </div>
                     <!-- Back Face -->
@@ -867,6 +921,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- L1 Sahte Dost & Sessiz Harf Koçu Şeridi -->
+            <div id="quizL1CoachSlot" style="display: none;"></div>
 
             <div class="options-grid quiz-options-container" id="optionsContainer">
                 <!-- Javascript will load option buttons here -->
@@ -1172,6 +1229,9 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- L1 Türkçe Telaffuz Koçu Önizleme Kutusu -->
+                <div id="speakingCoachPreview" style="display: none; margin-bottom: 14px;"></div>
 
                 <!-- Mikrofon Alanı -->
                 <div class="mic-wrapper">
@@ -1790,6 +1850,44 @@
         </div>
     </div>
 
+    <!-- L1 SAHTE DOST & TELAFFUZ KOÇU MODALI -->
+    <div id="l1CoachModal" class="streak-modal-overlay" style="display: none;" onclick="if(event.target===this) L1CoachService.closeCoachModal()">
+        <div class="streak-modal-card l1-modal-card">
+            <div class="streak-modal-header">
+                <div class="streak-modal-title-wrap">
+                    <span class="streak-modal-emoji">🗣️</span>
+                    <div>
+                        <h3 class="streak-modal-title">TR Tuzak & Telaffuz Koçu</h3>
+                        <p class="streak-modal-sub">Türkçe konuşanların en sık düştüğü İngilizce tuzaklar</p>
+                    </div>
+                </div>
+                <button type="button" class="streak-modal-close" onclick="L1CoachService.closeCoachModal()" aria-label="Kapat">✕</button>
+            </div>
+            <div class="l1-modal-tabs">
+                <button type="button" id="l1TabFalseFriends" class="l1-tab-btn active" onclick="L1CoachService.renderCoachModalTab('falseFriends')">⚠️ Sahte Dostlar (50+)</button>
+                <button type="button" id="l1TabPronTraps" class="l1-tab-btn" onclick="L1CoachService.renderCoachModalTab('pronTraps')">🤫 Sessiz Harfler & Kurallar</button>
+            </div>
+            <div class="l1-modal-body" id="l1CoachModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ADAPTİF SEVİYE BELİRLEME SINAVI MODALI -->
+    <div id="placementTestModal" class="streak-modal-overlay" style="display: none;" onclick="if(event.target===this) PlacementTestService.close()">
+        <div class="streak-modal-card placement-modal-card">
+            <div class="streak-modal-header">
+                <div class="streak-modal-title-wrap">
+                    <span class="streak-modal-emoji">🎯</span>
+                    <div>
+                        <h3 class="streak-modal-title">Adaptif Seviye Belirleme Testi</h3>
+                        <p class="streak-modal-sub">12 soruda seviyeni ölç, alt bölümlerin kilidini aç</p>
+                    </div>
+                </div>
+                <button type="button" class="streak-modal-close" onclick="PlacementTestService.close()" aria-label="Kapat">✕</button>
+            </div>
+            <div class="placement-modal-body" id="placementModalBody"></div>
+        </div>
+    </div>
+
     <!-- ========================================================================= -->
     <!-- --- MODULAR JAVASCRIPT ARCHITECTURE --- -->
     <!-- ========================================================================= -->
@@ -1815,6 +1913,9 @@
     <script defer src="js/services/mascotService.js"></script>
     <script defer src="js/services/achievementService.js"></script>
     <script defer src="js/services/backupService.js"></script>
+    <script defer src="js/services/l1CoachService.js"></script>
+    <script defer src="js/services/contextEngine.js"></script>
+    <script defer src="js/services/srsPlacementService.js"></script>
 
     <!-- 2.5 Modular Gamified UI Components -->
     <script defer src="js/components/LevelCard.js"></script>

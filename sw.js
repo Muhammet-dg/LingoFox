@@ -2,7 +2,7 @@
 // --- LINGOFOX HIGH-PERFORMANCE SERVICE WORKER (PWA & NOTIFICATIONS) ---
 // =========================================================================
 
-const CACHE_NAME = 'lingofox-cache-v5';
+const CACHE_NAME = 'lingofox-cache-v6';
 
 // Pre-cached critical assets for instant, 60 FPS offline boot
 const STATIC_ASSETS = [
@@ -32,6 +32,9 @@ const STATIC_ASSETS = [
     './js/services/mascotService.js',
     './js/services/achievementService.js',
     './js/services/backupService.js',
+    './js/services/l1CoachService.js',
+    './js/services/contextEngine.js',
+    './js/services/srsPlacementService.js',
     './js/components/LevelCard.js',
     './js/components/LevelMap.js',
     './js/controllers/quizController.js',
