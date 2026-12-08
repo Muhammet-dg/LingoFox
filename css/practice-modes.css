@@ -1544,16 +1544,6 @@ body.in-quiz-mode .app-container {
     overflow: hidden;
 }
 
-.scramble-prompt-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
-}
-
 .scramble-target-tr {
     font-size: 1.25rem;
     font-weight: 800;
