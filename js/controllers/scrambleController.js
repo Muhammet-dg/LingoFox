@@ -5,6 +5,7 @@
 const scrambleState = {
     list: [],
     currentIndex: 0,
+    selectedLevel: 'all',
     targetWords: [],
     placedTokens: [], // [{ id, text, origIdx }]
     bankTokens: [],   // [{ id, text, origIdx }]
@@ -15,10 +16,19 @@ const scrambleState = {
 /**
  * Cümle Yapbozu Modunu Başlatır
  */
-function openScrambleMode() {
+function openScrambleMode(levelOverride = null) {
     if (typeof playSound === 'function') playSound('click');
 
-    const source = (typeof mockSentences !== 'undefined' && mockSentences.length > 0) 
+    if (levelOverride !== null) {
+        scrambleState.selectedLevel = levelOverride;
+    }
+
+    const levelSelect = document.getElementById("scrambleLevelFilter");
+    if (levelSelect) {
+        levelSelect.value = scrambleState.selectedLevel || 'all';
+    }
+
+    const baseSource = (typeof mockSentences !== 'undefined' && mockSentences.length > 0) 
         ? mockSentences 
         : [
             { id: "s1", english_sentence: "Good morning, how are you today?", turkish_translation: "Günaydın, bugün nasılsın?", difficulty_level: "A1" },
@@ -27,12 +37,26 @@ function openScrambleMode() {
             { id: "s4", english_sentence: "Learning a new language opens many doors in life.", turkish_translation: "Yeni bir dil öğrenmek hayatta birçok kapı açar.", difficulty_level: "B1" }
         ];
 
+    const filtered = (scrambleState.selectedLevel && scrambleState.selectedLevel !== 'all')
+        ? baseSource.filter(s => (s.difficulty_level || '').toUpperCase() === scrambleState.selectedLevel.toUpperCase())
+        : baseSource;
+
     // Karışık cümle listesi
-    scrambleState.list = [...source].sort(() => Math.random() - 0.5);
+    scrambleState.list = [...(filtered.length > 0 ? filtered : baseSource)].sort(() => Math.random() - 0.5);
     scrambleState.currentIndex = 0;
+
+    // Tamamlama ekranından tekrar oynandığında gizlenen alanları geri göster
+    const slotWrap = document.querySelector(".scramble-answer-slot-wrap");
+    const bankWrap = document.querySelector(".scramble-bank-section");
+    if (slotWrap) slotWrap.style.display = "";
+    if (bankWrap) bankWrap.style.display = "";
 
     switchView("active", "scrambleView");
     renderScrambleSentence();
+}
+
+function changeScrambleLevel(level) {
+    openScrambleMode(level || 'all');
 }
 
 /**
@@ -78,12 +102,25 @@ function renderScrambleSentence() {
 
     scrambleState.targetWords = rawWords;
 
-    // Token objelerini oluştur
-    const tokens = rawWords.map((word, idx) => ({
-        id: `tok_${idx}_` + Math.random().toString(36).substring(2, 7),
-        text: word,
-        origIdx: idx
-    }));
+    const KEEP_CAPITALIZED = new Set([
+        "I", "I'm", "I've", "I'll", "I'd",
+        "Alex", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+        "January", "February", "March", "April", "May", "June", "July", "August",
+        "September", "October", "November", "December",
+        "English", "Turkish", "London", "Istanbul", "Paris", "Europe", "Asia", "America"
+    ]);
+
+    // İlk kelimenin büyük harfle kopya vermesini engelle (özel isimler ve 'I' hariç)
+    const tokens = rawWords.map((word, idx) => {
+        const displayWord = (idx === 0 && !KEEP_CAPITALIZED.has(word))
+            ? word.charAt(0).toLowerCase() + word.slice(1)
+            : word;
+        return {
+            id: `tok_${idx}_` + Math.random().toString(36).substring(2, 7),
+            text: displayWord,
+            origIdx: idx
+        };
+    });
 
     // Kelimeleri karıştır (Kullanıcının dizmesi için)
     scrambleState.placedTokens = [];
@@ -330,11 +367,15 @@ function finishScrambleMode() {
 
     const answerSlot = document.getElementById("scrambleAnswerSlot");
     const wordBank = document.getElementById("scrambleWordBank");
+    const slotWrap = document.querySelector(".scramble-answer-slot-wrap");
+    const bankWrap = document.querySelector(".scramble-bank-section");
     const feedbackBox = document.getElementById("scrambleFeedback");
     const nextBtn = document.getElementById("scrambleNextBtn");
 
     if (answerSlot) answerSlot.innerHTML = "";
     if (wordBank) wordBank.innerHTML = "";
+    if (slotWrap) slotWrap.style.display = "none";
+    if (bankWrap) bankWrap.style.display = "none";
     if (nextBtn) nextBtn.style.display = "none";
 
     if (feedbackBox) {
@@ -374,6 +415,7 @@ function exitScrambleToMenu() {
 if (typeof window !== 'undefined') {
     window.scrambleState = scrambleState;
     window.openScrambleMode = openScrambleMode;
+    window.changeScrambleLevel = changeScrambleLevel;
     window.resetScramble = resetScramble;
     window.checkScrambleAnswer = checkScrambleAnswer;
     window.nextScrambleSentence = nextScrambleSentence;

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" id="themeMetaColor" content="#6e76cc">
     <script>
         // Set theme immediately to prevent layout / color flash
@@ -174,7 +174,7 @@
                                     d="M3512.81,173.815a4.463,4.463,0,0,1,2.243.62.95.95,0,0,1,.72-1.281,4.852,4.852,0,0,1,2.623.519c.034.02-.5-1.968.281-2.716a2.117,2.117,0,0,1,2.829-.274,1.821,1.821,0,0,1,.854,1.858c.063.037,2.594-.049,3.285,1.273s-.865,2.544-.807,2.626a12.192,12.192,0,0,1,2.278.892c.553.448,1.106,1.992-1.62,2.927a7.742,7.742,0,0,1-3.762-.3c-1.28-.49-1.181-2.65-1.137-2.624s-1.417,2.2-2.623,2.2a4.172,4.172,0,0,1-2.394-1.206,3.825,3.825,0,0,1-2.771.774c-3.429-.46-2.333-3.267-2.2-3.55A3.721,3.721,0,0,1,3512.81,173.815Z"
                                     id="cloud"></path>
                             </g>
-                            <g fill="#def8ff" transform="translate(3.585 1.325)" id="stars">
+                            <g fill="#def8ff" transform="translate(3.585 1.325)" id="toggle-stars">
                                 <path transform="matrix(-1, 0.017, -0.017, -1, 24.231, 3.055)"
                                     d="M.774,0,.566.559,0,.539.458.933.25,1.492l.485-.361.458.394L1.024.953,1.509.592.943.572Z"></path>
                                 <path transform="matrix(-0.777, 0.629, -0.629, -0.777, 23.185, 12.358)"
@@ -239,7 +239,7 @@
                                     <div class="tool-item-desc">Serini koru, her gün pratik yap</div>
                                 </div>
                                 <div class="tool-item-pill flame-pill">
-                                    <span class="streak-count" id="streakCount">3</span> <span class="streak-lbl">Gün</span>
+                                    <span class="streak-count" id="streakCount">0</span> <span class="streak-lbl">Gün</span>
                                 </div>
                             </button>
 
@@ -284,7 +284,7 @@
                                 </div>
                                 <div class="tool-item-info">
                                     <div class="tool-item-name">Günlük Hatırlatıcı</div>
-                                    <div class="tool-item-desc">Her akşam 20:00 bildirimi</div>
+                                    <div class="tool-item-desc">Sekme açıkken 20:00 bildirimi</div>
                                 </div>
                                 <div class="tool-switch-pill" id="notifSwitchStatus">Kapalı</div>
                             </button>
@@ -850,19 +850,19 @@
                             </button>
                         </div>
                         <div class="flashcard-center-body">
-                            <div class="flashcard-word" id="frontWord">Loading...</div>
+                            <div class="flashcard-word notranslate" id="frontWord" lang="en" translate="no">Loading...</div>
                             <span class="flashcard-prompt-hint">Doğru Türkçe karşılığını seçin</span>
                         </div>
                     </div>
                     <!-- Back Face -->
                     <div class="flashcard-back">
                         <div class="flashcard-back-header">
-                            <span class="flashcard-meaning-title">Correct Meaning</span>
+                            <span class="flashcard-meaning-title">Doğru Anlam</span>
                         </div>
-                        <div class="flashcard-meaning" id="backMeaning">Meaning</div>
+                        <div class="flashcard-meaning" id="backMeaning">Anlam</div>
                         <div class="flashcard-sentence-box">
-                            <div class="flashcard-sentence-en" id="backSentenceEn">Example sentence...</div>
-                            <div class="flashcard-sentence-tr" id="backSentenceTr">Explanation...</div>
+                            <div class="flashcard-sentence-en" id="backSentenceEn">Seviye bilgisi...</div>
+                            <div class="flashcard-sentence-tr" id="backSentenceTr">Açıklama...</div>
                         </div>
                     </div>
                 </div>
@@ -976,14 +976,24 @@
             <div class="practice-panel dictation-panel">
                 <!-- Üst Bilgi Barı (Seviye & Sayaç & Zayıf Filtre) -->
                 <div class="practice-top-bar">
-                    <div class="dictation-header-meta">
+                    <div class="dictation-header-meta" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <span id="dictationLevelTag" class="sentence-level-tag">A1</span>
-                        <span id="dictationCounter" class="sentence-counter-badge">Cümle 1 / 10</span>
+                        <span id="dictationCounter" class="sentence-counter-badge">Cümle 1 / 100</span>
                     </div>
-                    <button id="dictationWeakFilterBtn" class="filter-weak-badge"
-                        onclick="toggleDictationWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
-                        🎯 Zayıf Cümleler
-                    </button>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <select id="dictationLevelFilter" class="practice-level-select" onchange="changeDictationLevel(this.value)" aria-label="Dikte Seviyesi Seç">
+                            <option value="all">Tüm Seviyeler (100)</option>
+                            <option value="A1">A1 Başlangıç (20)</option>
+                            <option value="A2">A2 Temel (20)</option>
+                            <option value="B1">B1 Orta (20)</option>
+                            <option value="B2">B2 İleri Orta (20)</option>
+                            <option value="C1">C1 Akademik (20)</option>
+                        </select>
+                        <button id="dictationWeakFilterBtn" class="filter-weak-badge"
+                            onclick="toggleDictationWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
+                            🎯 Zayıf Cümleler
+                        </button>
+                    </div>
                 </div>
 
                 <!-- İlerleme Çubuğu -->
@@ -1126,11 +1136,19 @@
 
             <div class="practice-panel">
                 <div class="practice-top-bar">
-                    <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <span id="speakingLevelTag" class="sentence-level-tag">A1</span>
-                        <span id="speakingCounter" class="sentence-counter-badge">Cümle 1 / 10</span>
+                        <span id="speakingCounter" class="sentence-counter-badge">Cümle 1 / 100</span>
                     </div>
-                    <div style="display: flex; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <select id="speakingLevelFilter" class="practice-level-select" onchange="changeSpeakingLevel(this.value)" aria-label="Telaffuz Seviyesi Seç">
+                            <option value="all">Tüm Seviyeler (100)</option>
+                            <option value="A1">A1 Başlangıç (20)</option>
+                            <option value="A2">A2 Temel (20)</option>
+                            <option value="B1">B1 Orta (20)</option>
+                            <option value="B2">B2 İleri Orta (20)</option>
+                            <option value="C1">C1 Akademik (20)</option>
+                        </select>
                         <button id="speakingWeakFilterBtn" class="filter-weak-badge"
                             onclick="toggleSpeakingWeakFilter()" title="Sadece zayıf/hatalı cümleleri listele">
                             🎯 Zayıf Cümleler
@@ -1140,7 +1158,7 @@
 
                 <!-- Hedef Cümle Kutusu -->
                 <div class="target-sentence-box">
-                    <div id="speakingTargetEnglish" class="target-english-text">Good morning, how are you today?</div>
+                    <div id="speakingTargetEnglish" class="target-english-text notranslate" lang="en" translate="no">Good morning, how are you today?</div>
                     <div id="speakingTargetTurkish" class="target-turkish-text">Günaydın, bugün nasılsın?</div>
                     <div style="margin-top: 14px;">
                         <button class="sound-play-btn" onclick="speakingPlayTarget(1.0)">
@@ -1240,7 +1258,7 @@
             </div>
 
             <!-- Kart Izgarası (5 Satır x 2 Sütun = 10 Kart) -->
-            <div class="speed-match-grid" id="speedMatchGrid">
+            <div class="speed-match-grid notranslate" id="speedMatchGrid" translate="no">
                 <!-- JS tarafından dinamik doldurulur -->
             </div>
 
@@ -1317,7 +1335,7 @@
 
             <!-- Oyun Sahnesi (Stage) -->
             <div class="typing-rush-container">
-                <div class="typing-stage" id="typingStage">
+                <div class="typing-stage notranslate" id="typingStage" lang="en" translate="no">
                     <div class="laser-danger-glow"></div>
                     <div class="laser-baseline" id="laserBaseline"></div>
                 </div>
@@ -1330,7 +1348,7 @@
                             placeholder="İngilizce kelimeyi buraya yaz..."
                             inputmode="text" enterkeyhint="done"
                             autocapitalize="off" autocorrect="off" spellcheck="false"
-                            onkeydown="handleTypingInput(event)" oninput="handleTypingInput(event)" autocomplete="off">
+                            onkeydown="handleTypingKeyDown(event)" oninput="handleTypingInput(event)" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -1385,12 +1403,22 @@
                     </svg>
                 </button>
                 <div class="sections-title-area"
-                    style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                    <div class="quiz-title-badge" style="margin-bottom: 0;">
-                        <span>🧩</span>
-                        <span id="scrambleLevelTag">A1</span>
+                    style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="quiz-title-badge" style="margin-bottom: 0;">
+                            <span>🧩</span>
+                            <span id="scrambleLevelTag">A1</span>
+                        </div>
+                        <select id="scrambleLevelFilter" class="practice-level-select" onchange="changeScrambleLevel(this.value)" aria-label="Yapboz Seviyesi Seç">
+                            <option value="all">Tüm Seviyeler (100)</option>
+                            <option value="A1">A1 Başlangıç (20)</option>
+                            <option value="A2">A2 Temel (20)</option>
+                            <option value="B1">B1 Orta (20)</option>
+                            <option value="B2">B2 İleri Orta (20)</option>
+                            <option value="C1">C1 Akademik (20)</option>
+                        </select>
                     </div>
-                    <div class="question-counter" id="scrambleCounter">Cümle 1 / 10</div>
+                    <div class="question-counter" id="scrambleCounter">Cümle 1 / 100</div>
                 </div>
             </div>
 
@@ -1419,7 +1447,7 @@
                     <span>Oluşturulan İngilizce Cümle:</span>
                     <button class="scramble-reset-btn" onclick="resetScramble()" title="Sıfırla">↺ Sıfırla</button>
                 </div>
-                <div class="scramble-answer-slot" id="scrambleAnswerSlot">
+                <div class="scramble-answer-slot notranslate" id="scrambleAnswerSlot" lang="en" translate="no">
                     <!-- Kelime çipleri buraya dizilir -->
                 </div>
             </div>
@@ -1427,7 +1455,7 @@
             <!-- Kelime Bankası (Karışık Verilen Kelimeler) -->
             <div class="scramble-bank-section">
                 <div class="scramble-bank-title">Kelimeleri Seç:</div>
-                <div class="scramble-word-bank" id="scrambleWordBank">
+                <div class="scramble-word-bank notranslate" id="scrambleWordBank" lang="en" translate="no">
                     <!-- Tıklanabilir kelime çipleri -->
                 </div>
             </div>
@@ -1484,7 +1512,7 @@
             </div>
 
             <!-- Kelime Harf Yuvaları (_ _ _ _) -->
-            <div class="foxman-word-slots" id="foxManWordSlots">
+            <div class="foxman-word-slots notranslate" id="foxManWordSlots" lang="en" translate="no">
                 <!-- Harf slotları -->
             </div>
 
@@ -1527,7 +1555,7 @@
             <!-- Hero Section -->
             <div class="streak-hero-section">
                 <div class="streak-modal-icon">🔥</div>
-                <h2 class="streak-modal-title"><span id="modalStreakCount">3</span> Günlük Seri!</h2>
+                <h2 class="streak-modal-title"><span id="modalStreakCount">0</span> Günlük Seri!</h2>
                 <div id="modalStreakTodayStatus" class="streak-status-badge completed">
                     <span>🔥 Bugün Tamamlandı</span>
                 </div>
@@ -1578,16 +1606,16 @@
             <!-- İstatistik Kartları -->
             <div class="streak-stats-row">
                 <div class="streak-stat-box">
-                    <span class="streak-stat-num" id="statCurrentStreak">3 Gün</span>
+                    <span class="streak-stat-num" id="statCurrentStreak">0 Gün</span>
                     <span class="streak-stat-lbl">Mevcut Seri</span>
                 </div>
                 <div class="streak-stat-box">
-                    <span class="streak-stat-num" id="statLongestStreak">5 Gün</span>
+                    <span class="streak-stat-num" id="statLongestStreak">0 Gün</span>
                     <span class="streak-stat-lbl">En Uzun Seri</span>
                 </div>
                 <div class="streak-stat-box">
-                    <span class="streak-stat-num" id="statTotalActiveDays">7 Gün</span>
-                    <span class="streak-stat-lbl">Toplam Giriş</span>
+                    <span class="streak-stat-num" id="statTotalActiveDays">0 Gün</span>
+                    <span class="streak-stat-lbl">Toplam Aktif Gün</span>
                 </div>
             </div>
 

@@ -524,7 +524,7 @@ function handleTypingInput(e) {
         }
     });
 
-    // 2. TAM EŞLEŞME KONTROLÜ (İngilizce kelime tamamlandığında veya Enter/Space basıldığında):
+    // 2. TAM EŞLEŞME KONTROLÜ (İngilizce kelime tamamlandığında):
     if (cleanVal.length >= 2) {
         let matchedIndex = -1;
         let lowestY = -999;
@@ -553,20 +553,37 @@ function handleTypingInput(e) {
             return;
         }
     }
+}
 
-    // 3. ENTER veya SPACE TUŞUNA BASILDIYSA VE EŞLEŞME YOKSA:
-    if (e.key === "Enter" || e.key === " ") {
-        if (e.key === " ") {
-            e.preventDefault(); // Boşluk karakterinin inputta kalmasını önle
-        }
-        if (cleanVal.length > 0) {
-            // Hatalı yazımda input titremesi (feedback)
-            inputEl.classList.remove("input-shake-error");
-            void inputEl.offsetWidth; // Reflow
-            inputEl.classList.add("input-shake-error");
-            setTimeout(() => inputEl.classList.remove("input-shake-error"), 300);
-        }
+/**
+ * Enter/Space tuşuna basıldığında eşleşme yoksa hata titremesi verir (çift tetiklemeyi önler)
+ */
+function handleTypingKeyDown(e) {
+    if (!typingRushState.isPlaying) return;
+    if (e.key !== "Enter" && e.key !== " ") return;
+
+    const inputEl = document.getElementById("typingRushInput");
+    if (!inputEl) return;
+
+    if (e.key === " ") {
+        e.preventDefault(); // Boşluk karakterinin inputta kalmasını önle
     }
+
+    const cleanVal = inputEl.value.trim().toLowerCase();
+    if (cleanVal.length === 0) return;
+
+    // Eşleşen bir kelime varsa input akışına bırak / anında kontrol et
+    const hasExactMatch = typingRushState.fallingWords.some(fw => fw.en.toLowerCase() === cleanVal);
+    if (hasExactMatch) {
+        handleTypingInput(e);
+        return;
+    }
+
+    // Hatalı yazımda input titremesi (feedback)
+    inputEl.classList.remove("input-shake-error");
+    void inputEl.offsetWidth; // Reflow
+    inputEl.classList.add("input-shake-error");
+    setTimeout(() => inputEl.classList.remove("input-shake-error"), 300);
 }
 
 /**
@@ -770,6 +787,7 @@ if (typeof window !== 'undefined') {
     window.openTypingRushMode = openTypingRushMode;
     window.startTypingRushGame = startTypingRushGame;
     window.handleTypingInput = handleTypingInput;
+    window.handleTypingKeyDown = handleTypingKeyDown;
     window.restartTypingRush = restartTypingRush;
     window.exitTypingRushToMenu = exitTypingRushToMenu;
 }
@@ -781,6 +799,7 @@ if (typeof module !== 'undefined' && module.exports) {
         prepareTieredPools,
         getNextWordForCurrentLevel,
         handleTypingInput,
+        handleTypingKeyDown,
         destroyWord,
         startTypingRushGame,
         endTypingRushGame

@@ -585,6 +585,12 @@ function handleFoxManWin() {
     const earned = 100 + (foxManState.lives * 25);
     foxManState.score += earned;
 
+    // En yüksek FoxMan skorunu yerel hafızaya kaydet
+    const bestFoxScore = parseInt(localStorage.getItem('lingofox_foxman_best') || '0', 10);
+    if (foxManState.score > bestFoxScore) {
+        localStorage.setItem('lingofox_foxman_best', String(foxManState.score));
+    }
+
     // TTS ile kelimeyi telaffuz et
     setTimeout(() => {
         if (typeof pronounceWord === 'function') {
@@ -592,13 +598,18 @@ function handleFoxManWin() {
         }
     }, 350);
 
-    // Görev & XP & Streak
+    // Görev & XP & Streak & Başarılar
     if (typeof QuestService !== 'undefined') {
         QuestService.recordProgress('arcade', 1);
         QuestService.addXP(20);
     }
     if (typeof StreakService !== 'undefined') {
         StreakService.recordActivity('arcade', `FoxMan Zaferi: ${foxManState.currentWord.en}`);
+    }
+    if (typeof AchievementService !== 'undefined') {
+        AchievementService.checkAchievements('arcade_game', {
+            arcadeScore: foxManState.score
+        });
     }
 
     setTimeout(() => {

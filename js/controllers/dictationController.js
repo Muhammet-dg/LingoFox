@@ -7,24 +7,45 @@
             list: [...mockSentences],
             currentIndex: 0,
             isWeakOnly: false,
+            selectedLevel: 'all',
             currentSpeed: 1.0
         };
 
-        function openDictationMode(filterWeak = false) {
+        function getFilteredDictationList(level, isWeakOnly) {
+            const baseList = (level && level !== 'all')
+                ? mockSentences.filter(s => (s.difficulty_level || '').toUpperCase() === level.toUpperCase())
+                : [...mockSentences];
+            if (!isWeakOnly) return baseList;
+            return PracticeStorage.getWeakSentences(baseList, 'listening');
+        }
+
+        function openDictationMode(filterWeak = false, levelOverride = null) {
             playSound('click');
             dictationState.isWeakOnly = filterWeak;
+            if (levelOverride !== null) {
+                dictationState.selectedLevel = levelOverride;
+            }
+
+            const levelSelect = document.getElementById("dictationLevelFilter");
+            if (levelSelect) {
+                levelSelect.value = dictationState.selectedLevel || 'all';
+            }
 
             if (filterWeak) {
-                const weakList = PracticeStorage.getWeakSentences(mockSentences, 'listening');
+                const weakList = getFilteredDictationList(dictationState.selectedLevel, true);
                 if (weakList.length === 0) {
-                    alert("Tebrikler! Dikte modunda zayıf veya tekrarlanması gereken cümleniz bulunmuyor.");
+                    if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                        NotificationService.showToast('Bu seviyede tekrarlanması gereken zayıf cümle bulunmuyor.', '🌟');
+                    } else {
+                        alert("Tebrikler! Dikte modunda zayıf veya tekrarlanması gereken cümleniz bulunmuyor.");
+                    }
                     dictationState.isWeakOnly = false;
-                    dictationState.list = [...mockSentences];
+                    dictationState.list = getFilteredDictationList(dictationState.selectedLevel, false);
                 } else {
                     dictationState.list = weakList;
                 }
             } else {
-                dictationState.list = [...mockSentences];
+                dictationState.list = getFilteredDictationList(dictationState.selectedLevel, false);
             }
 
             dictationState.currentIndex = 0;
@@ -32,8 +53,13 @@
             renderDictationSentence(true);
         }
 
+        function changeDictationLevel(level) {
+            dictationState.selectedLevel = level || 'all';
+            openDictationMode(dictationState.isWeakOnly, dictationState.selectedLevel);
+        }
+
         function toggleDictationWeakFilter() {
-            openDictationMode(!dictationState.isWeakOnly);
+            openDictationMode(!dictationState.isWeakOnly, dictationState.selectedLevel);
         }
 
         function renderDictationSentence(autoPlay = false) {
@@ -196,11 +222,13 @@
 
             const inputVal = document.getElementById("dictationInput").value.trim();
             if (!inputVal) {
-                alert("Lütfen duyduğunuz cümleyi kutuya yazın.");
+                if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                    NotificationService.showToast('Lütfen duyduğunuz cümleyi kutuya yazın.', '✍️');
+                }
                 return;
             }
 
-            const evalResult = SpeechComparator.compareSentences(current.english_sentence, inputVal);
+            const evalResult = SpeechComparator.compareSentences(current.english_sentence, inputVal, { mode: 'dictation' });
 
             // LocalStorage'a kaydet (DB ile otomatik senkronize olur)
             PracticeStorage.saveProgress({
@@ -275,7 +303,9 @@
                 dictationState.currentIndex++;
                 renderDictationSentence(true);
             } else {
-                alert("Tebrikler! Dikte modundaki tüm cümleleri tamamladınız.");
+                if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                    NotificationService.showToast('Tebrikler! Dikte modundaki tüm cümleleri tamamladınız.', '🎉');
+                }
             }
         }
 
@@ -292,6 +322,7 @@
 if (typeof window !== 'undefined') {
     window.dictationState = dictationState;
     window.openDictationMode = openDictationMode;
+    window.changeDictationLevel = changeDictationLevel;
     window.toggleDictationWeakFilter = toggleDictationWeakFilter;
     window.renderDictationSentence = renderDictationSentence;
     window.dictationPlayAudio = dictationPlayAudio;

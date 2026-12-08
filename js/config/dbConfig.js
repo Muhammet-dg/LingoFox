@@ -64,8 +64,13 @@ async function autoLoadEnvFile() {
     }
 
     try {
-        // file:/// protokolünde tarayıcı güvenlik kısıtlaması nedeniyle fetch engellenebilir
-        if (window.location.protocol === 'file:') {
+        // Güvenlik: .env dosyası yalnızca yerel geliştirme sunucusunda (localhost / 127.0.0.1) okunur.
+        // Canlı/üretim ortamlarında tarayıcıdan ./.env isteği yapılmaz (window.__LINGOFOX_ENV__ kullanılmalıdır).
+        const host = (typeof window !== 'undefined' && window.location) ? window.location.hostname : '';
+        const protocol = (typeof window !== 'undefined' && window.location) ? window.location.protocol : '';
+        const isLocalDev = protocol !== 'file:' && (host === 'localhost' || host === '127.0.0.1' || host === '[::1]');
+
+        if (!isLocalDev) {
             DB_CONFIG.SUPABASE_URL = DB_CONFIG.cleanUrl(DB_CONFIG.SUPABASE_URL);
             return DB_CONFIG;
         }

@@ -28,7 +28,9 @@ class PracticeStorage {
         localStorage.setItem(this.KEY, JSON.stringify(data));
 
         if (typeof window !== 'undefined' && window.StreakService) {
-            const modeLabel = mode === 'speaking' ? 'Konuşma Pratiği' : (mode === 'dictation' ? 'Dikte Pratiği' : 'Sesli Pratik');
+            const modeLabel = mode === 'speaking'
+                ? 'Konuşma Pratiği'
+                : ((mode === 'dictation' || mode === 'listening') ? 'Dikte Pratiği' : 'Sesli Pratik');
             window.StreakService.recordActivity('voice', `${modeLabel} (%${accuracyScore || 100})`);
         }
 
@@ -440,8 +442,8 @@ class LevelProgressService {
      * 3004 Kelimelik Oxford CEFR Kelime Hakimiyet Matrisini Hesaplar ve DOM'a Çizer
      */
     static renderMasteryMatrix() {
-        const wordsMap = (typeof PracticeStorage !== 'undefined' && PracticeStorage.getAllWords) ? PracticeStorage.getAllWords() : {};
-        const stagesMap = (typeof PracticeStorage !== 'undefined' && PracticeStorage.getAllStages) ? PracticeStorage.getAllStages() : {};
+        const wordsMap = this.getAllWords();
+        const stagesMap = this.getAllStages();
         const mistakes = (typeof MistakeService !== 'undefined') ? MistakeService.getMistakes() : [];
         const mistakeSet = new Set(mistakes.map(m => m.english ? m.english.toLowerCase().trim() : ''));
 
@@ -450,32 +452,42 @@ class LevelProgressService {
         let learningWords = 0;
 
         const levelBreakdown = {
-            a1: { total: 902, mastered: 0, name: 'A1 Başlangıç' },
-            a2: { total: 801, mastered: 0, name: 'A2 Temel' },
-            b1: { total: 700, mastered: 0, name: 'B1 Popüler' },
-            b2: { total: 385, mastered: 0, name: 'B2 İleri Orta' },
-            c1: { total: 216, mastered: 0, name: 'C1 Akademik' }
+            a1: { total: 0, mastered: 0, name: 'A1 Başlangıç' },
+            a2: { total: 0, mastered: 0, name: 'A2 Temel' },
+            b1: { total: 0, mastered: 0, name: 'B1 Popüler' },
+            b2: { total: 0, mastered: 0, name: 'B2 İleri Orta' },
+            c1: { total: 0, mastered: 0, name: 'C1 Akademik' }
         };
 
         if (typeof vocabularyList !== 'undefined' && Array.isArray(vocabularyList) && vocabularyList.length > 0) {
             totalWords = vocabularyList.length;
             vocabularyList.forEach(w => {
                 const lvl = (w.level || 'a1').toLowerCase();
+                if (levelBreakdown[lvl]) {
+                    levelBreakdown[lvl].total++;
+                }
                 const secKey = `${lvl}_stage_${w.stage}`;
                 const stRec = stagesMap[secKey];
                 const wRec = wordsMap[w.id];
                 const isMistake = mistakeSet.has((w.word || '').toLowerCase().trim());
 
-                const isCompleted = (wRec && wRec.isCompleted) || (stRec && stRec.isCompleted);
+                const isCompleted = wRec
+                    ? Boolean(wRec.isCompleted)
+                    : Boolean(stRec && stRec.isCompleted);
 
                 if (isCompleted && !isMistake) {
                     masteredWords++;
                     if (levelBreakdown[lvl]) levelBreakdown[lvl].mastered++;
-                } else if (isMistake || (wRec && wRec.score > 0)) {
+                } else if (isMistake || (wRec && !wRec.isCompleted) || (stRec && stRec.attempts > 0 && !isCompleted)) {
                     learningWords++;
                 }
             });
         } else {
+            levelBreakdown.a1.total = 902;
+            levelBreakdown.a2.total = 801;
+            levelBreakdown.b1.total = 700;
+            levelBreakdown.b2.total = 385;
+            levelBreakdown.c1.total = 216;
             totalWords = 3004;
             const global = this.getGlobalStats();
             masteredWords = global.learnedWords || 0;
@@ -501,12 +513,12 @@ class LevelProgressService {
         let levelsHtml = '';
         for (const k in levelBreakdown) {
             const lb = levelBreakdown[k];
-            const p = Math.round((lb.mastered / lb.total) * 100);
+            const p = lb.total > 0 ? Math.round((lb.mastered / lb.total) * 100) : 0;
             levelsHtml += `
                 <div class="mastery-level-row">
                     <span class="mastery-lvl-name">${lb.name}</span>
                     <div class="mastery-lvl-bar-wrap">
-                        <div class="mastery-lvl-bar-fill" style="width: ${Math.max(2, p)}%;"></div>
+                        <div class="mastery-lvl-bar-fill" style="width: ${lb.mastered > 0 ? Math.max(2, p) : 0}%;"></div>
                     </div>
                     <span class="mastery-lvl-count">${lb.mastered}/${lb.total} (%${p})</span>
                 </div>
@@ -518,7 +530,7 @@ class LevelProgressService {
             const isDetailOpen = isModal ? true : (container.dataset.expanded === "true");
 
             container.innerHTML = `
-                < div class="vocab-mastery-card ${isModal ? 'in-modal' : ''}" >
+                <div class="vocab-mastery-card ${isModal ? 'in-modal' : ''}">
                     <div class="mastery-header-row">
                         <div class="mastery-title-wrap">
                             <div class="mastery-icon-box">📊</div>

@@ -170,6 +170,13 @@ function backToMainMenu() {
     playSound('click');
     cleanupActiveScreen();
 
+    if (typeof LevelProgressService !== 'undefined') {
+        LevelProgressService.updateMainMenuUI();
+    }
+    if (typeof QuestService !== 'undefined') {
+        QuestService.updateXPUI();
+    }
+
     // Animasyonu sıfırla: menuView'e dönülünce butonlar yeniden animate edilsin
     const menuView = document.getElementById('menuView');
     if (menuView) {
@@ -245,9 +252,10 @@ function openToolsMenu() {
         if (typeof NotificationService !== 'undefined' && NotificationService.updateUI) {
             NotificationService.updateUI();
         }
-        if (typeof updateSoundIcons === 'function') {
-            updateSoundIcons();
+        if (typeof QuestService !== 'undefined' && QuestService.updateXPUI) {
+            QuestService.updateXPUI();
         }
+        updateSoundIcons();
         updateToolsBadgeDot();
     }
 }
@@ -324,6 +332,26 @@ function toggleNotificationFromTools(e) {
     }
 }
 
+function updateSoundIcons() {
+    const soundOnIcon = document.getElementById("soundOnIcon");
+    const soundOffIcon = document.getElementById("soundOffIcon");
+    if (soundOnIcon && soundOffIcon) {
+        if (soundEnabled) {
+            soundOnIcon.classList.remove("hidden");
+            soundOffIcon.classList.add("hidden");
+        } else {
+            soundOnIcon.classList.add("hidden");
+            soundOffIcon.classList.remove("hidden");
+        }
+    }
+    const soundStatus = document.getElementById('soundSwitchStatus');
+    if (soundStatus) {
+        soundStatus.textContent = soundEnabled ? 'Açık' : 'Kapalı';
+        soundStatus.className = 'tool-switch-pill ' + (soundEnabled ? 'is-on' : 'is-off');
+    }
+}
+window.updateSoundIcons = updateSoundIcons;
+
 function toggleSoundFromTools(e) {
     if (e) {
         e.preventDefault();
@@ -331,7 +359,7 @@ function toggleSoundFromTools(e) {
     }
     soundEnabled = !soundEnabled;
     localStorage.setItem("soundEnabled", soundEnabled);
-    if (typeof updateSoundIcons === 'function') updateSoundIcons();
+    updateSoundIcons();
     if (soundEnabled && typeof playSound === 'function') playSound("click");
 }
 
@@ -370,13 +398,52 @@ function updateThemeIcons(theme) {
 }
 
 // --- DICTIONARY (VOCABULARY LIBRARY) LOGIC ---
+        const DICT_PAGE_SIZE = 100;
+        let dictFilteredWords = [];
+        let dictRenderedCount = 0;
+        let dictObserver = null;
+        let dictClickBound = false;
+
+        function escapeDictHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function ensureDictDelegation(container) {
+            if (!container || dictClickBound) return;
+            dictClickBound = true;
+            container.addEventListener("click", (e) => {
+                const speakBtn = e.target.closest(".speak-btn");
+                if (speakBtn) {
+                    const word = speakBtn.dataset.word || "";
+                    if (word && typeof pronounceWord === "function") pronounceWord(word);
+                    return;
+                }
+                const copyBtn = e.target.closest(".copy-word-btn");
+                if (copyBtn) {
+                    copyDictWord(copyBtn, copyBtn.dataset.word || "", copyBtn.dataset.meaning || "");
+                    return;
+                }
+                const loadMoreBtn = e.target.closest("#dictLoadMoreBtn");
+                if (loadMoreBtn) {
+                    renderNextDictionaryBatch();
+                }
+            });
+        }
+
         function openDictionary() {
             try {
                 playSound('click');
 
                 // Clear inputs
-                document.getElementById("dictSearchInput").value = "";
-                document.getElementById("dictLevelFilter").value = "all";
+                const searchInput = document.getElementById("dictSearchInput");
+                const levelFilter = document.getElementById("dictLevelFilter");
+                if (searchInput) searchInput.value = "";
+                if (levelFilter) levelFilter.value = "all";
 
                 // Render words
                 renderDictionaryWords();
@@ -391,7 +458,17 @@ function updateThemeIcons(theme) {
         function renderDictionaryWords() {
             const container = document.getElementById("dictWordListContainer");
             if (!container) return;
+
+            ensureDictDelegation(container);
+
+            if (dictObserver) {
+                dictObserver.disconnect();
+                dictObserver = null;
+            }
+
             container.innerHTML = "";
+            dictFilteredWords = [];
+            dictRenderedCount = 0;
 
             const query = (document.getElementById("dictSearchInput")?.value || "").toLowerCase().trim();
             const selectedLevel = document.getElementById("dictLevelFilter")?.value || "all";
@@ -403,10 +480,6 @@ function updateThemeIcons(theme) {
                 "b2": { name: "B2", class: "cat-b2" },
                 "c1": { name: "C1", class: "cat-c1" }
             };
-
-            const frag = document.createDocumentFragment();
-            let count = 0;
-            const MAX_RENDER = query ? 300 : 180; // Fast virtualized cap for 60fps scrolling
 
             for (const catKey in wordDatabase) {
                 if (selectedLevel !== "all" && catKey !== selectedLevel) continue;
@@ -422,71 +495,111 @@ function updateThemeIcons(theme) {
                         const q = words[i];
                         if (!q || !q.question) continue;
                         const englishWord = q.word || q.question;
-                        const correctTranslation = q.meaning || q.correct_answer;
+                        const correctTranslation = q.meaning || q.correct_answer || "";
 
                         if (query) {
                             const matches = englishWord.toLowerCase().includes(query) || correctTranslation.toLowerCase().includes(query);
                             if (!matches) continue;
                         }
 
-                        count++;
-                        if (count > MAX_RENDER) continue;
-
-                        const card = document.createElement("div");
-                        card.className = `dict-word-card ${q.isCompleted ? 'dict-word-completed' : ''}`;
-                        card.innerHTML = `
-                            <div class="dict-word-left">
-                                <div class="dict-word-eng-row">
-                                    <span class="dict-word-eng">${englishWord}</span>
-                                    ${q.isCompleted ? '<span class="dict-learned-pill" title="Öğrenildi">✓</span>' : ''}
-                                    <button class="speak-btn" onclick="pronounceWord('${englishWord.replace(/'/g, "\\'")}')" title="Dinle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" 
-                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <span class="dict-word-tr">${correctTranslation}</span>
-                            </div>
-                            <div class="dict-word-right">
-                                <span class="dict-word-badge ${catBadge.class}">${catBadge.name}</span>
-                                <span class="dict-word-section">${secName}</span>
-                                <button class="copy-word-btn" onclick="copyDictWord(this, '${englishWord.replace(/'/g, "\\'").replace(/"/g, '&quot;')}', '${correctTranslation.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" title="Kopyala">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                </button>
-                            </div>
-                        `;
-                        frag.appendChild(card);
+                        dictFilteredWords.push({
+                            englishWord,
+                            correctTranslation,
+                            isCompleted: !!q.isCompleted,
+                            catBadge,
+                            secName
+                        });
                     }
                 }
             }
 
-            container.appendChild(frag);
+            const totalMatched = dictFilteredWords.length;
             const subEl = document.querySelector("#dictionaryView .sections-subtitle");
             if (subEl) {
                 subEl.innerText = query || selectedLevel !== "all"
-                    ? `${count} eşleşen kelime bulundu`
-                    : `Toplam 3004 CEFR kelimesi (Hızlı arama ile filtreleyebilirsin)`;
+                    ? `${totalMatched} eşleşen kelime bulundu`
+                    : `Toplam ${totalMatched} CEFR kelimesi (Aşağı kaydırarak tümünü görebilirsin)`;
+            }
+
+            if (totalMatched === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 36px 16px; color: var(--text-muted); font-weight: 600;">Aramanızla eşleşen kelime bulunamadı.</div>`;
+                return;
+            }
+
+            renderNextDictionaryBatch();
+        }
+
+        function renderNextDictionaryBatch() {
+            const container = document.getElementById("dictWordListContainer");
+            if (!container) return;
+
+            const existingSentinel = document.getElementById("dictLoadMoreWrap");
+            if (existingSentinel) existingSentinel.remove();
+
+            if (dictRenderedCount >= dictFilteredWords.length) return;
+
+            const end = Math.min(dictRenderedCount + DICT_PAGE_SIZE, dictFilteredWords.length);
+            const frag = document.createDocumentFragment();
+
+            for (let i = dictRenderedCount; i < end; i++) {
+                const item = dictFilteredWords[i];
+                const safeEng = escapeDictHtml(item.englishWord);
+                const safeTr = escapeDictHtml(item.correctTranslation);
+                const safeSec = escapeDictHtml(item.secName);
+
+                const card = document.createElement("div");
+                card.className = `dict-word-card ${item.isCompleted ? 'dict-word-completed' : ''}`;
+                card.innerHTML = `
+                    <div class="dict-word-left">
+                        <div class="dict-word-eng-row">
+                            <span class="dict-word-eng notranslate" lang="en" translate="no">${safeEng}</span>
+                            ${item.isCompleted ? '<span class="dict-learned-pill" title="Öğrenildi">✓</span>' : ''}
+                            <button type="button" class="speak-btn" data-word="${safeEng}" title="Dinle" aria-label="${safeEng} telaffuzunu dinle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" 
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="dict-word-tr">${safeTr}</span>
+                    </div>
+                    <div class="dict-word-right">
+                        <span class="dict-word-badge ${item.catBadge.class}">${item.catBadge.name}</span>
+                        <span class="dict-word-section">${safeSec}</span>
+                        <button type="button" class="copy-word-btn" data-word="${safeEng}" data-meaning="${safeTr}" title="Kopyala" aria-label="${safeEng} kelimesini kopyala">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                `;
+                frag.appendChild(card);
+            }
+
+            dictRenderedCount = end;
+            container.appendChild(frag);
+
+            if (dictRenderedCount < dictFilteredWords.length) {
+                const remaining = dictFilteredWords.length - dictRenderedCount;
+                const wrap = document.createElement("div");
+                wrap.id = "dictLoadMoreWrap";
+                wrap.style.cssText = "display:flex; justify-content:center; padding: 18px 0 24px;";
+                wrap.innerHTML = `<button type="button" id="dictLoadMoreBtn" class="btn-secondary" style="padding: 10px 22px; border-radius: 12px; font-weight: 700; cursor: pointer;">Daha Fazla Göster (${remaining} kelime kaldı)</button>`;
+                container.appendChild(wrap);
+
+                if (typeof IntersectionObserver !== "undefined") {
+                    if (dictObserver) dictObserver.disconnect();
+                    dictObserver = new IntersectionObserver((entries) => {
+                        if (entries.some(entry => entry.isIntersecting)) {
+                            renderNextDictionaryBatch();
+                        }
+                    }, { rootMargin: "240px 0px" });
+                    dictObserver.observe(wrap);
+                }
             }
         }
 
         function filterDictionary() {
             renderDictionaryWords();
-        }
-
-        function pronounceWord(word) {
-            if ('speechSynthesis' in window) {
-                // Cancel any ongoing speech synthesis to prevent queuing overlap
-                window.speechSynthesis.cancel();
-
-                const utterance = new SpeechSynthesisUtterance(word);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.85; // Slightly slower for language learners
-                window.speechSynthesis.speak(utterance);
-            } else {
-                console.warn("Speech Synthesis is not supported in this browser.");
-            }
         }
 
 
@@ -620,11 +733,14 @@ function initLevelChips() {
 // --- STREAK & STATS INITIALIZATION ---
 function initStreak() {
     if (typeof StreakService !== 'undefined') {
-        // Kullanıcının bugünkü girişini kaydet ve seriyi güncelle
-        StreakService.recordActivity('login', 'Giriş Yapıldı');
-        StreakService.updateTopBarBadge();
+        // Sadece mevcut seriyi doğrula ve rozeti güncelle (giriş yapmak tek başına seri vermez)
+        if (typeof StreakService.syncOnLoad === 'function') {
+            StreakService.syncOnLoad();
+        } else {
+            StreakService.updateTopBarBadge();
+        }
     } else {
-        const streak = localStorage.getItem('lingofox_streak') || '3';
+        const streak = localStorage.getItem('lingofox_streak') || '0';
         const streakEl = document.getElementById('streakCount');
         const modalStreakEl = document.getElementById('modalStreakCount');
         if (streakEl) streakEl.textContent = streak;
@@ -684,9 +800,10 @@ window.addEventListener("DOMContentLoaded", () => {
         NotificationService.init();
     }
 
-    // 🎯 Günlük Görevler Widget'ını Çiz
+    // 🎯 Günlük Görevler Widget'ını ve Başlangıç XP Rozetini Çiz
     if (typeof QuestService !== 'undefined') {
         QuestService.renderWidget();
+        QuestService.updateXPUI();
     }
 
     // 📓 Hata Defteri Rozetini Güncelle
@@ -705,46 +822,10 @@ window.addEventListener("DOMContentLoaded", () => {
         AchievementService.updateBadge();
     }
 
-    // Streak badge button listener
-    const streakBadgeBtn = document.getElementById("streakBadgeBtn");
-    if (streakBadgeBtn) {
-        streakBadgeBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            openStreakModal();
-        });
-    }
-
-    // Sound toggle button listener
-    const soundToggleBtn = document.getElementById("soundToggleBtn");
-    const soundOnIcon = document.getElementById("soundOnIcon");
-    const soundOffIcon = document.getElementById("soundOffIcon");
-
-    function updateSoundIcons() {
-        if (soundOnIcon && soundOffIcon) {
-            if (soundEnabled) {
-                soundOnIcon.classList.remove("hidden");
-                soundOffIcon.classList.add("hidden");
-            } else {
-                soundOnIcon.classList.add("hidden");
-                soundOffIcon.classList.remove("hidden");
-            }
-        }
-        const soundStatus = document.getElementById('soundSwitchStatus');
-        if (soundStatus) {
-            soundStatus.textContent = soundEnabled ? 'Açık' : 'Kapalı';
-            soundStatus.className = 'tool-switch-pill ' + (soundEnabled ? 'is-on' : 'is-off');
-        }
-    }
+    // Başlangıç ses ikonlarını ve durum hapını senkronize et
+    // (Not: streakBadgeBtn, soundToggleBtn ve dictMenuBtn kendi inline onclick işleyicilerini kullanır;
+    //  burada ikinci kez listener bağlamak çift tetikleme / ters çevirme hatasına yol açar.)
     updateSoundIcons();
-
-    if (soundToggleBtn) {
-        soundToggleBtn.addEventListener("click", () => {
-            soundEnabled = !soundEnabled;
-            localStorage.setItem("soundEnabled", soundEnabled);
-            updateSoundIcons();
-            if (soundEnabled) playSound("click");
-        });
-    }
 
     // Theme toggle switch listener (Uiverse Day/Night Switch)
     const themeToggle = document.getElementById("toggle");
@@ -768,16 +849,6 @@ window.addEventListener("DOMContentLoaded", () => {
                     isToggling = false;
                 }, 100);
             });
-        });
-    }
-
-    // Vocabulary Library menu button listener
-    const dictMenuBtn = document.getElementById("dictMenuBtn");
-    if (dictMenuBtn) {
-        dictMenuBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            openDictionary();
         });
     }
 

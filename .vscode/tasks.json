@@ -2,9 +2,24 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Git: Auto Push",
+      "label": "Git: Auto Push (Watch)",
       "type": "shell",
-      "command": "powershell -ExecutionPolicy Bypass -File ./autopush.ps1",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./autopush.ps1 -Watch",
+      "isBackground": true,
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: Auto Push (Tek Seferlik)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./autopush.ps1",
       "group": {
         "kind": "build",
         "isDefault": false

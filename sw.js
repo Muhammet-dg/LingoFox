@@ -2,15 +2,19 @@
 // --- LINGOFOX HIGH-PERFORMANCE SERVICE WORKER (PWA & NOTIFICATIONS) ---
 // =========================================================================
 
-const CACHE_NAME = 'lingofox-cache-v2';
+const CACHE_NAME = 'lingofox-cache-v5';
 
 // Pre-cached critical assets for instant, 60 FPS offline boot
 const STATIC_ASSETS = [
     './',
     './index.html',
     './manifest.json',
+    './animasyon.css',
+    './chart.css',
     './css/base.css',
     './css/components.css',
+    './css/desktop.css',
+    './css/gamification.css',
     './css/practice-modes.css',
     './css/arcade-games.css',
     './js/main.js',
@@ -25,6 +29,9 @@ const STATIC_ASSETS = [
     './js/services/questService.js',
     './js/services/mistakeService.js',
     './js/services/notificationService.js',
+    './js/services/mascotService.js',
+    './js/services/achievementService.js',
+    './js/services/backupService.js',
     './js/components/LevelCard.js',
     './js/components/LevelMap.js',
     './js/controllers/quizController.js',
@@ -139,57 +146,18 @@ self.addEventListener('fetch', (event) => {
     }
 });
 
-// --- 4. BACKGROUND REMINDER NOTIFICATION ENGINE ---
-let reminderTimerId = null;
-
+// --- 4. NOTIFICATION MESSAGE BRIDGE ---
+// Not: Tarayıcılar boşta kalan Service Worker'ları ~30sn içinde uyuttuğu için
+// uzun süreli setTimeout zamanlayıcıları SW içinde tutulmaz; yalnızca aktif bildirim gösterimi yönetilir.
 self.addEventListener('message', (event) => {
     const data = event.data;
     if (!data) return;
 
-    if (data.type === 'SCHEDULE_REMINDER') {
-        const delayMs = data.delayMs;
-        if (reminderTimerId) clearTimeout(reminderTimerId);
-
-        if (delayMs > 0 && delayMs < 2147483647) {
-            console.log(`[LingoFox SW] Background reminder timer scheduled: in ${(delayMs / 60000).toFixed(1)} mins`);
-            reminderTimerId = setTimeout(() => {
-                trigger2000Notification();
-            }, delayMs);
-        }
-    } else if (data.type === 'SHOW_NOTIFICATION') {
+    if (data.type === 'SHOW_NOTIFICATION') {
         const { title, options } = data;
         self.registration.showNotification(title, options);
-    } else if (data.type === 'CANCEL_REMINDER') {
-        if (reminderTimerId) {
-            clearTimeout(reminderTimerId);
-            reminderTimerId = null;
-        }
     }
 });
-
-/**
- * 20:00 Günlük Pratik Bildirimini Tetikle
- */
-function trigger2000Notification() {
-    const title = '🦊 LingoFox: Günlük Pratik Zamanı!';
-    const options = {
-        body: 'Bugünkü serini (streak) korumak için 3 dakikanı ayır. Kelimeler seni bekliyor! 🔥',
-        icon: 'icons/icon-192.png',
-        badge: 'icons/icon-192.png',
-        tag: 'lingofox-daily-reminder',
-        renotify: true,
-        vibrate: [200, 100, 200],
-        data: {
-            url: './index.html'
-        },
-        actions: [
-            { action: 'open_practice', title: '🚀 Pratik Yap' },
-            { action: 'close', title: 'Sonra' }
-        ]
-    };
-
-    self.registration.showNotification(title, options);
-}
 
 // --- 5. NOTIFICATION CLICK HANDLER ---
 self.addEventListener('notificationclick', (event) => {

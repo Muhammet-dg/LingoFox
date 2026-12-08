@@ -2,7 +2,7 @@
   {
     "id": 1,
     "word": "a, an",
-    "meaning": "bir, bir",
+    "meaning": "bir (belirsiz tanımlık)",
     "level": "A1",
     "type": "indefinite article A1",
     "isCompleted": false,
@@ -32,7 +32,7 @@
   {
     "id": 4,
     "word": "able",
-    "meaning": "hünerli",
+    "meaning": "yapabilen, muktedir",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -62,7 +62,7 @@
   {
     "id": 7,
     "word": "abroad",
-    "meaning": "yurt dışı",
+    "meaning": "yurt dışında, yurt dışına",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -122,7 +122,7 @@
   {
     "id": 13,
     "word": "access",
-    "meaning": "erişim",
+    "meaning": "erişim, erişmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -162,7 +162,7 @@
   {
     "id": 17,
     "word": "according to",
-    "meaning": "buna göre",
+    "meaning": "-e göre, göre",
     "level": "A2",
     "type": "prep. A2",
     "isCompleted": false,
@@ -182,7 +182,7 @@
   {
     "id": 19,
     "word": "accurate",
-    "meaning": "kesin",
+    "meaning": "doğru, kesin, tam",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -252,7 +252,7 @@
   {
     "id": 26,
     "word": "act",
-    "meaning": "davranmak",
+    "meaning": "davranmak, rol almak, eylem",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -262,7 +262,7 @@
   {
     "id": 27,
     "word": "action",
-    "meaning": "aksiyon",
+    "meaning": "eylem, hareket, aksiyon",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -362,7 +362,7 @@
   {
     "id": 37,
     "word": "addition",
-    "meaning": "ek",
+    "meaning": "ekleme, ilave",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -372,7 +372,7 @@
   {
     "id": 38,
     "word": "additional",
-    "meaning": "ek olarak",
+    "meaning": "ek, ilave",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -422,7 +422,7 @@
   {
     "id": 43,
     "word": "adopt",
-    "meaning": "evlat edinmek",
+    "meaning": "benimsemek, evlat edinmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -442,7 +442,7 @@
   {
     "id": 45,
     "word": "advance",
-    "meaning": "ilerlemek",
+    "meaning": "ilerleme, ilerlemek, önceden",
     "level": "C1",
     "type": "n., v., adj. B2",
     "isCompleted": false,
@@ -492,7 +492,7 @@
   {
     "id": 50,
     "word": "advertisement",
-    "meaning": "reklamcılık",
+    "meaning": "reklam, ilan",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -502,7 +502,7 @@
   {
     "id": 51,
     "word": "advertising",
-    "meaning": "reklam",
+    "meaning": "reklamcılık, tanıtım",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -572,7 +572,7 @@
   {
     "id": 58,
     "word": "after",
-    "meaning": "sonrasında",
+    "meaning": "sonra, -den sonra",
     "level": "A1",
     "type": "prep. A1, conj., adv. A2",
     "isCompleted": false,
@@ -592,7 +592,7 @@
   {
     "id": 60,
     "word": "afterwards",
-    "meaning": "daha sonrasında",
+    "meaning": "daha sonra, ardından",
     "level": "C1",
     "type": "adv. B2",
     "isCompleted": false,
@@ -612,7 +612,7 @@
   {
     "id": 62,
     "word": "against",
-    "meaning": "aykırı",
+    "meaning": "karşı, -e karşı",
     "level": "A2",
     "type": "prep. A2",
     "isCompleted": false,
@@ -632,7 +632,7 @@
   {
     "id": 64,
     "word": "aged",
-    "meaning": "yaşlı",
+    "meaning": "yaşında, yaşlı",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -682,7 +682,7 @@
   {
     "id": 69,
     "word": "ago",
-    "meaning": "evvel",
+    "meaning": "önce (zaman)",
     "level": "A1",
     "type": "adv. A1",
     "isCompleted": false,
@@ -692,7 +692,7 @@
   {
     "id": 70,
     "word": "agree",
-    "meaning": "kabul etmek",
+    "meaning": "katılmak, aynı fikirde olmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -722,7 +722,7 @@
   {
     "id": 73,
     "word": "ahead",
-    "meaning": "ilerde",
+    "meaning": "ileride, önde",
     "level": "B1",
     "type": "adv. B1",
     "isCompleted": false,
@@ -742,7 +742,7 @@
   {
     "id": 75,
     "word": "aid",
-    "meaning": "yardım",
+    "meaning": "yardım, yardım etmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -752,7 +752,7 @@
   {
     "id": 76,
     "word": "aim",
-    "meaning": "amaç",
+    "meaning": "amaçlamak, hedeflemek, amaç",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -802,7 +802,7 @@
   {
     "id": 81,
     "word": "alarm",
-    "meaning": "alarm",
+    "meaning": "alarm, telaşlandırmak",
     "level": "B1",
     "type": "n. B1, v. B2",
     "isCompleted": false,
@@ -852,7 +852,7 @@
   {
     "id": 86,
     "word": "all",
-    "meaning": "tümü",
+    "meaning": "hepsi, tüm, bütün",
     "level": "A1",
     "type": "det., pron. A1, adv. A2",
     "isCompleted": false,
@@ -862,7 +862,7 @@
   {
     "id": 87,
     "word": "all right",
-    "meaning": "elbette",
+    "meaning": "tamam, peki, iyi",
     "level": "A2",
     "type": "adj./adv., exclam. A2",
     "isCompleted": false,
@@ -902,7 +902,7 @@
   {
     "id": 91,
     "word": "along",
-    "meaning": "birlikte",
+    "meaning": "boyunca, ileriye doğru",
     "level": "A2",
     "type": "prep., adv. A2",
     "isCompleted": false,
@@ -952,7 +952,7 @@
   {
     "id": 96,
     "word": "although",
-    "meaning": "rağmen",
+    "meaning": "-e rağmen, her ne kadar",
     "level": "A2",
     "type": "conj. A2",
     "isCompleted": false,
@@ -972,7 +972,7 @@
   {
     "id": 98,
     "word": "amazed",
-    "meaning": "hayret",
+    "meaning": "şaşkın, hayran kalmış",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -1032,7 +1032,7 @@
   {
     "id": 104,
     "word": "an",
-    "meaning": "bi̇r",
+    "meaning": "bir (ünlü harf öncesi)",
     "level": "A1",
     "type": "indefinite article A1",
     "isCompleted": false,
@@ -1122,7 +1122,7 @@
   {
     "id": 113,
     "word": "ankle",
-    "meaning": "bilek",
+    "meaning": "ayak bileği",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -1212,7 +1212,7 @@
   {
     "id": 122,
     "word": "answer",
-    "meaning": "cevap",
+    "meaning": "cevap, cevap vermek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -1232,7 +1232,7 @@
   {
     "id": 124,
     "word": "any",
-    "meaning": "herhangi",
+    "meaning": "herhangi bir, hiç",
     "level": "A1",
     "type": "det., pron. A1, adv. A2",
     "isCompleted": false,
@@ -1252,7 +1252,7 @@
   {
     "id": 126,
     "word": "any more",
-    "meaning": "artık değil",
+    "meaning": "artık (olumsuzda)",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -1362,7 +1362,7 @@
   {
     "id": 137,
     "word": "appeal",
-    "meaning": "çekici",
+    "meaning": "çekicilik, çağrı, başvurmak",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -1372,7 +1372,7 @@
   {
     "id": 138,
     "word": "appear",
-    "meaning": "belli olmak",
+    "meaning": "görünmek, ortaya çıkmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -1412,7 +1412,7 @@
   {
     "id": 142,
     "word": "apply",
-    "meaning": "uygula",
+    "meaning": "başvurmak, uygulamak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -1442,7 +1442,7 @@
   {
     "id": 145,
     "word": "approach",
-    "meaning": "yaklaşmak",
+    "meaning": "yaklaşım, yaklaşmak",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -1542,7 +1542,7 @@
   {
     "id": 155,
     "word": "argument",
-    "meaning": "argüman",
+    "meaning": "tartışma, sav, gerekçe",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -1552,7 +1552,7 @@
   {
     "id": 156,
     "word": "arise",
-    "meaning": "kalkmak",
+    "meaning": "ortaya çıkmak, doğmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -1672,7 +1672,7 @@
   {
     "id": 168,
     "word": "article",
-    "meaning": "madde",
+    "meaning": "makale, yazı, madde",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -1742,7 +1742,7 @@
   {
     "id": 175,
     "word": "asleep",
-    "meaning": "uyuya kalmak",
+    "meaning": "uykuda, uyuyan",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -1782,7 +1782,7 @@
   {
     "id": 179,
     "word": "assignment",
-    "meaning": "atama",
+    "meaning": "ödev, görev, atama",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -1812,7 +1812,7 @@
   {
     "id": 182,
     "word": "associate",
-    "meaning": "iş arkadaşı",
+    "meaning": "ilişkilendirmek",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -1822,7 +1822,7 @@
   {
     "id": 183,
     "word": "associated",
-    "meaning": "birleşmiş",
+    "meaning": "ilişkili, bağlantılı",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -1852,7 +1852,7 @@
   {
     "id": 186,
     "word": "at",
-    "meaning": "en",
+    "meaning": "-de, -da (konum, saat)",
     "level": "A1",
     "type": "prep. A1",
     "isCompleted": false,
@@ -1882,7 +1882,7 @@
   {
     "id": 189,
     "word": "attach",
-    "meaning": "eklemek",
+    "meaning": "iliştirmek, eklemek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -1892,7 +1892,7 @@
   {
     "id": 190,
     "word": "attack",
-    "meaning": "saldırı",
+    "meaning": "saldırı, saldırmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -1902,7 +1902,7 @@
   {
     "id": 191,
     "word": "attempt",
-    "meaning": "girişim",
+    "meaning": "girişim, kalkışmak",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -1932,7 +1932,7 @@
   {
     "id": 194,
     "word": "attitude",
-    "meaning": "davranış",
+    "meaning": "tutum, tavır",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -1972,7 +1972,7 @@
   {
     "id": 198,
     "word": "audience",
-    "meaning": "kitle",
+    "meaning": "izleyici kitlesi, seyirci",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -2002,7 +2002,7 @@
   {
     "id": 201,
     "word": "aunt",
-    "meaning": "hala",
+    "meaning": "teyze, hala, yenge",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -2072,7 +2072,7 @@
   {
     "id": 208,
     "word": "award",
-    "meaning": "ödül",
+    "meaning": "ödül, ödüllendirmek",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -2082,7 +2082,7 @@
   {
     "id": 209,
     "word": "aware",
-    "meaning": "farkında olmak",
+    "meaning": "farkında, bilinçli",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -2092,7 +2092,7 @@
   {
     "id": 210,
     "word": "away",
-    "meaning": "uzak",
+    "meaning": "uzakta, uzağa",
     "level": "A1",
     "type": "adv. A1",
     "isCompleted": false,
@@ -2122,7 +2122,7 @@
   {
     "id": 213,
     "word": "back",
-    "meaning": "geri",
+    "meaning": "geri, arka, sırt",
     "level": "A1",
     "type": "n., adv. A1, adj. A2, v. B2",
     "isCompleted": false,
@@ -2172,7 +2172,7 @@
   {
     "id": 218,
     "word": "badly",
-    "meaning": "kötü",
+    "meaning": "kötü şekilde, fena halde",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -2192,7 +2192,7 @@
   {
     "id": 220,
     "word": "bake",
-    "meaning": "pişmek",
+    "meaning": "fırında pişirmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -2202,7 +2202,7 @@
   {
     "id": 221,
     "word": "balance",
-    "meaning": "denge",
+    "meaning": "denge, dengelemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -2222,7 +2222,7 @@
   {
     "id": 223,
     "word": "ban",
-    "meaning": "yasak",
+    "meaning": "yasaklamak, yasak",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -2242,7 +2242,7 @@
   {
     "id": 225,
     "word": "band",
-    "meaning": "bant",
+    "meaning": "müzik grubu, şerit, bant",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -2262,7 +2262,7 @@
   {
     "id": 227,
     "word": "bank (river)",
-    "meaning": "banka",
+    "meaning": "nehir kıyısı",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -2272,7 +2272,7 @@
   {
     "id": 228,
     "word": "bar",
-    "meaning": "çubuk",
+    "meaning": "bar, kalıp, çubuk",
     "level": "A1",
     "type": "n. A1, v. B2",
     "isCompleted": false,
@@ -2292,7 +2292,7 @@
   {
     "id": 230,
     "word": "base",
-    "meaning": "temel",
+    "meaning": "taban, üs, dayandırmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -2362,7 +2362,7 @@
   {
     "id": 237,
     "word": "bath",
-    "meaning": "banyo",
+    "meaning": "küvet, banyo yapma",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -2432,7 +2432,7 @@
   {
     "id": 244,
     "word": "bear (deal with)",
-    "meaning": "ayı",
+    "meaning": "katlanmak, dayanmak",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -2502,7 +2502,7 @@
   {
     "id": 251,
     "word": "become",
-    "meaning": "haline gelmek",
+    "meaning": "olmak, haline gelmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -2622,7 +2622,7 @@
   {
     "id": 263,
     "word": "behind",
-    "meaning": "arka",
+    "meaning": "arkasında, geride",
     "level": "A1",
     "type": "prep., adv. A1",
     "isCompleted": false,
@@ -2632,7 +2632,7 @@
   {
     "id": 264,
     "word": "being",
-    "meaning": "yapı",
+    "meaning": "varlık, olma",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -2712,7 +2712,7 @@
   {
     "id": 272,
     "word": "benefit",
-    "meaning": "fayda",
+    "meaning": "fayda, yarar, yararlanmak",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -2742,7 +2742,7 @@
   {
     "id": 275,
     "word": "bet",
-    "meaning": "bahis",
+    "meaning": "bahse girmek, bahis",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -2772,7 +2772,7 @@
   {
     "id": 278,
     "word": "beyond",
-    "meaning": "öte",
+    "meaning": "ötesinde, aşan",
     "level": "B2",
     "type": "prep., adv. B2",
     "isCompleted": false,
@@ -2892,7 +2892,7 @@
   {
     "id": 290,
     "word": "bit",
-    "meaning": "biraz",
+    "meaning": "parça, biraz",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -2952,7 +2952,7 @@
   {
     "id": 296,
     "word": "block",
-    "meaning": "engellemek",
+    "meaning": "blok, engellemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -3012,7 +3012,7 @@
   {
     "id": 302,
     "word": "board",
-    "meaning": "pano",
+    "meaning": "tahta, kurul, binmek",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -3022,7 +3022,7 @@
   {
     "id": 303,
     "word": "boat",
-    "meaning": "bot",
+    "meaning": "tekne, kayık",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -3042,7 +3042,7 @@
   {
     "id": 305,
     "word": "boil",
-    "meaning": "kaynamak",
+    "meaning": "kaynamak, kaynatmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -3062,7 +3062,7 @@
   {
     "id": 307,
     "word": "bond",
-    "meaning": "bağlamak",
+    "meaning": "bağ, tahvil",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -3082,7 +3082,7 @@
   {
     "id": 309,
     "word": "book",
-    "meaning": "kitap",
+    "meaning": "kitap, yer ayırtmak",
     "level": "A1",
     "type": "n. A1, v. A2",
     "isCompleted": false,
@@ -3092,7 +3092,7 @@
   {
     "id": 310,
     "word": "boot",
-    "meaning": "bot",
+    "meaning": "bot, çizme, bagaj",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -3292,7 +3292,7 @@
   {
     "id": 330,
     "word": "break",
-    "meaning": "kırmak",
+    "meaning": "kırmak, mola",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -3342,7 +3342,7 @@
   {
     "id": 335,
     "word": "breathing",
-    "meaning": "nefes almak",
+    "meaning": "solunum, nefes alma",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -3372,7 +3372,7 @@
   {
     "id": 338,
     "word": "brief",
-    "meaning": "kısa bilgi",
+    "meaning": "kısa, öz",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -3422,7 +3422,7 @@
   {
     "id": 343,
     "word": "broadcast",
-    "meaning": "yayın",
+    "meaning": "yayınlamak, yayın",
     "level": "C1",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -3572,7 +3572,7 @@
   {
     "id": 358,
     "word": "business",
-    "meaning": "işletme",
+    "meaning": "iş, ticaret, işletme",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -3642,7 +3642,7 @@
   {
     "id": 365,
     "word": "by",
-    "meaning": "ile",
+    "meaning": "tarafından, ile, yanında",
     "level": "A1",
     "type": "prep. A1, adv. B1",
     "isCompleted": false,
@@ -3702,7 +3702,7 @@
   {
     "id": 371,
     "word": "call",
-    "meaning": "arama",
+    "meaning": "aramak, çağırmak, arama",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -3712,7 +3712,7 @@
   {
     "id": 372,
     "word": "calm",
-    "meaning": "sakinlik",
+    "meaning": "sakin, sakinleştirmek",
     "level": "B1",
     "type": "adj., v., n. B1",
     "isCompleted": false,
@@ -3732,7 +3732,7 @@
   {
     "id": 374,
     "word": "camp",
-    "meaning": "kamp",
+    "meaning": "kamp, kamp yapmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -3752,7 +3752,7 @@
   {
     "id": 376,
     "word": "camping",
-    "meaning": "kamp",
+    "meaning": "kampçılık, kamp yapma",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -3772,7 +3772,7 @@
   {
     "id": 378,
     "word": "can",
-    "meaning": "ebilmek, muktedir olmak",
+    "meaning": "-ebilmek, yapabilmek",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -3832,7 +3832,7 @@
   {
     "id": 384,
     "word": "cap",
-    "meaning": "kap",
+    "meaning": "kasket, şapka, kapak",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -3882,7 +3882,7 @@
   {
     "id": 389,
     "word": "capture",
-    "meaning": "esir almak",
+    "meaning": "ele geçirmek, yakalamak",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -3912,7 +3912,7 @@
   {
     "id": 392,
     "word": "care",
-    "meaning": "bakım",
+    "meaning": "bakım, özen, önemsemek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -3932,7 +3932,7 @@
   {
     "id": 394,
     "word": "careful",
-    "meaning": "dikkatli olmak",
+    "meaning": "dikkatli",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -3992,7 +3992,7 @@
   {
     "id": 400,
     "word": "cartoon",
-    "meaning": "karikatür",
+    "meaning": "çizgi film, karikatür",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -4002,7 +4002,7 @@
   {
     "id": 401,
     "word": "case",
-    "meaning": "dava",
+    "meaning": "durum, vaka, dava",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -4012,7 +4012,7 @@
   {
     "id": 402,
     "word": "cash",
-    "meaning": "peşin",
+    "meaning": "nakit para",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -4022,7 +4022,7 @@
   {
     "id": 403,
     "word": "cast",
-    "meaning": "döküm",
+    "meaning": "oyuncu kadrosu, rol vermek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -4072,7 +4072,7 @@
   {
     "id": 408,
     "word": "cause",
-    "meaning": "neden",
+    "meaning": "neden, sebep olmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -4112,7 +4112,7 @@
   {
     "id": 412,
     "word": "celebrity",
-    "meaning": "ünlü",
+    "meaning": "ünlü kişi, şöhret",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -4222,7 +4222,7 @@
   {
     "id": 423,
     "word": "challenge",
-    "meaning": "meydan okumak",
+    "meaning": "zorluk, meydan okuma",
     "level": "B1",
     "type": "n. B1, v. B2",
     "isCompleted": false,
@@ -4252,7 +4252,7 @@
   {
     "id": 426,
     "word": "change",
-    "meaning": "değiştirmek",
+    "meaning": "değiştirmek, değişim",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -4302,7 +4302,7 @@
   {
     "id": 431,
     "word": "charge",
-    "meaning": "şarj",
+    "meaning": "ücret, suçlama, şarj etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -4332,7 +4332,7 @@
   {
     "id": 434,
     "word": "chat",
-    "meaning": "sohbet",
+    "meaning": "sohbet etmek, sohbet",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -4472,7 +4472,7 @@
   {
     "id": 448,
     "word": "chip",
-    "meaning": "çip",
+    "meaning": "patates kızartması, çip",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -4602,7 +4602,7 @@
   {
     "id": 461,
     "word": "claim",
-    "meaning": "iddia",
+    "meaning": "iddia etmek, talep, iddia",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -4632,7 +4632,7 @@
   {
     "id": 464,
     "word": "classical",
-    "meaning": "klasik",
+    "meaning": "klasik (müzik, sanat)",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -4642,7 +4642,7 @@
   {
     "id": 465,
     "word": "classroom",
-    "meaning": "sınıf",
+    "meaning": "derslik, sınıf",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -4662,7 +4662,7 @@
   {
     "id": 467,
     "word": "clean",
-    "meaning": "temiz",
+    "meaning": "temiz, temizlemek",
     "level": "A1",
     "type": "adj., v. A1",
     "isCompleted": false,
@@ -4672,7 +4672,7 @@
   {
     "id": 468,
     "word": "clear",
-    "meaning": "temizlemek",
+    "meaning": "açık, net, temizlemek",
     "level": "A2",
     "type": "adj. A2, v. B1",
     "isCompleted": false,
@@ -4852,7 +4852,7 @@
   {
     "id": 486,
     "word": "coach",
-    "meaning": "koç",
+    "meaning": "antrenör, otobüs, eğitmek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -4972,7 +4972,7 @@
   {
     "id": 498,
     "word": "college",
-    "meaning": "üniversite",
+    "meaning": "yüksekokul, kolej",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -5002,7 +5002,7 @@
   {
     "id": 501,
     "word": "column",
-    "meaning": "kolon",
+    "meaning": "sütun, köşe yazısı",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -5052,7 +5052,7 @@
   {
     "id": 506,
     "word": "comfort",
-    "meaning": "konfor",
+    "meaning": "rahatlık, teselli etmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -5072,7 +5072,7 @@
   {
     "id": 508,
     "word": "command",
-    "meaning": "emretmek",
+    "meaning": "emir, komuta, emretmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -5092,7 +5092,7 @@
   {
     "id": 510,
     "word": "commercial",
-    "meaning": "reklam",
+    "meaning": "ticari, reklam filmi",
     "level": "B1",
     "type": "adj., n. B1",
     "isCompleted": false,
@@ -5112,7 +5112,7 @@
   {
     "id": 512,
     "word": "commit",
-    "meaning": "işlemek",
+    "meaning": "işlemek (suç), adamak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -5162,7 +5162,7 @@
   {
     "id": 517,
     "word": "communicate",
-    "meaning": "iletişim",
+    "meaning": "iletişim kurmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -5212,7 +5212,7 @@
   {
     "id": 522,
     "word": "comparison",
-    "meaning": "karşılaştırmak",
+    "meaning": "karşılaştırma, kıyaslama",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -5282,7 +5282,7 @@
   {
     "id": 529,
     "word": "complete",
-    "meaning": "tamamlamak",
+    "meaning": "tam, eksiksiz, tamamlamak",
     "level": "A1",
     "type": "adj., v. A1",
     "isCompleted": false,
@@ -5372,7 +5372,7 @@
   {
     "id": 538,
     "word": "concern",
-    "meaning": "kaygı",
+    "meaning": "endişe, ilgi, ilgilendirmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -5412,7 +5412,7 @@
   {
     "id": 542,
     "word": "conclusion",
-    "meaning": "çözüm",
+    "meaning": "sonuç, çıkarım",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -5452,7 +5452,7 @@
   {
     "id": 546,
     "word": "confidence",
-    "meaning": "kendinden emin",
+    "meaning": "özgüven, güven",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -5492,7 +5492,7 @@
   {
     "id": 550,
     "word": "confuse",
-    "meaning": "kafası karışmak",
+    "meaning": "kafasını karıştırmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -5562,7 +5562,7 @@
   {
     "id": 557,
     "word": "consequence",
-    "meaning": "sonuçlar",
+    "meaning": "sonuç, netice",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -5602,7 +5602,7 @@
   {
     "id": 561,
     "word": "consist",
-    "meaning": "meydana gelmek",
+    "meaning": "oluşmak, meydana gelmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -5652,7 +5652,7 @@
   {
     "id": 566,
     "word": "construction",
-    "meaning": "yapı",
+    "meaning": "inşaat, yapım",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -5682,7 +5682,7 @@
   {
     "id": 569,
     "word": "contact",
-    "meaning": "temas etmek",
+    "meaning": "iletişim, temas kurmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -5712,7 +5712,7 @@
   {
     "id": 572,
     "word": "contemporary",
-    "meaning": "modern",
+    "meaning": "çağdaş",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -5822,7 +5822,7 @@
   {
     "id": 583,
     "word": "control",
-    "meaning": "kontrol",
+    "meaning": "kontrol, kontrol etmek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -5872,7 +5872,7 @@
   {
     "id": 588,
     "word": "convinced",
-    "meaning": "ikna edilmiş",
+    "meaning": "ikna olmuş, emin",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -5882,7 +5882,7 @@
   {
     "id": 589,
     "word": "cook",
-    "meaning": "aşçı",
+    "meaning": "yemek pişirmek, aşçı",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -5902,7 +5902,7 @@
   {
     "id": 591,
     "word": "cooking",
-    "meaning": "yemek pişirmek",
+    "meaning": "yemek pişirme, aşçılık",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -5912,7 +5912,7 @@
   {
     "id": 592,
     "word": "cool",
-    "meaning": "serin",
+    "meaning": "serin, havalı, soğutmak",
     "level": "A1",
     "type": "adj. A1, v. B1",
     "isCompleted": false,
@@ -5922,7 +5922,7 @@
   {
     "id": 593,
     "word": "copy",
-    "meaning": "kopyala",
+    "meaning": "kopya, kopyalamak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -5962,7 +5962,7 @@
   {
     "id": 597,
     "word": "correct",
-    "meaning": "doğru",
+    "meaning": "doğru, düzeltmek",
     "level": "A1",
     "type": "adj., v. A1",
     "isCompleted": false,
@@ -5982,7 +5982,7 @@
   {
     "id": 599,
     "word": "cost",
-    "meaning": "maliyet",
+    "meaning": "maliyet, mal olmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -6022,7 +6022,7 @@
   {
     "id": 603,
     "word": "could",
-    "meaning": "olabilir",
+    "meaning": "-ebilirdi, -ebilir (rica)",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -6102,7 +6102,7 @@
   {
     "id": 611,
     "word": "course",
-    "meaning": "kurs",
+    "meaning": "kurs, ders, rota",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -6132,7 +6132,7 @@
   {
     "id": 614,
     "word": "cover",
-    "meaning": "kapak",
+    "meaning": "örtmek, kapsamak, kapak",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -6142,7 +6142,7 @@
   {
     "id": 615,
     "word": "covered",
-    "meaning": "kapalı",
+    "meaning": "kaplı, örtülü",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -6202,7 +6202,7 @@
   {
     "id": 621,
     "word": "creation",
-    "meaning": "yaratılış",
+    "meaning": "oluşturma, eser, yaratım",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -6352,7 +6352,7 @@
   {
     "id": 636,
     "word": "crowd",
-    "meaning": "kalabalık",
+    "meaning": "kalabalık (topluluk)",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -6432,7 +6432,7 @@
   {
     "id": 644,
     "word": "cupboard",
-    "meaning": "büfe",
+    "meaning": "mutfak dolabı, dolap",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -6442,7 +6442,7 @@
   {
     "id": 645,
     "word": "cure",
-    "meaning": "tedavi",
+    "meaning": "iyileştirmek, tedavi, çare",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -6472,7 +6472,7 @@
   {
     "id": 648,
     "word": "current",
-    "meaning": "akım",
+    "meaning": "güncel, mevcut, akım",
     "level": "B1",
     "type": "adj. B1, n. B2",
     "isCompleted": false,
@@ -6582,7 +6582,7 @@
   {
     "id": 659,
     "word": "damage",
-    "meaning": "zarar",
+    "meaning": "hasar, zarar vermek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -6592,7 +6592,7 @@
   {
     "id": 660,
     "word": "dance",
-    "meaning": "dans",
+    "meaning": "dans, dans etmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -6612,7 +6612,7 @@
   {
     "id": 662,
     "word": "dancing",
-    "meaning": "dans",
+    "meaning": "dans etme",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -6662,7 +6662,7 @@
   {
     "id": 667,
     "word": "date",
-    "meaning": "tarih",
+    "meaning": "tarih, randevu, çıkmak",
     "level": "A1",
     "type": "n. A1, v. B2",
     "isCompleted": false,
@@ -6712,7 +6712,7 @@
   {
     "id": 672,
     "word": "dear",
-    "meaning": "sayın",
+    "meaning": "sevgili, değerli, canım",
     "level": "A1",
     "type": "adj. A1, exclam. A2",
     "isCompleted": false,
@@ -6732,7 +6732,7 @@
   {
     "id": 674,
     "word": "debate",
-    "meaning": "çekişme",
+    "meaning": "tartışma, müzakere etmek",
     "level": "C1",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -6812,7 +6812,7 @@
   {
     "id": 682,
     "word": "decline",
-    "meaning": "reddetmek",
+    "meaning": "azalmak, reddetmek, düşüş",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -6952,7 +6952,7 @@
   {
     "id": 696,
     "word": "delay",
-    "meaning": "gecikme",
+    "meaning": "geciktirmek, ertelemek, gecikme",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -6992,7 +6992,7 @@
   {
     "id": 700,
     "word": "delight",
-    "meaning": "zevk",
+    "meaning": "sevindirmek, büyük sevinç",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -7032,7 +7032,7 @@
   {
     "id": 704,
     "word": "demand",
-    "meaning": "talep etmek",
+    "meaning": "talep, talep etmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -7062,7 +7062,7 @@
   {
     "id": 707,
     "word": "deny",
-    "meaning": "reddetmek",
+    "meaning": "inkâr etmek, reddetmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -7172,7 +7172,7 @@
   {
     "id": 718,
     "word": "design",
-    "meaning": "tasarım",
+    "meaning": "tasarım, tasarlamak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -7222,7 +7222,7 @@
   {
     "id": 723,
     "word": "despite",
-    "meaning": "aksine",
+    "meaning": "-e rağmen, karşın",
     "level": "B1",
     "type": "prep. B1",
     "isCompleted": false,
@@ -7442,7 +7442,7 @@
   {
     "id": 745,
     "word": "differently",
-    "meaning": "farklı",
+    "meaning": "farklı şekilde",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -7722,7 +7722,7 @@
   {
     "id": 773,
     "word": "dismiss",
-    "meaning": "azletmek",
+    "meaning": "işten çıkarmak, reddetmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -7732,7 +7732,7 @@
   {
     "id": 774,
     "word": "display",
-    "meaning": "görüntülemek",
+    "meaning": "sergilemek, göstermek, ekran",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -7872,7 +7872,7 @@
   {
     "id": 788,
     "word": "domestic",
-    "meaning": "yerel",
+    "meaning": "yurt içi, evcil, aile içi",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -7922,7 +7922,7 @@
   {
     "id": 793,
     "word": "doubt",
-    "meaning": "şüphe",
+    "meaning": "şüphe, şüphe etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -8042,7 +8042,7 @@
   {
     "id": 805,
     "word": "dream",
-    "meaning": "rüya",
+    "meaning": "rüya, hayal kurmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -8052,7 +8052,7 @@
   {
     "id": 806,
     "word": "dress",
-    "meaning": "elbise",
+    "meaning": "elbise, giyinmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -8072,7 +8072,7 @@
   {
     "id": 808,
     "word": "drink",
-    "meaning": "içmek",
+    "meaning": "içecek, içmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -8102,7 +8102,7 @@
   {
     "id": 811,
     "word": "driving",
-    "meaning": "araba kullanmak",
+    "meaning": "sürüş, araba kullanma",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -8152,7 +8152,7 @@
   {
     "id": 816,
     "word": "dry",
-    "meaning": "kuru",
+    "meaning": "kuru, kurutmak",
     "level": "A2",
     "type": "adj., v. A2",
     "isCompleted": false,
@@ -8162,7 +8162,7 @@
   {
     "id": 817,
     "word": "due",
-    "meaning": "vadesi dolmuş",
+    "meaning": "beklenen, vadesi gelmiş",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -8242,7 +8242,7 @@
   {
     "id": 825,
     "word": "earth",
-    "meaning": "toprak",
+    "meaning": "Dünya, yeryüzü, toprak",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -8282,7 +8282,7 @@
   {
     "id": 829,
     "word": "eastern",
-    "meaning": "doğu",
+    "meaning": "doğu, doğudaki",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -8502,7 +8502,7 @@
   {
     "id": 851,
     "word": "either",
-    "meaning": "herhangi biri",
+    "meaning": "ikiden biri, de (olumsuz)",
     "level": "A2",
     "type": "det./pron., adv. A2",
     "isCompleted": false,
@@ -8542,7 +8542,7 @@
   {
     "id": 855,
     "word": "electric",
-    "meaning": "elektrik",
+    "meaning": "elektrikli",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -8552,7 +8552,7 @@
   {
     "id": 856,
     "word": "electrical",
-    "meaning": "elektrik",
+    "meaning": "elektriksel, elektrikli",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -8582,7 +8582,7 @@
   {
     "id": 859,
     "word": "element",
-    "meaning": "eleman",
+    "meaning": "unsur, öğe, element",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -8662,7 +8662,7 @@
   {
     "id": 867,
     "word": "emerge",
-    "meaning": "meydana gelmek",
+    "meaning": "ortaya çıkmak, belirmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -8712,7 +8712,7 @@
   {
     "id": 872,
     "word": "emphasize",
-    "meaning": "vurgu",
+    "meaning": "vurgulamak",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -8762,7 +8762,7 @@
   {
     "id": 877,
     "word": "empty",
-    "meaning": "boş",
+    "meaning": "boş, boşaltmak",
     "level": "A2",
     "type": "adj. A2, v. B1",
     "isCompleted": false,
@@ -8802,7 +8802,7 @@
   {
     "id": 881,
     "word": "end",
-    "meaning": "son",
+    "meaning": "son, bitmek, sona ermek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -8842,7 +8842,7 @@
   {
     "id": 885,
     "word": "engage",
-    "meaning": "angaje etmek",
+    "meaning": "meşgul olmak, dahil etmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -8892,7 +8892,7 @@
   {
     "id": 890,
     "word": "enhance",
-    "meaning": "genişletmek",
+    "meaning": "geliştirmek, artırmak",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -8902,7 +8902,7 @@
   {
     "id": 891,
     "word": "enjoy",
-    "meaning": "eğlence",
+    "meaning": "keyif almak, tadını çıkarmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -9212,7 +9212,7 @@
   {
     "id": 922,
     "word": "even",
-    "meaning": "eşit",
+    "meaning": "bile, hatta, eşit",
     "level": "A1",
     "type": "adv. A1, adj. B2",
     "isCompleted": false,
@@ -9252,7 +9252,7 @@
   {
     "id": 926,
     "word": "ever",
-    "meaning": "durmadan",
+    "meaning": "hiç, herhangi bir zaman",
     "level": "A1",
     "type": "adv. A1",
     "isCompleted": false,
@@ -9282,7 +9282,7 @@
   {
     "id": 929,
     "word": "everyday",
-    "meaning": "her gün",
+    "meaning": "günlük, sıradan",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -9332,7 +9332,7 @@
   {
     "id": 934,
     "word": "evil",
-    "meaning": "fenalık",
+    "meaning": "kötü, kötülük",
     "level": "B2",
     "type": "adj., n. B2",
     "isCompleted": false,
@@ -9342,7 +9342,7 @@
   {
     "id": 935,
     "word": "exact",
-    "meaning": "bire bir aynı",
+    "meaning": "tam, kesin",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -9372,7 +9372,7 @@
   {
     "id": 938,
     "word": "examination",
-    "meaning": "muayene",
+    "meaning": "sınav, inceleme, muayene",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -9422,7 +9422,7 @@
   {
     "id": 943,
     "word": "exchange",
-    "meaning": "değişme",
+    "meaning": "takas, döviz, değiştirmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -9442,7 +9442,7 @@
   {
     "id": 945,
     "word": "excitement",
-    "meaning": "heyecanlanmak",
+    "meaning": "heyecan, coşku",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -9462,7 +9462,7 @@
   {
     "id": 947,
     "word": "excuse",
-    "meaning": "mazeret",
+    "meaning": "mazeret, affetmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -9482,7 +9482,7 @@
   {
     "id": 949,
     "word": "exercise",
-    "meaning": "egzersiz yapmak",
+    "meaning": "egzersiz, alıştırma yapmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -9562,7 +9562,7 @@
   {
     "id": 957,
     "word": "expedition",
-    "meaning": "sefer",
+    "meaning": "keşif gezisi, sefer",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -9582,7 +9582,7 @@
   {
     "id": 959,
     "word": "expensive",
-    "meaning": "masraflı",
+    "meaning": "pahalı",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -9692,7 +9692,7 @@
   {
     "id": 970,
     "word": "export",
-    "meaning": "ihracat",
+    "meaning": "ihracat, ihraç etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -9792,7 +9792,7 @@
   {
     "id": 980,
     "word": "extremely",
-    "meaning": "aşırı boyutta",
+    "meaning": "son derece, aşırı",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -9812,7 +9812,7 @@
   {
     "id": 982,
     "word": "face",
-    "meaning": "yüz",
+    "meaning": "yüz (çehre), yüzleşmek",
     "level": "A1",
     "type": "n. A1, v. B1",
     "isCompleted": false,
@@ -9832,7 +9832,7 @@
   {
     "id": 984,
     "word": "fact",
-    "meaning": "hakikat",
+    "meaning": "gerçek, olgu",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -9862,7 +9862,7 @@
   {
     "id": 987,
     "word": "fail",
-    "meaning": "hata",
+    "meaning": "başarısız olmak, kalmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -9872,7 +9872,7 @@
   {
     "id": 988,
     "word": "failure",
-    "meaning": "arıza",
+    "meaning": "başarısızlık, arıza",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -9892,7 +9892,7 @@
   {
     "id": 990,
     "word": "fairly",
-    "meaning": "adil bir şekilde",
+    "meaning": "oldukça, adilce",
     "level": "B1",
     "type": "adv. B1",
     "isCompleted": false,
@@ -9912,7 +9912,7 @@
   {
     "id": 992,
     "word": "fall",
-    "meaning": "düşmek",
+    "meaning": "düşmek, düşüş, sonbahar",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -9922,7 +9922,7 @@
   {
     "id": 993,
     "word": "false",
-    "meaning": "yanliş",
+    "meaning": "yanlış, sahte",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -9962,7 +9962,7 @@
   {
     "id": 997,
     "word": "fan",
-    "meaning": "fan",
+    "meaning": "hayran, taraftar, vantilatör",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -9972,7 +9972,7 @@
   {
     "id": 998,
     "word": "fancy",
-    "meaning": "süslü",
+    "meaning": "canı çekmek, hoşlanmak, süslü",
     "level": "B1",
     "type": "v., adj. B1",
     "isCompleted": false,
@@ -9982,7 +9982,7 @@
   {
     "id": 999,
     "word": "fantastic",
-    "meaning": "fantastik",
+    "meaning": "harika, şahane",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -10052,7 +10052,7 @@
   {
     "id": 1006,
     "word": "fashionable",
-    "meaning": "moda",
+    "meaning": "modaya uygun, şık",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -10082,7 +10082,7 @@
   {
     "id": 1009,
     "word": "fat",
-    "meaning": "yağ",
+    "meaning": "şişman, yağ",
     "level": "A1",
     "type": "adj. A1, n. A2",
     "isCompleted": false,
@@ -10102,7 +10102,7 @@
   {
     "id": 1011,
     "word": "fault",
-    "meaning": "arıza",
+    "meaning": "hata, kusur, kabahat",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -10132,7 +10132,7 @@
   {
     "id": 1014,
     "word": "fear",
-    "meaning": "korku",
+    "meaning": "korku, korkmak",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -10222,7 +10222,7 @@
   {
     "id": 1023,
     "word": "fellow",
-    "meaning": "aynı tür",
+    "meaning": "meslektaş, arkadaş, türdeş",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -10232,7 +10232,7 @@
   {
     "id": 1024,
     "word": "female",
-    "meaning": "dişi",
+    "meaning": "kadın, dişi",
     "level": "A2",
     "type": "adj., n. A2",
     "isCompleted": false,
@@ -10262,7 +10262,7 @@
   {
     "id": 1027,
     "word": "few",
-    "meaning": "bir kaç",
+    "meaning": "az, birkaç",
     "level": "A1",
     "type": "det./adj., pron. A1",
     "isCompleted": false,
@@ -10322,7 +10322,7 @@
   {
     "id": 1033,
     "word": "fight",
-    "meaning": "kavga",
+    "meaning": "kavga etmek, savaşmak, kavga",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -10332,7 +10332,7 @@
   {
     "id": 1034,
     "word": "fighting",
-    "meaning": "kavga",
+    "meaning": "çatışma, dövüşme",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -10342,7 +10342,7 @@
   {
     "id": 1035,
     "word": "figure",
-    "meaning": "figür",
+    "meaning": "rakam, şekil, şahsiyet",
     "level": "A2",
     "type": "n. A2, v. B2",
     "isCompleted": false,
@@ -10432,7 +10432,7 @@
   {
     "id": 1044,
     "word": "finding",
-    "meaning": "bulma",
+    "meaning": "bulgu, sonuç",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -10462,7 +10462,7 @@
   {
     "id": 1047,
     "word": "finish",
-    "meaning": "sona ermek",
+    "meaning": "bitirmek, sona ermek",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -10472,7 +10472,7 @@
   {
     "id": 1048,
     "word": "fire",
-    "meaning": "ateş",
+    "meaning": "ateş, yangın, işten kovmak",
     "level": "A1",
     "type": "n. A1, v. B1",
     "isCompleted": false,
@@ -10502,7 +10502,7 @@
   {
     "id": 1051,
     "word": "firstly",
-    "meaning": "i̇lk önce",
+    "meaning": "ilk olarak, öncelikle",
     "level": "A2",
     "type": "adv. A2",
     "isCompleted": false,
@@ -10532,7 +10532,7 @@
   {
     "id": 1054,
     "word": "fit",
-    "meaning": "yerleştirmek",
+    "meaning": "uymak, zinde, formda",
     "level": "A2",
     "type": "v., adj. A2",
     "isCompleted": false,
@@ -10542,7 +10542,7 @@
   {
     "id": 1055,
     "word": "fitness",
-    "meaning": "uygunluk",
+    "meaning": "zindelik, formda olma",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -10612,7 +10612,7 @@
   {
     "id": 1062,
     "word": "flat",
-    "meaning": "düz",
+    "meaning": "daire (apartman), düz",
     "level": "A1",
     "type": "n. A1, adj. A2",
     "isCompleted": false,
@@ -10652,7 +10652,7 @@
   {
     "id": 1066,
     "word": "flood",
-    "meaning": "sel basmak",
+    "meaning": "sel, su basmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -10682,7 +10682,7 @@
   {
     "id": 1069,
     "word": "flow",
-    "meaning": "akış",
+    "meaning": "akmak, akış",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -10722,7 +10722,7 @@
   {
     "id": 1073,
     "word": "flying",
-    "meaning": "uçan",
+    "meaning": "uçuş, uçan",
     "level": "A2",
     "type": "n., adj. A2",
     "isCompleted": false,
@@ -10732,7 +10732,7 @@
   {
     "id": 1074,
     "word": "focus",
-    "meaning": "odak",
+    "meaning": "odaklanmak, odak",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -10782,7 +10782,7 @@
   {
     "id": 1079,
     "word": "following",
-    "meaning": "takip etme",
+    "meaning": "ertesi, aşağıdaki, izleyen",
     "level": "A2",
     "type": "adj. A2, n. B1, prep. B2",
     "isCompleted": false,
@@ -11022,7 +11022,7 @@
   {
     "id": 1103,
     "word": "free",
-    "meaning": "özgür",
+    "meaning": "ücretsiz, boş, özgür",
     "level": "A1",
     "type": "adj. A1, adv. A2, v. B2",
     "isCompleted": false,
@@ -11172,7 +11172,7 @@
   {
     "id": 1118,
     "word": "from",
-    "meaning": "itibaren",
+    "meaning": "-den, -dan, itibaren",
     "level": "A1",
     "type": "prep. A1",
     "isCompleted": false,
@@ -11402,7 +11402,7 @@
   {
     "id": 1141,
     "word": "gap",
-    "meaning": "açıklık",
+    "meaning": "boşluk, aralık, fark",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -11552,7 +11552,7 @@
   {
     "id": 1156,
     "word": "get",
-    "meaning": "elde etmek",
+    "meaning": "almak, elde etmek, olmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -11632,7 +11632,7 @@
   {
     "id": 1164,
     "word": "glass",
-    "meaning": "bardak",
+    "meaning": "bardak, cam",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -11732,7 +11732,7 @@
   {
     "id": 1174,
     "word": "goods",
-    "meaning": "mal",
+    "meaning": "mallar, ticari eşya",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -11772,7 +11772,7 @@
   {
     "id": 1178,
     "word": "grade",
-    "meaning": "seviye",
+    "meaning": "not, sınıf, derece",
     "level": "B1",
     "type": "n. B1, v. B2",
     "isCompleted": false,
@@ -11792,7 +11792,7 @@
   {
     "id": 1180,
     "word": "graduate",
-    "meaning": "mezun olmak",
+    "meaning": "mezun, mezun olmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -11812,7 +11812,7 @@
   {
     "id": 1182,
     "word": "grand",
-    "meaning": "büyük",
+    "meaning": "görkemli, büyük",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -11922,7 +11922,7 @@
   {
     "id": 1193,
     "word": "ground",
-    "meaning": "zemin",
+    "meaning": "yer, toprak, zemin",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -11962,7 +11962,7 @@
   {
     "id": 1197,
     "word": "guarantee",
-    "meaning": "garanti",
+    "meaning": "garanti etmek, garanti",
     "level": "C1",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -11972,7 +11972,7 @@
   {
     "id": 1198,
     "word": "guard",
-    "meaning": "koruma",
+    "meaning": "nöbetçi, koruma, korumak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -12002,7 +12002,7 @@
   {
     "id": 1201,
     "word": "guide",
-    "meaning": "rehber",
+    "meaning": "rehber, yol göstermek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -12172,7 +12172,7 @@
   {
     "id": 1218,
     "word": "hard",
-    "meaning": "zor",
+    "meaning": "zor, sert, sıkı",
     "level": "A1",
     "type": "adj., adv. A1",
     "isCompleted": false,
@@ -12182,7 +12182,7 @@
   {
     "id": 1219,
     "word": "hardly",
-    "meaning": "zorlu",
+    "meaning": "neredeyse hiç, güçlükle",
     "level": "B1",
     "type": "adv. B1",
     "isCompleted": false,
@@ -12192,7 +12192,7 @@
   {
     "id": 1220,
     "word": "harm",
-    "meaning": "zarar",
+    "meaning": "zarar, zarar vermek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -12222,7 +12222,7 @@
   {
     "id": 1223,
     "word": "hate",
-    "meaning": "nefret",
+    "meaning": "nefret etmek, nefret",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -12242,7 +12242,7 @@
   {
     "id": 1225,
     "word": "have to",
-    "meaning": "zorunda",
+    "meaning": "zorunda olmak",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -12342,7 +12342,7 @@
   {
     "id": 1235,
     "word": "heat",
-    "meaning": "sıcaklık",
+    "meaning": "ısı, sıcaklık, ısıtmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -12442,7 +12442,7 @@
   {
     "id": 1245,
     "word": "help",
-    "meaning": "yardım",
+    "meaning": "yardım etmek, yardım",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -12462,7 +12462,7 @@
   {
     "id": 1247,
     "word": "her",
-    "meaning": "o",
+    "meaning": "onu, ona, onun (kadın)",
     "level": "A1",
     "type": "pron., det. A1",
     "isCompleted": false,
@@ -12502,7 +12502,7 @@
   {
     "id": 1251,
     "word": "herself",
-    "meaning": "kendini",
+    "meaning": "kendisi, kendini (kadın)",
     "level": "A2",
     "type": "pron. A2",
     "isCompleted": false,
@@ -12582,7 +12582,7 @@
   {
     "id": 1259,
     "word": "hike",
-    "meaning": "yürüyüş",
+    "meaning": "doğa yürüyüşü, yürüyüş yapmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -12602,7 +12602,7 @@
   {
     "id": 1261,
     "word": "him",
-    "meaning": "o",
+    "meaning": "onu, ona (erkek)",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -12642,7 +12642,7 @@
   {
     "id": 1265,
     "word": "historic",
-    "meaning": "tarihi",
+    "meaning": "tarihî (önemli)",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -12652,7 +12652,7 @@
   {
     "id": 1266,
     "word": "historical",
-    "meaning": "tarihi",
+    "meaning": "tarihsel, tarihle ilgili",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -12752,7 +12752,7 @@
   {
     "id": 1276,
     "word": "home",
-    "meaning": "ev",
+    "meaning": "ev, yuva, eve",
     "level": "A1",
     "type": "n., adv. A1, adj. A2",
     "isCompleted": false,
@@ -12792,7 +12792,7 @@
   {
     "id": 1280,
     "word": "hope",
-    "meaning": "umut",
+    "meaning": "ummak, umut etmek, umut",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -12822,7 +12822,7 @@
   {
     "id": 1283,
     "word": "horse",
-    "meaning": "atış",
+    "meaning": "at",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -12892,7 +12892,7 @@
   {
     "id": 1290,
     "word": "household",
-    "meaning": "ev",
+    "meaning": "hane, ev halkı",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -12932,7 +12932,7 @@
   {
     "id": 1294,
     "word": "huge",
-    "meaning": "büyük",
+    "meaning": "devasa, çok büyük",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -13022,7 +13022,7 @@
   {
     "id": 1303,
     "word": "hurry",
-    "meaning": "acele etmek",
+    "meaning": "acele, acele etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -13102,7 +13102,7 @@
   {
     "id": 1311,
     "word": "identify",
-    "meaning": "tanımlamak",
+    "meaning": "tanımak, kimliğini belirlemek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -13232,7 +13232,7 @@
   {
     "id": 1324,
     "word": "immediate",
-    "meaning": "acil",
+    "meaning": "acil, anında, doğrudan",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -13262,7 +13262,7 @@
   {
     "id": 1327,
     "word": "impact",
-    "meaning": "darbe",
+    "meaning": "etki, darbe, etkilemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -13292,7 +13292,7 @@
   {
     "id": 1330,
     "word": "import",
-    "meaning": "içe aktarmak",
+    "meaning": "ithalat, ithal etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -13432,7 +13432,7 @@
   {
     "id": 1344,
     "word": "include",
-    "meaning": "katmak",
+    "meaning": "içermek, dahil etmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -13452,7 +13452,7 @@
   {
     "id": 1346,
     "word": "including",
-    "meaning": "içermek",
+    "meaning": "dahil, dahil olmak üzere",
     "level": "A2",
     "type": "prep. A2",
     "isCompleted": false,
@@ -13552,7 +13552,7 @@
   {
     "id": 1356,
     "word": "individual",
-    "meaning": "bireysel",
+    "meaning": "birey, bireysel",
     "level": "A2",
     "type": "n., adj. A2",
     "isCompleted": false,
@@ -13562,7 +13562,7 @@
   {
     "id": 1357,
     "word": "indoor",
-    "meaning": "kapalı",
+    "meaning": "kapalı mekân, iç",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -13612,7 +13612,7 @@
   {
     "id": 1362,
     "word": "influence",
-    "meaning": "etkilemek",
+    "meaning": "etki, etkilemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -13652,7 +13652,7 @@
   {
     "id": 1366,
     "word": "ingredient",
-    "meaning": "bileşen",
+    "meaning": "malzeme (yemek), bileşen",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -13762,7 +13762,7 @@
   {
     "id": 1377,
     "word": "inside",
-    "meaning": "içeri",
+    "meaning": "içinde, içeri, iç kısım",
     "level": "A2",
     "type": "prep., adv., n., adj. A2",
     "isCompleted": false,
@@ -13772,7 +13772,7 @@
   {
     "id": 1378,
     "word": "insight",
-    "meaning": "iç yüzü",
+    "meaning": "içgörü, kavrayış",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -13802,7 +13802,7 @@
   {
     "id": 1381,
     "word": "install",
-    "meaning": "düzenlemek",
+    "meaning": "kurmak, yüklemek, monte etmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -13812,7 +13812,7 @@
   {
     "id": 1382,
     "word": "instance",
-    "meaning": "misal",
+    "meaning": "örnek, vaka, durum",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -13832,7 +13832,7 @@
   {
     "id": 1384,
     "word": "instead of",
-    "meaning": "yerine",
+    "meaning": "-in yerine",
     "level": "A2",
     "type": "prep.  A2",
     "isCompleted": false,
@@ -13902,7 +13902,7 @@
   {
     "id": 1391,
     "word": "intelligence",
-    "meaning": "istihbarat",
+    "meaning": "zekâ, istihbarat",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -13962,7 +13962,7 @@
   {
     "id": 1397,
     "word": "interest",
-    "meaning": "faiz",
+    "meaning": "ilgi, merak, faiz",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -14042,7 +14042,7 @@
   {
     "id": 1405,
     "word": "interview",
-    "meaning": "röportaj",
+    "meaning": "mülakat, röportaj yapmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -14072,7 +14072,7 @@
   {
     "id": 1408,
     "word": "introduction",
-    "meaning": "giriiş",
+    "meaning": "giriş, tanıtım, tanıştırma",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -14102,7 +14102,7 @@
   {
     "id": 1411,
     "word": "invest",
-    "meaning": "yatırım",
+    "meaning": "yatırım yapmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -14172,7 +14172,7 @@
   {
     "id": 1418,
     "word": "involved",
-    "meaning": "dahil olmuş",
+    "meaning": "dahil olan, ilgili",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -14182,7 +14182,7 @@
   {
     "id": 1419,
     "word": "iron",
-    "meaning": "ütü",
+    "meaning": "demir, ütü, ütülemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -14212,7 +14212,7 @@
   {
     "id": 1422,
     "word": "IT",
-    "meaning": "bt",
+    "meaning": "bilişim teknolojileri (BT)",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -14222,7 +14222,7 @@
   {
     "id": 1423,
     "word": "it",
-    "meaning": "bt",
+    "meaning": "o (cansız, hayvan)",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -14342,7 +14342,7 @@
   {
     "id": 1435,
     "word": "joke",
-    "meaning": "şaka",
+    "meaning": "şaka, şaka yapmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -14392,7 +14392,7 @@
   {
     "id": 1440,
     "word": "judge",
-    "meaning": "yargıç",
+    "meaning": "yargıç, yargılamak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -14452,7 +14452,7 @@
   {
     "id": 1446,
     "word": "junior",
-    "meaning": "genç",
+    "meaning": "kıdemsiz, alt kademe, genç",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -14482,7 +14482,7 @@
   {
     "id": 1449,
     "word": "justify",
-    "meaning": "savunmak",
+    "meaning": "haklı çıkarmak, gerekçelendirmek",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -14502,7 +14502,7 @@
   {
     "id": 1451,
     "word": "keep",
-    "meaning": "kale",
+    "meaning": "tutmak, saklamak, sürdürmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -14592,7 +14592,7 @@
   {
     "id": 1460,
     "word": "kind (caring)",
-    "meaning": "tür",
+    "meaning": "nazik, kibar",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -14612,7 +14612,7 @@
   {
     "id": 1462,
     "word": "kiss",
-    "meaning": "öpücük",
+    "meaning": "öpmek, öpücük",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -14692,7 +14692,7 @@
   {
     "id": 1470,
     "word": "label",
-    "meaning": "etiket",
+    "meaning": "etiket, etiketlemek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -14722,7 +14722,7 @@
   {
     "id": 1473,
     "word": "lack",
-    "meaning": "eksiklik",
+    "meaning": "eksiklik, yoksun olmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -14732,7 +14732,7 @@
   {
     "id": 1474,
     "word": "lady",
-    "meaning": "bayan",
+    "meaning": "hanımefendi, kadın",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -14862,7 +14862,7 @@
   {
     "id": 1487,
     "word": "latest",
-    "meaning": "en sonuncu",
+    "meaning": "en son, en güncel",
     "level": "B1",
     "type": "adj. B1, n. B2",
     "isCompleted": false,
@@ -14892,7 +14892,7 @@
   {
     "id": 1490,
     "word": "launch",
-    "meaning": "öğle yemeği",
+    "meaning": "başlatmak, fırlatmak, lansman",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -15072,7 +15072,7 @@
   {
     "id": 1508,
     "word": "lecture",
-    "meaning": "ders",
+    "meaning": "konferans, üniversite dersi",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -15152,7 +15152,7 @@
   {
     "id": 1516,
     "word": "less",
-    "meaning": "az",
+    "meaning": "daha az",
     "level": "A2",
     "type": "det./pron., adv. A2",
     "isCompleted": false,
@@ -15182,7 +15182,7 @@
   {
     "id": 1519,
     "word": "letter",
-    "meaning": "mektup",
+    "meaning": "mektup, harf",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -15282,7 +15282,7 @@
   {
     "id": 1529,
     "word": "light (not heavy)",
-    "meaning": "ışık",
+    "meaning": "hafif",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -15292,7 +15292,7 @@
   {
     "id": 1530,
     "word": "like (similar)",
-    "meaning": "beğenmek",
+    "meaning": "gibi, benzer",
     "level": "A1",
     "type": "prep. A1",
     "isCompleted": false,
@@ -15302,7 +15302,7 @@
   {
     "id": 1531,
     "word": "like (find sb/sth pleasant)",
-    "meaning": "beğenmek",
+    "meaning": "sevmek, hoşlanmak, beğenmek",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -15312,7 +15312,7 @@
   {
     "id": 1532,
     "word": "likely",
-    "meaning": "büyük ihtimalle",
+    "meaning": "olası, muhtemel",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -15342,7 +15342,7 @@
   {
     "id": 1535,
     "word": "line",
-    "meaning": "astar",
+    "meaning": "çizgi, satır, sıra, hat",
     "level": "A1",
     "type": "n. A1, v. B2",
     "isCompleted": false,
@@ -15432,7 +15432,7 @@
   {
     "id": 1544,
     "word": "little",
-    "meaning": "biraz",
+    "meaning": "küçük, az, biraz",
     "level": "A1",
     "type": "adj., det./pron. A1, adv. A2",
     "isCompleted": false,
@@ -15472,7 +15472,7 @@
   {
     "id": 1548,
     "word": "living",
-    "meaning": "yaşamak",
+    "meaning": "yaşayan, geçim",
     "level": "B1",
     "type": "adj., n. B1",
     "isCompleted": false,
@@ -15482,7 +15482,7 @@
   {
     "id": 1549,
     "word": "load",
-    "meaning": "yük",
+    "meaning": "yük, yüklemek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -15492,7 +15492,7 @@
   {
     "id": 1550,
     "word": "loan",
-    "meaning": "borç",
+    "meaning": "kredi, ödünç para",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -15542,7 +15542,7 @@
   {
     "id": 1555,
     "word": "lock",
-    "meaning": "kilit",
+    "meaning": "kilitlemek, kilit",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -15602,7 +15602,7 @@
   {
     "id": 1561,
     "word": "loose",
-    "meaning": "gevşetmek",
+    "meaning": "gevşek, bol",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -15612,7 +15612,7 @@
   {
     "id": 1562,
     "word": "lord",
-    "meaning": "efendim",
+    "meaning": "lord, bey, efendi",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -15662,7 +15662,7 @@
   {
     "id": 1567,
     "word": "lot",
-    "meaning": "pay",
+    "meaning": "çok, birçok",
     "level": "A1",
     "type": "pron., det., adv. A1",
     "isCompleted": false,
@@ -15672,7 +15672,7 @@
   {
     "id": 1568,
     "word": "loud",
-    "meaning": "yüksek sesle",
+    "meaning": "yüksek sesli, gürültülü",
     "level": "A2",
     "type": "adj., adv. A2",
     "isCompleted": false,
@@ -15692,7 +15692,7 @@
   {
     "id": 1570,
     "word": "love",
-    "meaning": "aşk",
+    "meaning": "sevmek, sevgi, aşk",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -15722,7 +15722,7 @@
   {
     "id": 1573,
     "word": "lower",
-    "meaning": "daha düşük",
+    "meaning": "indirmek, düşürmek, azaltmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -15792,7 +15792,7 @@
   {
     "id": 1580,
     "word": "mad",
-    "meaning": "kızgın",
+    "meaning": "deli, çok kızgın",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -15862,7 +15862,7 @@
   {
     "id": 1587,
     "word": "major",
-    "meaning": "ana",
+    "meaning": "büyük, önemli, başlıca",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -15922,7 +15922,7 @@
   {
     "id": 1593,
     "word": "manage",
-    "meaning": "üstesinden gelmek",
+    "meaning": "yönetmek, başarmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -15932,7 +15932,7 @@
   {
     "id": 1594,
     "word": "management",
-    "meaning": "yönetmek",
+    "meaning": "yönetim, idare",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -15992,7 +15992,7 @@
   {
     "id": 1600,
     "word": "mark",
-    "meaning": "işaret",
+    "meaning": "işaretlemek, not, işaret",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -16052,7 +16052,7 @@
   {
     "id": 1606,
     "word": "mass",
-    "meaning": "yığın",
+    "meaning": "kütle, kitle, yığın",
     "level": "B2",
     "type": "n., adj. B2",
     "isCompleted": false,
@@ -16062,7 +16062,7 @@
   {
     "id": 1607,
     "word": "massive",
-    "meaning": "cüsseli",
+    "meaning": "devasa, çok büyük",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -16082,7 +16082,7 @@
   {
     "id": 1609,
     "word": "match (contest/correspond)",
-    "meaning": "kibrit",
+    "meaning": "maç, eşleşmek, uymak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -16092,7 +16092,7 @@
   {
     "id": 1610,
     "word": "matching",
-    "meaning": "eşleştirme",
+    "meaning": "uyumlu, eşleşen",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -16132,7 +16132,7 @@
   {
     "id": 1614,
     "word": "matter",
-    "meaning": "konu",
+    "meaning": "mesele, konu, önemli olmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -16162,7 +16162,7 @@
   {
     "id": 1617,
     "word": "may",
-    "meaning": "mayıs",
+    "meaning": "-ebilir (olasılık, izin)",
     "level": "A2",
     "type": "modal v. A2",
     "isCompleted": false,
@@ -16182,7 +16182,7 @@
   {
     "id": 1619,
     "word": "me",
-    "meaning": "ben",
+    "meaning": "beni, bana",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -16192,7 +16192,7 @@
   {
     "id": 1620,
     "word": "meal",
-    "meaning": "yemek",
+    "meaning": "öğün, yemek",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -16202,7 +16202,7 @@
   {
     "id": 1621,
     "word": "mean",
-    "meaning": "anlam",
+    "meaning": "anlamına gelmek, kastetmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -16242,7 +16242,7 @@
   {
     "id": 1625,
     "word": "measure",
-    "meaning": "ölçüm",
+    "meaning": "ölçmek, önlem",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -16312,7 +16312,7 @@
   {
     "id": 1632,
     "word": "meet",
-    "meaning": "tanışmak",
+    "meaning": "buluşmak, tanışmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -16332,7 +16332,7 @@
   {
     "id": 1634,
     "word": "melt",
-    "meaning": "eritmek",
+    "meaning": "erimek, eritmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -16412,7 +16412,7 @@
   {
     "id": 1642,
     "word": "metal",
-    "meaning": "maden",
+    "meaning": "metal",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -16462,7 +16462,7 @@
   {
     "id": 1647,
     "word": "might",
-    "meaning": "belki",
+    "meaning": "-ebilir (düşük olasılık)",
     "level": "A2",
     "type": "modal v. A2",
     "isCompleted": false,
@@ -16522,7 +16522,7 @@
   {
     "id": 1653,
     "word": "mind",
-    "meaning": "akıl",
+    "meaning": "zihin, akıl, önemsemek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -16532,7 +16532,7 @@
   {
     "id": 1654,
     "word": "mine (belongs to me)",
-    "meaning": "bana ait",
+    "meaning": "benimki",
     "level": "A2",
     "type": "pron. A2",
     "isCompleted": false,
@@ -16542,7 +16542,7 @@
   {
     "id": 1655,
     "word": "mine (hole in the ground)",
-    "meaning": "bana ait",
+    "meaning": "maden ocağı",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -16622,7 +16622,7 @@
   {
     "id": 1663,
     "word": "miss",
-    "meaning": "kayıp",
+    "meaning": "özlemek, kaçırmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -16662,7 +16662,7 @@
   {
     "id": 1667,
     "word": "mix",
-    "meaning": "karışım",
+    "meaning": "karıştırmak, karışım",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -16702,7 +16702,7 @@
   {
     "id": 1671,
     "word": "model",
-    "meaning": "modeli",
+    "meaning": "model, örnek, manken",
     "level": "A1",
     "type": "n. A1, v. B2",
     "isCompleted": false,
@@ -16722,7 +16722,7 @@
   {
     "id": 1673,
     "word": "modify",
-    "meaning": "değiştir",
+    "meaning": "değiştirmek, uyarlamak",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -16762,7 +16762,7 @@
   {
     "id": 1677,
     "word": "monitor",
-    "meaning": "monitör",
+    "meaning": "ekran, izlemek, denetlemek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -16782,7 +16782,7 @@
   {
     "id": 1679,
     "word": "month",
-    "meaning": "ay",
+    "meaning": "ay (takvim)",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -16802,7 +16802,7 @@
   {
     "id": 1681,
     "word": "moon",
-    "meaning": "ay",
+    "meaning": "Ay (gök cismi)",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -16872,7 +16872,7 @@
   {
     "id": 1688,
     "word": "motor",
-    "meaning": "motorlu",
+    "meaning": "motor, motorlu",
     "level": "B2",
     "type": "n., adj. B2",
     "isCompleted": false,
@@ -16892,7 +16892,7 @@
   {
     "id": 1690,
     "word": "mount",
-    "meaning": "montaj",
+    "meaning": "tırmanmak, monte etmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -16932,7 +16932,7 @@
   {
     "id": 1694,
     "word": "move",
-    "meaning": "hareket",
+    "meaning": "hareket etmek, taşınmak",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -16992,7 +16992,7 @@
   {
     "id": 1700,
     "word": "multiply",
-    "meaning": "çarpın",
+    "meaning": "çarpmak, çoğaltmak",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -17012,7 +17012,7 @@
   {
     "id": 1702,
     "word": "murder",
-    "meaning": "cinayet",
+    "meaning": "cinayet, öldürmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -17072,7 +17072,7 @@
   {
     "id": 1708,
     "word": "must",
-    "meaning": "zorunluluk",
+    "meaning": "-meli, -malı (zorunluluk)",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -17242,7 +17242,7 @@
   {
     "id": 1725,
     "word": "neat",
-    "meaning": "temiz",
+    "meaning": "düzenli, derli toplu",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -17282,7 +17282,7 @@
   {
     "id": 1729,
     "word": "need",
-    "meaning": "ihtiyaç",
+    "meaning": "ihtiyaç duymak, ihtiyaç",
     "level": "A1",
     "type": "v. A1, n. A2, modal v. B1",
     "isCompleted": false,
@@ -17332,7 +17332,7 @@
   {
     "id": 1734,
     "word": "neither",
-    "meaning": "ikisi de",
+    "meaning": "hiçbiri, ne o ne öteki",
     "level": "A2",
     "type": "det./pron. A2, adv. B1",
     "isCompleted": false,
@@ -17372,7 +17372,7 @@
   {
     "id": 1738,
     "word": "network",
-    "meaning": "ağ",
+    "meaning": "şebeke, iletişim ağı",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -17612,7 +17612,7 @@
   {
     "id": 1762,
     "word": "northern",
-    "meaning": "kuzey",
+    "meaning": "kuzey, kuzeydeki",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -17662,7 +17662,7 @@
   {
     "id": 1767,
     "word": "notice",
-    "meaning": "bildirim",
+    "meaning": "fark etmek, ilan, duyuru",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -17762,7 +17762,7 @@
   {
     "id": 1777,
     "word": "nut",
-    "meaning": "somun",
+    "meaning": "kuruyemiş, fındık, ceviz",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -17772,7 +17772,7 @@
   {
     "id": 1778,
     "word": "obey",
-    "meaning": "itaat edin",
+    "meaning": "itaat etmek, uymak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -17902,7 +17902,7 @@
   {
     "id": 1791,
     "word": "o’clock",
-    "meaning": "saat",
+    "meaning": "saat (tam saatlerde)",
     "level": "A1",
     "type": "adv. A1",
     "isCompleted": false,
@@ -17922,7 +17922,7 @@
   {
     "id": 1793,
     "word": "odd",
-    "meaning": "tek",
+    "meaning": "tuhaf, garip, tek (sayı)",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -17932,7 +17932,7 @@
   {
     "id": 1794,
     "word": "of",
-    "meaning": "of",
+    "meaning": "-in, -ın (aitlik edatı)",
     "level": "A1",
     "type": "prep. A1",
     "isCompleted": false,
@@ -17942,7 +17942,7 @@
   {
     "id": 1795,
     "word": "off",
-    "meaning": "kapalı",
+    "meaning": "kapalı, uzağa, üstünden",
     "level": "A1",
     "type": "adv., prep. A1",
     "isCompleted": false,
@@ -17982,7 +17982,7 @@
   {
     "id": 1799,
     "word": "offer",
-    "meaning": "teklif",
+    "meaning": "teklif etmek, sunmak, teklif",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -18062,7 +18062,7 @@
   {
     "id": 1807,
     "word": "old",
-    "meaning": "eski",
+    "meaning": "yaşlı, eski",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -18082,7 +18082,7 @@
   {
     "id": 1809,
     "word": "on",
-    "meaning": "tarihinde",
+    "meaning": "üstünde, üzerinde, açık",
     "level": "A1",
     "type": "prep., adv. A1",
     "isCompleted": false,
@@ -18152,7 +18152,7 @@
   {
     "id": 1816,
     "word": "open",
-    "meaning": "açık",
+    "meaning": "açık, açmak",
     "level": "A1",
     "type": "adj., v. A1",
     "isCompleted": false,
@@ -18232,7 +18232,7 @@
   {
     "id": 1824,
     "word": "opposed",
-    "meaning": "karşıt",
+    "meaning": "karşı, muhalif",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -18282,7 +18282,7 @@
   {
     "id": 1829,
     "word": "orange",
-    "meaning": "turuncu",
+    "meaning": "portakal, turuncu",
     "level": "A1",
     "type": "n., adj. A1",
     "isCompleted": false,
@@ -18292,7 +18292,7 @@
   {
     "id": 1830,
     "word": "order",
-    "meaning": "sipariş",
+    "meaning": "sipariş, düzen, emretmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -18312,7 +18312,7 @@
   {
     "id": 1832,
     "word": "organ",
-    "meaning": "org",
+    "meaning": "organ",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -18342,7 +18342,7 @@
   {
     "id": 1835,
     "word": "organized",
-    "meaning": "organize edilmiş",
+    "meaning": "düzenli, planlı",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -18412,7 +18412,7 @@
   {
     "id": 1842,
     "word": "ought",
-    "meaning": "gerekir",
+    "meaning": "-meli, -malı (gereklilik)",
     "level": "B1",
     "type": "modal v. B1",
     "isCompleted": false,
@@ -18432,7 +18432,7 @@
   {
     "id": 1844,
     "word": "ours",
-    "meaning": "bizim",
+    "meaning": "bizimki",
     "level": "B1",
     "type": "pron. B1",
     "isCompleted": false,
@@ -18532,7 +18532,7 @@
   {
     "id": 1854,
     "word": "over",
-    "meaning": "bitti",
+    "meaning": "üzerinde, üstünden, bitmiş",
     "level": "A1",
     "type": "prep., adv. A1",
     "isCompleted": false,
@@ -18552,7 +18552,7 @@
   {
     "id": 1856,
     "word": "owe",
-    "meaning": "borçlu",
+    "meaning": "borçlu olmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -18572,7 +18572,7 @@
   {
     "id": 1858,
     "word": "owner",
-    "meaning": "sahibi",
+    "meaning": "sahip, mal sahibi",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -18592,7 +18592,7 @@
   {
     "id": 1860,
     "word": "pack",
-    "meaning": "paket",
+    "meaning": "paketlemek, bavul toplamak",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -18642,7 +18642,7 @@
   {
     "id": 1865,
     "word": "paint",
-    "meaning": "boya",
+    "meaning": "boyamak, resim yapmak, boya",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -18662,7 +18662,7 @@
   {
     "id": 1867,
     "word": "painting",
-    "meaning": "boyama",
+    "meaning": "tablo, resim",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -18762,7 +18762,7 @@
   {
     "id": 1877,
     "word": "park",
-    "meaning": "park",
+    "meaning": "park, park etmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -18792,7 +18792,7 @@
   {
     "id": 1880,
     "word": "part",
-    "meaning": "bölüm",
+    "meaning": "parça, kısım, bölüm",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -18872,7 +18872,7 @@
   {
     "id": 1888,
     "word": "pass",
-    "meaning": "geçiş",
+    "meaning": "geçmek, uzatmak, geçiş",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -18962,7 +18962,7 @@
   {
     "id": 1897,
     "word": "pay",
-    "meaning": "ödeme",
+    "meaning": "ödemek, maaş, ücret",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -19002,7 +19002,7 @@
   {
     "id": 1901,
     "word": "pen",
-    "meaning": "kalem",
+    "meaning": "tükenmez kalem",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -19012,7 +19012,7 @@
   {
     "id": 1902,
     "word": "pencil",
-    "meaning": "kalem",
+    "meaning": "kurşun kalem",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -19072,7 +19072,7 @@
   {
     "id": 1908,
     "word": "per cent",
-    "meaning": "per cent",
+    "meaning": "yüzde (%)",
     "level": "A2",
     "type": "noun., adj./adv. A2",
     "isCompleted": false,
@@ -19102,7 +19102,7 @@
   {
     "id": 1911,
     "word": "perfectly",
-    "meaning": "mükemmel",
+    "meaning": "mükemmel şekilde, tamamen",
     "level": "B1",
     "type": "adv. B1",
     "isCompleted": false,
@@ -19172,7 +19172,7 @@
   {
     "id": 1918,
     "word": "permit",
-    "meaning": "izin",
+    "meaning": "izin vermek, ruhsat",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -19342,7 +19342,7 @@
   {
     "id": 1935,
     "word": "phrase",
-    "meaning": "cümle",
+    "meaning": "ifade, kelime grubu",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -19382,7 +19382,7 @@
   {
     "id": 1939,
     "word": "pick",
-    "meaning": "seçim",
+    "meaning": "seçmek, toplamak",
     "level": "A2",
     "type": "v. A2, n. B2",
     "isCompleted": false,
@@ -19442,7 +19442,7 @@
   {
     "id": 1945,
     "word": "pin",
-    "meaning": "pin",
+    "meaning": "toplu iğne, tutturmak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -19512,7 +19512,7 @@
   {
     "id": 1952,
     "word": "plan",
-    "meaning": "plan",
+    "meaning": "plan, planlamak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -19572,7 +19572,7 @@
   {
     "id": 1958,
     "word": "plate",
-    "meaning": "plaka",
+    "meaning": "tabak, plaka",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -19592,7 +19592,7 @@
   {
     "id": 1960,
     "word": "play",
-    "meaning": "oyna",
+    "meaning": "oynamak, çalmak, oyun",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -19632,7 +19632,7 @@
   {
     "id": 1964,
     "word": "pleased",
-    "meaning": "memnun oldum",
+    "meaning": "memnun, hoşnut",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -19652,7 +19652,7 @@
   {
     "id": 1966,
     "word": "plenty",
-    "meaning": "bol",
+    "meaning": "bol miktar, çokça",
     "level": "B1",
     "type": "pron. B1",
     "isCompleted": false,
@@ -19662,7 +19662,7 @@
   {
     "id": 1967,
     "word": "plot",
-    "meaning": "konu",
+    "meaning": "olay örgüsü, komplo",
     "level": "B1",
     "type": "n. B1, v. B2",
     "isCompleted": false,
@@ -19722,7 +19722,7 @@
   {
     "id": 1973,
     "word": "poetry",
-    "meaning": "şiir",
+    "meaning": "şiir sanatı",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -19922,7 +19922,7 @@
   {
     "id": 1993,
     "word": "pose",
-    "meaning": "poz",
+    "meaning": "oluşturmak, poz vermek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -19962,7 +19962,7 @@
   {
     "id": 1997,
     "word": "possession",
-    "meaning": "sahip olma",
+    "meaning": "eşya, mülk, sahiplik",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -20002,7 +20002,7 @@
   {
     "id": 2001,
     "word": "post",
-    "meaning": "gönderi",
+    "meaning": "posta, gönderi, postalamak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -20052,7 +20052,7 @@
   {
     "id": 2006,
     "word": "pound",
-    "meaning": "pound",
+    "meaning": "sterlin, libre",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -20062,7 +20062,7 @@
   {
     "id": 2007,
     "word": "pour",
-    "meaning": "dökün",
+    "meaning": "dökmek, doldurmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -20122,7 +20122,7 @@
   {
     "id": 2013,
     "word": "practice",
-    "meaning": "pratik",
+    "meaning": "alıştırma, uygulama, pratik",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -20132,7 +20132,7 @@
   {
     "id": 2014,
     "word": "practise",
-    "meaning": "pratik",
+    "meaning": "pratik yapmak, çalışmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -20142,7 +20142,7 @@
   {
     "id": 2015,
     "word": "praise",
-    "meaning": "övgü",
+    "meaning": "övgü, övmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -20152,7 +20152,7 @@
   {
     "id": 2016,
     "word": "pray",
-    "meaning": "dua et",
+    "meaning": "dua etmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -20192,7 +20192,7 @@
   {
     "id": 2020,
     "word": "prefer",
-    "meaning": "tercih et",
+    "meaning": "tercih etmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -20222,7 +20222,7 @@
   {
     "id": 2023,
     "word": "prepare",
-    "meaning": "hazırlanın",
+    "meaning": "hazırlamak, hazırlanmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -20232,7 +20232,7 @@
   {
     "id": 2024,
     "word": "prepared",
-    "meaning": "hazırlanmış",
+    "meaning": "hazırlıklı, hazır",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -20252,7 +20252,7 @@
   {
     "id": 2026,
     "word": "present",
-    "meaning": "mevcut",
+    "meaning": "mevcut, hediye, sunmak",
     "level": "A1",
     "type": "adj., n. A1, v. A2",
     "isCompleted": false,
@@ -20272,7 +20272,7 @@
   {
     "id": 2028,
     "word": "preserve",
-    "meaning": "koru",
+    "meaning": "korumak, muhafaza etmek",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -20292,7 +20292,7 @@
   {
     "id": 2030,
     "word": "press",
-    "meaning": "basın",
+    "meaning": "basmak, basın",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -20322,7 +20322,7 @@
   {
     "id": 2033,
     "word": "pretty",
-    "meaning": "güzel",
+    "meaning": "sevimli, hoş, oldukça",
     "level": "A1",
     "type": "adj., adv. A1",
     "isCompleted": false,
@@ -20392,7 +20392,7 @@
   {
     "id": 2040,
     "word": "prime",
-    "meaning": "asal",
+    "meaning": "başlıca, en önemli, asal",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -20432,7 +20432,7 @@
   {
     "id": 2044,
     "word": "print",
-    "meaning": "baskı",
+    "meaning": "yazdırmak, basmak, baskı",
     "level": "A2",
     "type": "v. A2, n. B2",
     "isCompleted": false,
@@ -20452,7 +20452,7 @@
   {
     "id": 2046,
     "word": "printing",
-    "meaning": "yazdırma",
+    "meaning": "basım, matbaacılık",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -20672,7 +20672,7 @@
   {
     "id": 2068,
     "word": "progress",
-    "meaning": "ilerleme",
+    "meaning": "ilerleme, ilerlemek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -20712,7 +20712,7 @@
   {
     "id": 2072,
     "word": "pronounce",
-    "meaning": "telaffuz",
+    "meaning": "telaffuz etmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -20742,7 +20742,7 @@
   {
     "id": 2075,
     "word": "properly",
-    "meaning": "düzgün",
+    "meaning": "düzgün şekilde",
     "level": "B1",
     "type": "adv. B1",
     "isCompleted": false,
@@ -20812,7 +20812,7 @@
   {
     "id": 2082,
     "word": "protest",
-    "meaning": "protesto",
+    "meaning": "protesto, protesto etmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -20912,7 +20912,7 @@
   {
     "id": 2092,
     "word": "pull",
-    "meaning": "çekme",
+    "meaning": "çekmek",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -20942,7 +20942,7 @@
   {
     "id": 2095,
     "word": "pupil",
-    "meaning": "öğrenci",
+    "meaning": "öğrenci (okul), göz bebeği",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -20952,7 +20952,7 @@
   {
     "id": 2096,
     "word": "purchase",
-    "meaning": "satın alma",
+    "meaning": "satın almak, alım",
     "level": "C1",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -21002,7 +21002,7 @@
   {
     "id": 2101,
     "word": "push",
-    "meaning": "itin",
+    "meaning": "itmek, basmak",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -21102,7 +21102,7 @@
   {
     "id": 2111,
     "word": "queue",
-    "meaning": "sıra",
+    "meaning": "kuyruk, sıraya girmek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -21152,7 +21152,7 @@
   {
     "id": 2116,
     "word": "quit",
-    "meaning": "bırak",
+    "meaning": "bırakmak, ayrılmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -21182,7 +21182,7 @@
   {
     "id": 2119,
     "word": "quote",
-    "meaning": "alıntı",
+    "meaning": "alıntı yapmak, alıntı",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -21192,7 +21192,7 @@
   {
     "id": 2120,
     "word": "race (competition)",
-    "meaning": "yarış",
+    "meaning": "yarış, yarışmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -21202,7 +21202,7 @@
   {
     "id": 2121,
     "word": "race (of people)",
-    "meaning": "yarış",
+    "meaning": "ırk, soy",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -21212,7 +21212,7 @@
   {
     "id": 2122,
     "word": "racing",
-    "meaning": "yarış",
+    "meaning": "yarış sporu",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -21242,7 +21242,7 @@
   {
     "id": 2125,
     "word": "rain",
-    "meaning": "yağmur",
+    "meaning": "yağmur, yağmur yağmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -21362,7 +21362,7 @@
   {
     "id": 2137,
     "word": "react",
-    "meaning": "tepki",
+    "meaning": "tepki vermek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -21382,7 +21382,7 @@
   {
     "id": 2139,
     "word": "read",
-    "meaning": "oku",
+    "meaning": "okumak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -21492,7 +21492,7 @@
   {
     "id": 2150,
     "word": "recall",
-    "meaning": "hatırlama",
+    "meaning": "hatırlamak, geri çağırmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -21502,7 +21502,7 @@
   {
     "id": 2151,
     "word": "receipt",
-    "meaning": "makbuz",
+    "meaning": "fiş, makbuz",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -21522,7 +21522,7 @@
   {
     "id": 2153,
     "word": "recent",
-    "meaning": "son zamanlarda",
+    "meaning": "son, yakın zamanlı",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -21552,7 +21552,7 @@
   {
     "id": 2156,
     "word": "recipe",
-    "meaning": "tarif",
+    "meaning": "yemek tarifi",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -21572,7 +21572,7 @@
   {
     "id": 2158,
     "word": "recommend",
-    "meaning": "tavsiye",
+    "meaning": "tavsiye etmek, önermek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -21592,7 +21592,7 @@
   {
     "id": 2160,
     "word": "record",
-    "meaning": "kayıt",
+    "meaning": "kayıt, rekor, kaydetmek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -21602,7 +21602,7 @@
   {
     "id": 2161,
     "word": "recording",
-    "meaning": "kayıt",
+    "meaning": "ses kaydı, kayıt",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -21622,7 +21622,7 @@
   {
     "id": 2163,
     "word": "recycle",
-    "meaning": "geri dönüşüm",
+    "meaning": "geri dönüştürmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -21642,7 +21642,7 @@
   {
     "id": 2165,
     "word": "reduce",
-    "meaning": "azalt",
+    "meaning": "azaltmak, düşürmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -21662,7 +21662,7 @@
   {
     "id": 2167,
     "word": "refer",
-    "meaning": "bakın",
+    "meaning": "değinmek, yönlendirmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -21702,7 +21702,7 @@
   {
     "id": 2171,
     "word": "regard",
-    "meaning": "saygı",
+    "meaning": "olarak görmek, saygı",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -21732,7 +21732,7 @@
   {
     "id": 2174,
     "word": "register",
-    "meaning": "kayıt olun",
+    "meaning": "kayıt olmak, sicil",
     "level": "C1",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -21742,7 +21742,7 @@
   {
     "id": 2175,
     "word": "regret",
-    "meaning": "pişmanlık",
+    "meaning": "pişman olmak, pişmanlık",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -21782,7 +21782,7 @@
   {
     "id": 2179,
     "word": "reject",
-    "meaning": "reddet",
+    "meaning": "reddetmek, geri çevirmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -21852,7 +21852,7 @@
   {
     "id": 2186,
     "word": "relax",
-    "meaning": "rahatla",
+    "meaning": "rahatlamak, dinlenmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -21882,7 +21882,7 @@
   {
     "id": 2189,
     "word": "release",
-    "meaning": "yayın",
+    "meaning": "serbest bırakmak, yayınlamak",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -21952,7 +21952,7 @@
   {
     "id": 2196,
     "word": "remain",
-    "meaning": "kal",
+    "meaning": "kalmak, sürdürmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -21972,7 +21972,7 @@
   {
     "id": 2198,
     "word": "remember",
-    "meaning": "hatırla",
+    "meaning": "hatırlamak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -21992,7 +21992,7 @@
   {
     "id": 2200,
     "word": "remote",
-    "meaning": "uzaktan",
+    "meaning": "uzak, ücra, uzaktan",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -22002,7 +22002,7 @@
   {
     "id": 2201,
     "word": "remove",
-    "meaning": "kaldır",
+    "meaning": "kaldırmak, çıkarmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -22022,7 +22022,7 @@
   {
     "id": 2203,
     "word": "rent",
-    "meaning": "kira",
+    "meaning": "kira, kiralamak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -22032,7 +22032,7 @@
   {
     "id": 2204,
     "word": "repair",
-    "meaning": "onarım",
+    "meaning": "tamir etmek, onarım",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -22042,7 +22042,7 @@
   {
     "id": 2205,
     "word": "repeat",
-    "meaning": "tekrarla",
+    "meaning": "tekrarlamak",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -22052,7 +22052,7 @@
   {
     "id": 2206,
     "word": "repeated",
-    "meaning": "tekrarlandı",
+    "meaning": "tekrarlanan, yinelenen",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -22062,7 +22062,7 @@
   {
     "id": 2207,
     "word": "replace",
-    "meaning": "değiştirin",
+    "meaning": "yerini almak, değiştirmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -22072,7 +22072,7 @@
   {
     "id": 2208,
     "word": "reply",
-    "meaning": "cevap",
+    "meaning": "yanıtlamak, yanıt",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -22142,7 +22142,7 @@
   {
     "id": 2215,
     "word": "require",
-    "meaning": "gerektirir",
+    "meaning": "gerektirmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -22162,7 +22162,7 @@
   {
     "id": 2217,
     "word": "rescue",
-    "meaning": "kurtarma",
+    "meaning": "kurtarmak, kurtarma",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -22172,7 +22172,7 @@
   {
     "id": 2218,
     "word": "research",
-    "meaning": "araştırma",
+    "meaning": "araştırma, araştırmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -22202,7 +22202,7 @@
   {
     "id": 2221,
     "word": "reserve",
-    "meaning": "rezerv",
+    "meaning": "ayırtmak, rezerv",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -22212,7 +22212,7 @@
   {
     "id": 2222,
     "word": "resident",
-    "meaning": "yerleşik",
+    "meaning": "oturan kişi, sakin, yerleşik",
     "level": "C1",
     "type": "n., adj. B2",
     "isCompleted": false,
@@ -22262,7 +22262,7 @@
   {
     "id": 2227,
     "word": "respect",
-    "meaning": "saygı",
+    "meaning": "saygı, saygı duymak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -22272,7 +22272,7 @@
   {
     "id": 2228,
     "word": "respond",
-    "meaning": "yanıt ver",
+    "meaning": "yanıt vermek, karşılık vermek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -22312,7 +22312,7 @@
   {
     "id": 2232,
     "word": "rest (remaining part)",
-    "meaning": "dinlenme",
+    "meaning": "geri kalan, artan kısım",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -22322,7 +22322,7 @@
   {
     "id": 2233,
     "word": "rest (sleep/relax)",
-    "meaning": "dinlenme",
+    "meaning": "dinlenmek, dinlenme",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -22382,7 +22382,7 @@
   {
     "id": 2239,
     "word": "return",
-    "meaning": "dönüş",
+    "meaning": "geri dönmek, iade etmek",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -22402,7 +22402,7 @@
   {
     "id": 2241,
     "word": "review",
-    "meaning": "inceleme",
+    "meaning": "inceleme, değerlendirmek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -22412,7 +22412,7 @@
   {
     "id": 2242,
     "word": "revise",
-    "meaning": "gözden geçir",
+    "meaning": "gözden geçirmek, tekrar etmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -22482,7 +22482,7 @@
   {
     "id": 2249,
     "word": "ride",
-    "meaning": "sürüş",
+    "meaning": "binmek, sürmek, sürüş",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -22492,7 +22492,7 @@
   {
     "id": 2250,
     "word": "right",
-    "meaning": "sağ",
+    "meaning": "doğru, sağ, hak",
     "level": "A1",
     "type": "adj., adv., n. A1",
     "isCompleted": false,
@@ -22522,7 +22522,7 @@
   {
     "id": 2253,
     "word": "rise",
-    "meaning": "yükseliş",
+    "meaning": "yükselmek, doğmak, artış",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -22582,7 +22582,7 @@
   {
     "id": 2259,
     "word": "rock (music)",
-    "meaning": "kaya",
+    "meaning": "rock müziği",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -22602,7 +22602,7 @@
   {
     "id": 2261,
     "word": "roll",
-    "meaning": "rulo",
+    "meaning": "yuvarlamak, sarmak, rulo",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -22662,7 +22662,7 @@
   {
     "id": 2267,
     "word": "rough",
-    "meaning": "kaba",
+    "meaning": "pürüzlü, engebeli, kaba",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -22672,7 +22672,7 @@
   {
     "id": 2268,
     "word": "round",
-    "meaning": "tur",
+    "meaning": "yuvarlak, etrafında, tur",
     "level": "A2",
     "type": "adj., adv., prep. A2, n. B2",
     "isCompleted": false,
@@ -22782,7 +22782,7 @@
   {
     "id": 2279,
     "word": "run",
-    "meaning": "koş",
+    "meaning": "koşmak, işletmek",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -22822,7 +22822,7 @@
   {
     "id": 2283,
     "word": "rush",
-    "meaning": "acele",
+    "meaning": "acele etmek, telaş",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -22852,7 +22852,7 @@
   {
     "id": 2286,
     "word": "safe",
-    "meaning": "kasa",
+    "meaning": "güvenli, emniyetli",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -22872,7 +22872,7 @@
   {
     "id": 2288,
     "word": "sail",
-    "meaning": "yelken",
+    "meaning": "denize açılmak, yelken",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -22992,7 +22992,7 @@
   {
     "id": 2300,
     "word": "satisfied",
-    "meaning": "memnun kaldım",
+    "meaning": "memnun, tatmin olmuş",
     "level": "C1",
     "type": "adj. B2",
     "isCompleted": false,
@@ -23032,7 +23032,7 @@
   {
     "id": 2304,
     "word": "save",
-    "meaning": "kaydet",
+    "meaning": "kurtarmak, biriktirmek, kaydetmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -23042,7 +23042,7 @@
   {
     "id": 2305,
     "word": "saving",
-    "meaning": "kaydetme",
+    "meaning": "birikim, tasarruf",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -23072,7 +23072,7 @@
   {
     "id": 2308,
     "word": "scan",
-    "meaning": "tarama",
+    "meaning": "taramak, göz gezdirmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -23082,7 +23082,7 @@
   {
     "id": 2309,
     "word": "scared",
-    "meaning": "korktum",
+    "meaning": "korkmuş",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -23162,7 +23162,7 @@
   {
     "id": 2317,
     "word": "scientist",
-    "meaning": "bilim adamı",
+    "meaning": "bilim insanı",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -23172,7 +23172,7 @@
   {
     "id": 2318,
     "word": "score",
-    "meaning": "skor",
+    "meaning": "puan almak, gol atmak, skor",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -23182,7 +23182,7 @@
   {
     "id": 2319,
     "word": "scream",
-    "meaning": "çığlık",
+    "meaning": "çığlık atmak, çığlık",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -23222,7 +23222,7 @@
   {
     "id": 2323,
     "word": "search",
-    "meaning": "arama",
+    "meaning": "aramak, araştırma",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -23232,7 +23232,7 @@
   {
     "id": 2324,
     "word": "season",
-    "meaning": "sezon",
+    "meaning": "mevsim, sezon",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -23292,7 +23292,7 @@
   {
     "id": 2330,
     "word": "secret",
-    "meaning": "sır",
+    "meaning": "gizli, sır",
     "level": "A2",
     "type": "adj., n. A2",
     "isCompleted": false,
@@ -23332,7 +23332,7 @@
   {
     "id": 2334,
     "word": "secure",
-    "meaning": "güvenli",
+    "meaning": "güvenceye almak, güvenli",
     "level": "B2",
     "type": "v., adj. B2",
     "isCompleted": false,
@@ -23352,7 +23352,7 @@
   {
     "id": 2336,
     "word": "see",
-    "meaning": "bkz.",
+    "meaning": "görmek, anlamak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -23382,7 +23382,7 @@
   {
     "id": 2339,
     "word": "seem",
-    "meaning": "görünüyor",
+    "meaning": "görünmek, gibi gelmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -23392,7 +23392,7 @@
   {
     "id": 2340,
     "word": "select",
-    "meaning": "seç",
+    "meaning": "seçmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -23432,7 +23432,7 @@
   {
     "id": 2344,
     "word": "send",
-    "meaning": "gönder",
+    "meaning": "göndermek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -23562,7 +23562,7 @@
   {
     "id": 2357,
     "word": "serve",
-    "meaning": "servis",
+    "meaning": "hizmet etmek, servis yapmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -23592,7 +23592,7 @@
   {
     "id": 2360,
     "word": "set (put)",
-    "meaning": "set",
+    "meaning": "koymak, kurmak, ayarlamak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -23602,7 +23602,7 @@
   {
     "id": 2361,
     "word": "set (group)",
-    "meaning": "set",
+    "meaning": "takım, set, dizi",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -23682,7 +23682,7 @@
   {
     "id": 2369,
     "word": "sex",
-    "meaning": "seks",
+    "meaning": "cinsiyet, cinsellik",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -23702,7 +23702,7 @@
   {
     "id": 2371,
     "word": "shade",
-    "meaning": "gölge",
+    "meaning": "gölgelik, renk tonu",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -23732,7 +23732,7 @@
   {
     "id": 2374,
     "word": "shall",
-    "meaning": "olacaktır",
+    "meaning": "-ecek, -alım mı (öneri)",
     "level": "A2",
     "type": "modal v. A2",
     "isCompleted": false,
@@ -23772,7 +23772,7 @@
   {
     "id": 2378,
     "word": "share",
-    "meaning": "paylaş",
+    "meaning": "paylaşmak, pay",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -23812,7 +23812,7 @@
   {
     "id": 2382,
     "word": "sheet",
-    "meaning": "sayfa",
+    "meaning": "çarşaf, kâğıt yaprağı",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -23842,7 +23842,7 @@
   {
     "id": 2385,
     "word": "shelter",
-    "meaning": "barınak",
+    "meaning": "barınak, sığınmak",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -23862,7 +23862,7 @@
   {
     "id": 2387,
     "word": "shine",
-    "meaning": "parlaklık",
+    "meaning": "parlamak, ışıldamak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -23912,7 +23912,7 @@
   {
     "id": 2392,
     "word": "shocked",
-    "meaning": "şok",
+    "meaning": "şoke olmuş, şaşkın",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -23932,7 +23932,7 @@
   {
     "id": 2394,
     "word": "shoot",
-    "meaning": "ateş et",
+    "meaning": "ateş etmek, çekim yapmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -23952,7 +23952,7 @@
   {
     "id": 2396,
     "word": "shop",
-    "meaning": "mağaza",
+    "meaning": "mağaza, alışveriş yapmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -23992,7 +23992,7 @@
   {
     "id": 2400,
     "word": "should",
-    "meaning": "gerekir",
+    "meaning": "-meli, -malı (tavsiye)",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -24012,7 +24012,7 @@
   {
     "id": 2402,
     "word": "shout",
-    "meaning": "bağır",
+    "meaning": "bağırmak, haykırış",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -24022,7 +24022,7 @@
   {
     "id": 2403,
     "word": "show",
-    "meaning": "göster",
+    "meaning": "göstermek, gösteri",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -24042,7 +24042,7 @@
   {
     "id": 2405,
     "word": "shut",
-    "meaning": "kapat",
+    "meaning": "kapatmak, kapalı",
     "level": "A2",
     "type": "v., adj. A2",
     "isCompleted": false,
@@ -24232,7 +24232,7 @@
   {
     "id": 2424,
     "word": "since",
-    "meaning": "beri",
+    "meaning": "-den beri, çünkü",
     "level": "A2",
     "type": "prep., conj. A2, adv. B1",
     "isCompleted": false,
@@ -24252,7 +24252,7 @@
   {
     "id": 2426,
     "word": "sing",
-    "meaning": "şarkı söyle",
+    "meaning": "şarkı söylemek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -24272,7 +24272,7 @@
   {
     "id": 2428,
     "word": "singing",
-    "meaning": "şarkı söylemek",
+    "meaning": "şarkı söyleme",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -24282,7 +24282,7 @@
   {
     "id": 2429,
     "word": "single",
-    "meaning": "tek",
+    "meaning": "tek, bekâr",
     "level": "A2",
     "type": "adj., n. A2",
     "isCompleted": false,
@@ -24292,7 +24292,7 @@
   {
     "id": 2430,
     "word": "sink",
-    "meaning": "lavabo",
+    "meaning": "batmak, çökmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -24322,7 +24322,7 @@
   {
     "id": 2433,
     "word": "sit",
-    "meaning": "otur",
+    "meaning": "oturmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -24392,9 +24392,9 @@
   {
     "id": 2440,
     "word": "ski",
-    "meaning": "kayak",
+    "meaning": "kayak yapmak, kayak",
     "level": "A2",
-    "type": "v., n. adj. A2",
+    "type": "v., n., adj. A2",
     "isCompleted": false,
     "score": 0,
     "stage": 44
@@ -24402,7 +24402,7 @@
   {
     "id": 2441,
     "word": "skiing",
-    "meaning": "kayak yapmak",
+    "meaning": "kayak sporu",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -24452,7 +24452,7 @@
   {
     "id": 2446,
     "word": "sleep",
-    "meaning": "uyku",
+    "meaning": "uyumak, uyku",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -24472,7 +24472,7 @@
   {
     "id": 2448,
     "word": "slide",
-    "meaning": "slayt",
+    "meaning": "kaymak, kaydırak, slayt",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -24502,7 +24502,7 @@
   {
     "id": 2451,
     "word": "slip",
-    "meaning": "kayma",
+    "meaning": "ayağı kaymak, sıvışmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -24572,7 +24572,7 @@
   {
     "id": 2458,
     "word": "smell",
-    "meaning": "koku",
+    "meaning": "kokmak, koklamak, koku",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -24582,7 +24582,7 @@
   {
     "id": 2459,
     "word": "smile",
-    "meaning": "gülümseme",
+    "meaning": "gülümsemek, gülümseme",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -24592,7 +24592,7 @@
   {
     "id": 2460,
     "word": "smoke",
-    "meaning": "duman",
+    "meaning": "duman, sigara içmek",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -24602,7 +24602,7 @@
   {
     "id": 2461,
     "word": "smoking",
-    "meaning": "sigara içmek",
+    "meaning": "sigara içme",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -24632,7 +24632,7 @@
   {
     "id": 2464,
     "word": "snow",
-    "meaning": "kar",
+    "meaning": "kar, kar yağmak",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -24642,7 +24642,7 @@
   {
     "id": 2465,
     "word": "so",
-    "meaning": "yani",
+    "meaning": "bu yüzden, çok, öyle",
     "level": "A1",
     "type": "adv., conj. A1",
     "isCompleted": false,
@@ -24732,7 +24732,7 @@
   {
     "id": 2474,
     "word": "solar",
-    "meaning": "güneş",
+    "meaning": "güneş enerjili, güneşsel",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -24772,7 +24772,7 @@
   {
     "id": 2478,
     "word": "solve",
-    "meaning": "çöz",
+    "meaning": "çözmek",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -24882,7 +24882,7 @@
   {
     "id": 2489,
     "word": "sorry",
-    "meaning": "üzgünüm",
+    "meaning": "üzgün, özür dilerim",
     "level": "A1",
     "type": "adj., exclam. A1",
     "isCompleted": false,
@@ -24892,7 +24892,7 @@
   {
     "id": 2490,
     "word": "sort",
-    "meaning": "sıralama",
+    "meaning": "tür, çeşit, sınıflandırmak",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -24952,7 +24952,7 @@
   {
     "id": 2496,
     "word": "southern",
-    "meaning": "güney",
+    "meaning": "güney, güneydeki",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -24962,7 +24962,7 @@
   {
     "id": 2497,
     "word": "space",
-    "meaning": "uzay",
+    "meaning": "boşluk, alan, uzay",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -24972,7 +24972,7 @@
   {
     "id": 2498,
     "word": "speak",
-    "meaning": "konuş",
+    "meaning": "konuşmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -25062,7 +25062,7 @@
   {
     "id": 2507,
     "word": "spell",
-    "meaning": "büyü",
+    "meaning": "hecelemek, harf harf kodlamak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -25142,7 +25142,7 @@
   {
     "id": 2515,
     "word": "split",
-    "meaning": "bölünmüş",
+    "meaning": "bölmek, ayırmak, bölünme",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -25162,7 +25162,7 @@
   {
     "id": 2517,
     "word": "sponsor",
-    "meaning": "sponsor",
+    "meaning": "desteklemek, sponsor olmak",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -25202,7 +25202,7 @@
   {
     "id": 2521,
     "word": "spread",
-    "meaning": "yayılma",
+    "meaning": "yayılmak, yaymak",
     "level": "B1",
     "type": "v. B1, n. B2",
     "isCompleted": false,
@@ -25212,7 +25212,7 @@
   {
     "id": 2522,
     "word": "spring",
-    "meaning": "bahar",
+    "meaning": "ilkbahar, yay, sıçramak",
     "level": "A1",
     "type": "n. A1, v. B1",
     "isCompleted": false,
@@ -25282,7 +25282,7 @@
   {
     "id": 2529,
     "word": "stamp",
-    "meaning": "damga",
+    "meaning": "posta pulu, damga",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -25292,7 +25292,7 @@
   {
     "id": 2530,
     "word": "stand",
-    "meaning": "durmak",
+    "meaning": "ayakta durmak, katlanmak",
     "level": "A1",
     "type": "v. A1, n. B2",
     "isCompleted": false,
@@ -25322,7 +25322,7 @@
   {
     "id": 2533,
     "word": "stare",
-    "meaning": "bakış",
+    "meaning": "dik dik bakmak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -25332,7 +25332,7 @@
   {
     "id": 2534,
     "word": "start",
-    "meaning": "başlangıç",
+    "meaning": "başlamak, başlatmak",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -25342,7 +25342,7 @@
   {
     "id": 2535,
     "word": "state",
-    "meaning": "eyalet",
+    "meaning": "durum, devlet, eyalet",
     "level": "A2",
     "type": "n. A2, adj., v. B1",
     "isCompleted": false,
@@ -25402,7 +25402,7 @@
   {
     "id": 2541,
     "word": "stay",
-    "meaning": "kal",
+    "meaning": "kalmak, konaklamak",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -25462,7 +25462,7 @@
   {
     "id": 2547,
     "word": "stick (push into/attach)",
-    "meaning": "sopa",
+    "meaning": "yapıştırmak, saplamak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -25492,7 +25492,7 @@
   {
     "id": 2550,
     "word": "still",
-    "meaning": "hala",
+    "meaning": "hâlâ, hareketsiz",
     "level": "A1",
     "type": "adv. A1, adj. B1",
     "isCompleted": false,
@@ -25532,7 +25532,7 @@
   {
     "id": 2554,
     "word": "stop",
-    "meaning": "dur",
+    "meaning": "durmak, durdurmak, durak",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -25612,7 +25612,7 @@
   {
     "id": 2562,
     "word": "stream",
-    "meaning": "akış",
+    "meaning": "dere, akarsu, yayın akışı",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -25652,7 +25652,7 @@
   {
     "id": 2566,
     "word": "stretch",
-    "meaning": "esneme",
+    "meaning": "esnemek, uzatmak, gerinmek",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -25672,7 +25672,7 @@
   {
     "id": 2568,
     "word": "strike",
-    "meaning": "grev",
+    "meaning": "vurmak, grev yapmak, grev",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -25682,7 +25682,7 @@
   {
     "id": 2569,
     "word": "string",
-    "meaning": "dize",
+    "meaning": "ip, tel, dizi",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -25722,7 +25722,7 @@
   {
     "id": 2573,
     "word": "struggle",
-    "meaning": "mücadele",
+    "meaning": "çabalamak, mücadele etmek",
     "level": "C1",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -25752,7 +25752,7 @@
   {
     "id": 2576,
     "word": "study",
-    "meaning": "çalışma",
+    "meaning": "ders çalışmak, incelemek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -25792,7 +25792,7 @@
   {
     "id": 2580,
     "word": "subject",
-    "meaning": "konu",
+    "meaning": "ders, konu, özne",
     "level": "A1",
     "type": "n. A1, adj. B2",
     "isCompleted": false,
@@ -25802,7 +25802,7 @@
   {
     "id": 2581,
     "word": "submit",
-    "meaning": "gönder",
+    "meaning": "sunmak, teslim etmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -25822,7 +25822,7 @@
   {
     "id": 2583,
     "word": "succeed",
-    "meaning": "başarılı",
+    "meaning": "başarmak, başarılı olmak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -25962,7 +25962,7 @@
   {
     "id": 2597,
     "word": "summarize",
-    "meaning": "özetleyin",
+    "meaning": "özetlemek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -26032,7 +26032,7 @@
   {
     "id": 2604,
     "word": "supply",
-    "meaning": "tedarik",
+    "meaning": "tedarik etmek, kaynak",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -26042,7 +26042,7 @@
   {
     "id": 2605,
     "word": "support",
-    "meaning": "destek",
+    "meaning": "desteklemek, destek",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -26062,7 +26062,7 @@
   {
     "id": 2607,
     "word": "suppose",
-    "meaning": "varsayalım",
+    "meaning": "sanmak, varsaymak",
     "level": "A2",
     "type": "v. A2",
     "isCompleted": false,
@@ -26072,7 +26072,7 @@
   {
     "id": 2608,
     "word": "sure",
-    "meaning": "elbette",
+    "meaning": "emin, elbette",
     "level": "A1",
     "type": "adj. A1, adv. A2",
     "isCompleted": false,
@@ -26112,7 +26112,7 @@
   {
     "id": 2612,
     "word": "surprise",
-    "meaning": "sürpriz",
+    "meaning": "sürpriz, şaşırtmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -26122,7 +26122,7 @@
   {
     "id": 2613,
     "word": "surprised",
-    "meaning": "şaşırdım",
+    "meaning": "şaşırmış, şaşkın",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -26182,7 +26182,7 @@
   {
     "id": 2619,
     "word": "suspect",
-    "meaning": "şüpheli",
+    "meaning": "şüphelenmek, şüpheli",
     "level": "B2",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -26192,7 +26192,7 @@
   {
     "id": 2620,
     "word": "swear",
-    "meaning": "yemin ederim",
+    "meaning": "yemin etmek, küfretmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -26212,7 +26212,7 @@
   {
     "id": 2622,
     "word": "sweep",
-    "meaning": "süpürme",
+    "meaning": "süpürmek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -26252,7 +26252,7 @@
   {
     "id": 2626,
     "word": "switch",
-    "meaning": "anahtar",
+    "meaning": "değiştirmek, düğme, şalter",
     "level": "B1",
     "type": "v. B1, n. B2",
     "isCompleted": false,
@@ -26272,7 +26272,7 @@
   {
     "id": 2628,
     "word": "sympathy",
-    "meaning": "sempati",
+    "meaning": "anlayış, merhamet, taziye",
     "level": "C1",
     "type": "n. B2",
     "isCompleted": false,
@@ -26302,7 +26302,7 @@
   {
     "id": 2631,
     "word": "table",
-    "meaning": "tablo",
+    "meaning": "masa, tablo",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -26332,7 +26332,7 @@
   {
     "id": 2634,
     "word": "take",
-    "meaning": "al",
+    "meaning": "almak, götürmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -26372,7 +26372,7 @@
   {
     "id": 2638,
     "word": "talk",
-    "meaning": "konuşma",
+    "meaning": "konuşmak, sohbet",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -26382,7 +26382,7 @@
   {
     "id": 2639,
     "word": "tall",
-    "meaning": "uzun",
+    "meaning": "uzun boylu, yüksek",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -26422,7 +26422,7 @@
   {
     "id": 2643,
     "word": "taste",
-    "meaning": "tat",
+    "meaning": "tat, tatmak",
     "level": "A2",
     "type": "n., v. A2",
     "isCompleted": false,
@@ -26502,9 +26502,9 @@
   {
     "id": 2651,
     "word": "tear",
-    "meaning": "gözyaşı",
+    "meaning": "gözyaşı, yırtmak",
     "level": "B2",
-    "type": "v., n. B2",
+    "type": "n., v. B2",
     "isCompleted": false,
     "score": 0,
     "stage": 23
@@ -26514,7 +26514,7 @@
     "word": "tear (verb)",
     "meaning": "yırtmak, koparmak",
     "level": "B2",
-    "type": "n. B2",
+    "type": "v. B2",
     "isCompleted": false,
     "score": 0,
     "stage": 23
@@ -26532,7 +26532,7 @@
   {
     "id": 2654,
     "word": "technique",
-    "meaning": "teknik",
+    "meaning": "yöntem, teknik",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -26592,7 +26592,7 @@
   {
     "id": 2660,
     "word": "tell",
-    "meaning": "söyle",
+    "meaning": "söylemek, anlatmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -26632,7 +26632,7 @@
   {
     "id": 2664,
     "word": "tend",
-    "meaning": "eğilim",
+    "meaning": "eğiliminde olmak",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -26682,7 +26682,7 @@
   {
     "id": 2669,
     "word": "test",
-    "meaning": "deneme",
+    "meaning": "test, sınav, test etmek",
     "level": "A1",
     "type": "n., v. A1",
     "isCompleted": false,
@@ -26702,7 +26702,7 @@
   {
     "id": 2671,
     "word": "than",
-    "meaning": "daha",
+    "meaning": "-den, -dan (karşılaştırma)",
     "level": "A1",
     "type": "conj. A1",
     "isCompleted": false,
@@ -26712,7 +26712,7 @@
   {
     "id": 2672,
     "word": "thank",
-    "meaning": "teşekkür ederim",
+    "meaning": "teşekkür etmek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -26782,7 +26782,7 @@
   {
     "id": 2679,
     "word": "them",
-    "meaning": "onlar",
+    "meaning": "onları, onlara",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -26912,7 +26912,7 @@
   {
     "id": 2692,
     "word": "think",
-    "meaning": "düşün",
+    "meaning": "düşünmek, sanmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -26942,7 +26942,7 @@
   {
     "id": 2695,
     "word": "thirsty",
-    "meaning": "susuz",
+    "meaning": "susamış",
     "level": "A1",
     "type": "adj. A1",
     "isCompleted": false,
@@ -27112,7 +27112,7 @@
   {
     "id": 2712,
     "word": "tidy",
-    "meaning": "düzenli",
+    "meaning": "düzenli, toplamak",
     "level": "A2",
     "type": "adj., v. A2",
     "isCompleted": false,
@@ -27122,7 +27122,7 @@
   {
     "id": 2713,
     "word": "tie",
-    "meaning": "kravat",
+    "meaning": "bağlamak, kravat",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -27212,7 +27212,7 @@
   {
     "id": 2722,
     "word": "to",
-    "meaning": "ila",
+    "meaning": "-e, -a, -mek için",
     "level": "A1",
     "type": "prep., infinitive marker A1",
     "isCompleted": false,
@@ -27292,7 +27292,7 @@
   {
     "id": 2730,
     "word": "tongue",
-    "meaning": "dil",
+    "meaning": "dil (organ)",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -27312,7 +27312,7 @@
   {
     "id": 2732,
     "word": "too",
-    "meaning": "da",
+    "meaning": "çok (aşırı), de, ayrıca",
     "level": "A1",
     "type": "adv. A1",
     "isCompleted": false,
@@ -27382,7 +27382,7 @@
   {
     "id": 2739,
     "word": "touch",
-    "meaning": "dokunma",
+    "meaning": "dokunmak, temas",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -27432,7 +27432,7 @@
   {
     "id": 2744,
     "word": "towards",
-    "meaning": "doğru",
+    "meaning": "-e doğru, yönünde",
     "level": "A2",
     "type": "prep. A2",
     "isCompleted": false,
@@ -27482,7 +27482,7 @@
   {
     "id": 2749,
     "word": "track",
-    "meaning": "parça",
+    "meaning": "iz, pist, parça",
     "level": "A2",
     "type": "n. A2, v. B2",
     "isCompleted": false,
@@ -27532,7 +27532,7 @@
   {
     "id": 2754,
     "word": "train",
-    "meaning": "tren",
+    "meaning": "tren, eğitmek",
     "level": "A1",
     "type": "n. A1, v. A2",
     "isCompleted": false,
@@ -27562,7 +27562,7 @@
   {
     "id": 2757,
     "word": "transfer",
-    "meaning": "aktarma",
+    "meaning": "aktarmak, transfer",
     "level": "C1",
     "type": "v., n. B2",
     "isCompleted": false,
@@ -27572,7 +27572,7 @@
   {
     "id": 2758,
     "word": "transform",
-    "meaning": "dönüşüm",
+    "meaning": "dönüştürmek",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -27592,7 +27592,7 @@
   {
     "id": 2760,
     "word": "translate",
-    "meaning": "tercüme et",
+    "meaning": "çevirmek, tercüme etmek",
     "level": "B1",
     "type": "v. B1",
     "isCompleted": false,
@@ -27622,7 +27622,7 @@
   {
     "id": 2763,
     "word": "travel",
-    "meaning": "seyahat",
+    "meaning": "seyahat etmek, yolculuk",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -27772,7 +27772,7 @@
   {
     "id": 2778,
     "word": "trust",
-    "meaning": "güven",
+    "meaning": "güven, güvenmek",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -27792,7 +27792,7 @@
   {
     "id": 2780,
     "word": "try",
-    "meaning": "deneyin",
+    "meaning": "denemek, çabalamak",
     "level": "A1",
     "type": "v. A1, n. B2",
     "isCompleted": false,
@@ -27852,7 +27852,7 @@
   {
     "id": 2786,
     "word": "turn",
-    "meaning": "dönüş",
+    "meaning": "dönmek, çevirmek, sıra",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -27922,7 +27922,7 @@
   {
     "id": 2793,
     "word": "type",
-    "meaning": "tip",
+    "meaning": "tür, çeşit, yazmak",
     "level": "A1",
     "type": "n. A1, v. B1",
     "isCompleted": false,
@@ -27992,7 +27992,7 @@
   {
     "id": 2800,
     "word": "unable",
-    "meaning": "yapamıyorum",
+    "meaning": "yapamayan, muktedir olmayan",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -28002,7 +28002,7 @@
   {
     "id": 2801,
     "word": "uncle",
-    "meaning": "amca",
+    "meaning": "amca, dayı, enişte",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -28212,7 +28212,7 @@
   {
     "id": 2822,
     "word": "unknown",
-    "meaning": "bilinmiyor",
+    "meaning": "bilinmeyen",
     "level": "B2",
     "type": "adj. B2",
     "isCompleted": false,
@@ -28222,7 +28222,7 @@
   {
     "id": 2823,
     "word": "unless",
-    "meaning": "sürece",
+    "meaning": "-medikçe, -madıkça",
     "level": "B1",
     "type": "conj. B1",
     "isCompleted": false,
@@ -28232,7 +28232,7 @@
   {
     "id": 2824,
     "word": "unlike",
-    "meaning": "farklı olarak",
+    "meaning": "aksine, -den farklı olarak",
     "level": "B1",
     "type": "prep. B1",
     "isCompleted": false,
@@ -28272,7 +28272,7 @@
   {
     "id": 2828,
     "word": "until",
-    "meaning": "kadar",
+    "meaning": "-e kadar",
     "level": "A1",
     "type": "conj./prep. A1",
     "isCompleted": false,
@@ -28302,7 +28302,7 @@
   {
     "id": 2831,
     "word": "update",
-    "meaning": "güncelleme",
+    "meaning": "güncellemek, güncelleme",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -28332,7 +28332,7 @@
   {
     "id": 2834,
     "word": "upset",
-    "meaning": "üzgün",
+    "meaning": "üzgün, canını sıkmak",
     "level": "B1",
     "type": "adj., v. B1",
     "isCompleted": false,
@@ -28352,7 +28352,7 @@
   {
     "id": 2836,
     "word": "upwards",
-    "meaning": "yukarı",
+    "meaning": "yukarıya doğru",
     "level": "B2",
     "type": "adv. B2",
     "isCompleted": false,
@@ -28372,7 +28372,7 @@
   {
     "id": 2838,
     "word": "urge",
-    "meaning": "dürtü",
+    "meaning": "teşvik etmek, zorlamak",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -28382,7 +28382,7 @@
   {
     "id": 2839,
     "word": "us",
-    "meaning": "biz",
+    "meaning": "bizi, bize",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -28392,7 +28392,7 @@
   {
     "id": 2840,
     "word": "use",
-    "meaning": "kullanım",
+    "meaning": "kullanmak, kullanım",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -28412,7 +28412,7 @@
   {
     "id": 2842,
     "word": "used to",
-    "meaning": "eskiden",
+    "meaning": "eskiden yapardı (alışkanlık)",
     "level": "A2",
     "type": "modal v. A2",
     "isCompleted": false,
@@ -28422,7 +28422,7 @@
   {
     "id": 2843,
     "word": "used to",
-    "meaning": "eskiden",
+    "meaning": "alışkın",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -28552,7 +28552,7 @@
   {
     "id": 2856,
     "word": "vary",
-    "meaning": "değişiklik gösterebilir",
+    "meaning": "değişmek, çeşitlilik göstermek",
     "level": "C1",
     "type": "v. B2",
     "isCompleted": false,
@@ -28662,7 +28662,7 @@
   {
     "id": 2867,
     "word": "view",
-    "meaning": "görünüm",
+    "meaning": "manzara, görüş, incelemek",
     "level": "A2",
     "type": "n. A2, v. B1",
     "isCompleted": false,
@@ -28742,7 +28742,7 @@
   {
     "id": 2875,
     "word": "visit",
-    "meaning": "ziyaret",
+    "meaning": "ziyaret etmek, ziyaret",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -28802,7 +28802,7 @@
   {
     "id": 2881,
     "word": "volume",
-    "meaning": "cilt",
+    "meaning": "ses düzeyi, hacim, cilt",
     "level": "B2",
     "type": "n. B2",
     "isCompleted": false,
@@ -28822,7 +28822,7 @@
   {
     "id": 2883,
     "word": "vote",
-    "meaning": "oy",
+    "meaning": "oy, oy vermek",
     "level": "B1",
     "type": "n., v. B1",
     "isCompleted": false,
@@ -28842,7 +28842,7 @@
   {
     "id": 2885,
     "word": "wait",
-    "meaning": "bekle",
+    "meaning": "beklemek",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -28862,7 +28862,7 @@
   {
     "id": 2887,
     "word": "wake",
-    "meaning": "uyanma",
+    "meaning": "uyanmak, uyandırmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -28872,7 +28872,7 @@
   {
     "id": 2888,
     "word": "walk",
-    "meaning": "yürüyüş",
+    "meaning": "yürümek, yürüyüş",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -28892,7 +28892,7 @@
   {
     "id": 2890,
     "word": "want",
-    "meaning": "istiyorum",
+    "meaning": "istemek",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -28942,7 +28942,7 @@
   {
     "id": 2895,
     "word": "wash",
-    "meaning": "yıkama",
+    "meaning": "yıkamak, yıkama",
     "level": "A1",
     "type": "v. A1, n. A2",
     "isCompleted": false,
@@ -28962,7 +28962,7 @@
   {
     "id": 2897,
     "word": "waste",
-    "meaning": "atık",
+    "meaning": "israf etmek, atık",
     "level": "B1",
     "type": "n., v., adj. B1",
     "isCompleted": false,
@@ -28972,7 +28972,7 @@
   {
     "id": 2898,
     "word": "watch",
-    "meaning": "izle",
+    "meaning": "izlemek, kol saati",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -29092,7 +29092,7 @@
   {
     "id": 2910,
     "word": "web",
-    "meaning": "ağ",
+    "meaning": "internet ağı, örümcek ağı",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -29172,7 +29172,7 @@
   {
     "id": 2918,
     "word": "welcome",
-    "meaning": "hoş geldiniz",
+    "meaning": "hoş geldiniz, karşılamak",
     "level": "A1",
     "type": "exclam., v., adj. A1, n. A2",
     "isCompleted": false,
@@ -29182,7 +29182,7 @@
   {
     "id": 2919,
     "word": "well",
-    "meaning": "peki",
+    "meaning": "iyi, güzelce, peki",
     "level": "A1",
     "type": "adv., adj., exclam. A1",
     "isCompleted": false,
@@ -29212,7 +29212,7 @@
   {
     "id": 2922,
     "word": "western",
-    "meaning": "batı",
+    "meaning": "batı, batılı",
     "level": "B1",
     "type": "adj. B1",
     "isCompleted": false,
@@ -29242,7 +29242,7 @@
   {
     "id": 2925,
     "word": "whatever",
-    "meaning": "her neyse",
+    "meaning": "her ne, ne olursa olsun",
     "level": "B1",
     "type": "det./pron. B1",
     "isCompleted": false,
@@ -29272,7 +29272,7 @@
   {
     "id": 2928,
     "word": "whenever",
-    "meaning": "ne zaman",
+    "meaning": "her ne zaman, ne zaman olsa",
     "level": "B1",
     "type": "conj. B1",
     "isCompleted": false,
@@ -29372,7 +29372,7 @@
   {
     "id": 2938,
     "word": "whom",
-    "meaning": "kim",
+    "meaning": "kimi, kime",
     "level": "B2",
     "type": "pron. B2",
     "isCompleted": false,
@@ -29422,7 +29422,7 @@
   {
     "id": 2943,
     "word": "wife",
-    "meaning": "eş",
+    "meaning": "eş (kadın)",
     "level": "A1",
     "type": "n. A1",
     "isCompleted": false,
@@ -29431,8 +29431,8 @@
   },
   {
     "id": 2944,
-    "word": "Wi-Fi™",
-    "meaning": "wi-fi™",
+    "word": "Wi-Fi",
+    "meaning": "kablosuz ağ (Wi-Fi)",
     "level": "B1",
     "type": "n. B1",
     "isCompleted": false,
@@ -29462,7 +29462,7 @@
   {
     "id": 2947,
     "word": "will",
-    "meaning": "irade",
+    "meaning": "-ecek (gelecek zaman), irade",
     "level": "A1",
     "type": "modal v. A1, n. B1",
     "isCompleted": false,
@@ -29482,7 +29482,7 @@
   {
     "id": 2949,
     "word": "win",
-    "meaning": "kazan",
+    "meaning": "kazanmak, galibiyet",
     "level": "A1",
     "type": "v. A1, n. B1",
     "isCompleted": false,
@@ -29582,7 +29582,7 @@
   {
     "id": 2959,
     "word": "wish",
-    "meaning": "dilek",
+    "meaning": "dilemek, dilek",
     "level": "A2",
     "type": "v., n. A2",
     "isCompleted": false,
@@ -29622,7 +29622,7 @@
   {
     "id": 2963,
     "word": "witness",
-    "meaning": "tanık",
+    "meaning": "tanık, tanık olmak",
     "level": "B2",
     "type": "n., v. B2",
     "isCompleted": false,
@@ -29642,7 +29642,7 @@
   {
     "id": 2965,
     "word": "wonder",
-    "meaning": "merak",
+    "meaning": "merak etmek, mucize",
     "level": "B1",
     "type": "v., n. B1",
     "isCompleted": false,
@@ -29662,7 +29662,7 @@
   {
     "id": 2967,
     "word": "wood",
-    "meaning": "ahşap",
+    "meaning": "odun, ahşap, koru",
     "level": "A2",
     "type": "n. A2",
     "isCompleted": false,
@@ -29672,7 +29672,7 @@
   {
     "id": 2968,
     "word": "wooden",
-    "meaning": "ahşap",
+    "meaning": "ahşap, tahtadan",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -29702,7 +29702,7 @@
   {
     "id": 2971,
     "word": "work",
-    "meaning": "iş",
+    "meaning": "çalışmak, iş",
     "level": "A1",
     "type": "v., n. A1",
     "isCompleted": false,
@@ -29722,7 +29722,7 @@
   {
     "id": 2973,
     "word": "working",
-    "meaning": "çalışıyor",
+    "meaning": "çalışan, işleyen",
     "level": "A2",
     "type": "adj. A2",
     "isCompleted": false,
@@ -29762,7 +29762,7 @@
   {
     "id": 2977,
     "word": "worry",
-    "meaning": "endişe",
+    "meaning": "endişelenmek, endişe",
     "level": "A2",
     "type": "v. A2, n. B1",
     "isCompleted": false,
@@ -29792,7 +29792,7 @@
   {
     "id": 2980,
     "word": "worth",
-    "meaning": "değer",
+    "meaning": "değer, -meye değer",
     "level": "B1",
     "type": "adj. B1, n. B2",
     "isCompleted": false,
@@ -29802,7 +29802,7 @@
   {
     "id": 2981,
     "word": "would",
-    "meaning": "olurdu",
+    "meaning": "-ecekti, -erdi (istek, koşul)",
     "level": "A1",
     "type": "modal v. A1",
     "isCompleted": false,
@@ -29832,7 +29832,7 @@
   {
     "id": 2984,
     "word": "wrap",
-    "meaning": "sarma",
+    "meaning": "sarmak, paketlemek",
     "level": "B2",
     "type": "v. B2",
     "isCompleted": false,
@@ -29842,7 +29842,7 @@
   {
     "id": 2985,
     "word": "write",
-    "meaning": "yaz",
+    "meaning": "yazmak",
     "level": "A1",
     "type": "v. A1",
     "isCompleted": false,
@@ -29962,7 +29962,7 @@
   {
     "id": 2997,
     "word": "you",
-    "meaning": "sen",
+    "meaning": "sen, siz",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,
@@ -30002,7 +30002,7 @@
   {
     "id": 3001,
     "word": "yourself",
-    "meaning": "kendiniz",
+    "meaning": "kendin, kendiniz",
     "level": "A1",
     "type": "pron. A1",
     "isCompleted": false,

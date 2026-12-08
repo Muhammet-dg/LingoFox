@@ -165,8 +165,15 @@ class AchievementService {
         const currentHour = now.getHours();
 
         // İlgili güncel metrikleri çek
-        const streakData = (typeof StreakService !== 'undefined') ? StreakService.getData() : { streak: 1 };
-        const currentStreak = streakData.streak || 1;
+        const streakData = (typeof StreakService !== 'undefined') ? StreakService.getData() : { streak: 0 };
+        const currentStreak = streakData.streak || 0;
+        const isRealPracticeEvent = [
+            'stage_completed',
+            'voice_practice',
+            'arcade_game',
+            'mistake_cleared',
+            'quest_progress'
+        ].includes(triggerType);
 
         let learnedWords = 0;
         if (typeof LevelProgressService !== 'undefined') {
@@ -182,7 +189,7 @@ class AchievementService {
 
             switch (def.id) {
                 case 'first_quiz':
-                    if (triggerType === 'stage_completed' || learnedWords > 0) {
+                    if (triggerType === 'stage_completed' || triggerType === 'voice_practice' || learnedWords > 0) {
                         curVal = 1;
                         shouldUnlock = true;
                     }
@@ -199,14 +206,14 @@ class AchievementService {
                     break;
 
                 case 'night_owl':
-                    if (currentHour >= 22 || currentHour < 4) {
+                    if (isRealPracticeEvent && (currentHour >= 22 || currentHour < 4)) {
                         curVal = 1;
                         shouldUnlock = true;
                     }
                     break;
 
                 case 'early_bird':
-                    if (currentHour >= 6 && currentHour < 9) {
+                    if (isRealPracticeEvent && currentHour >= 6 && currentHour < 9) {
                         curVal = 1;
                         shouldUnlock = true;
                     }

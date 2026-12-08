@@ -319,7 +319,7 @@
 #theme-toggle-button #sun,
 #theme-toggle-button #moon,
 #theme-toggle-button #cloud,
-#theme-toggle-button #stars {
+#theme-toggle-button #toggle-stars {
     transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
 }
@@ -360,11 +360,11 @@
     opacity: 0;
 }
 
-#theme-toggle-button #stars {
+#theme-toggle-button #toggle-stars {
     opacity: 0;
 }
 
-#toggle:checked+svg #stars {
+#toggle:checked+svg #toggle-stars {
     opacity: 1;
 }
 

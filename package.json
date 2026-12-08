@@ -4,8 +4,9 @@
   "description": "LingoFox - English Vocabulary Learning & Gamified Quiz Platform",
   "main": "js/main.js",
   "scripts": {
-    "push": "powershell -ExecutionPolicy Bypass -File ./autopush.ps1",
-    "autopush": "powershell -ExecutionPolicy Bypass -File ./autopush.ps1"
+    "push": "powershell -NoProfile -ExecutionPolicy Bypass -File ./autopush.ps1",
+    "autopush": "powershell -NoProfile -ExecutionPolicy Bypass -File ./autopush.ps1 -Watch",
+    "autopush:once": "powershell -NoProfile -ExecutionPolicy Bypass -File ./autopush.ps1"
   },
   "keywords": [
     "english",

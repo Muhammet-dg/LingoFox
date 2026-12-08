@@ -38,6 +38,7 @@ const NotificationService = {
         // 3. Eğer kullanıcı daha önce izin vermişse ve aktifse 20:00 zamanlayıcısını kur
         if (this.isEnabled() && this.hasPermission()) {
             this.scheduleDailyReminder();
+            this.checkMissedEveningReminder();
         }
 
         // 4. Arayüz elemanlarını bağla ve durumlarını güncelle
@@ -121,14 +122,14 @@ const NotificationService = {
 
         // Kullanıcıya tatlı karşılama testi
         this.sendNotification('🦊 Bildirimler açıldı!', {
-            body: '🦊 Bildirimler açıldı! Her akşam 20:00\'de buradayız.',
+            body: 'Uygulama açıkken her akşam 20:00\'de pratik hatırlatması alacaksınız.',
             icon: 'icons/icon-192.png',
             badge: 'icons/icon-192.png',
             tag: 'lingofox-welcome',
             renotify: true
         });
 
-        this.showToast('Günlük hatırlatıcı açıldı! Her akşam 20:00\'de pratik zamanı.', '🔔');
+        this.showToast('Hatırlatıcı açıldı! Uygulama açıkken her akşam 20:00\'de bildirim alırsın.', '🔔');
     },
 
     /**
@@ -141,13 +142,36 @@ const NotificationService = {
             this.reminderTimerId = null;
         }
 
-        // SW arka plan sayacını da temizle
-        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-            navigator.serviceWorker.controller.postMessage({ type: 'CANCEL_REMINDER' });
-        }
-
         this.updateUI();
         this.showToast('Günlük hatırlatıcı kapatıldı.', '🔕');
+    },
+
+    /**
+     * Saat 20:00 geçtiyse ve bugün henüz pratik yapılmadıysa açılışta nazik bir hatırlatma gösterir
+     */
+    checkMissedEveningReminder() {
+        try {
+            const now = new Date();
+            if (now.getHours() < 20) return;
+
+            const todayKey = (typeof StreakService !== 'undefined')
+                ? StreakService.formatDateKey(now)
+                : now.toISOString().slice(0, 10);
+
+            if (localStorage.getItem('lingofox_last_reminder_date') === todayKey) return;
+
+            if (typeof StreakService !== 'undefined') {
+                const data = StreakService.getData();
+                if (data && data.history && data.history[todayKey] && data.history[todayKey].count > 0) {
+                    return; // Bugün zaten pratik yapılmış
+                }
+            }
+
+            localStorage.setItem('lingofox_last_reminder_date', todayKey);
+            this.showToast('Bugünkü pratiğini henüz yapmadın! 3 dakikanı ayırıp serini başlatabilirsin.', '🦊', 4500);
+        } catch (e) {
+            console.warn('[NotificationService] Evening reminder check error:', e);
+        }
     },
 
     /**
@@ -185,17 +209,7 @@ const NotificationService = {
             `(Kalan süre: ${(delayMs / (1000 * 60 * 60)).toFixed(2)} saat)`
         );
 
-        // Service Worker'a mesaj göndererek arka planda da hazırlık yaptır
-        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-            navigator.serviceWorker.controller.postMessage({
-                type: 'SCHEDULE_REMINDER',
-                delayMs: delayMs,
-                targetTime: nextTargetTime
-            });
-        }
-
-        // Tarayıcı sekmesi açıkken de güvenli tetikleme için setTimeout döngüsü
-        // (Tarayıcı maksimum 32-bit int gecikmeyi destekler: 2147483647 ms ≈ 24.8 gün)
+        // Tarayıcı/PWA sekmesi açıkken saat 20:00'de güvenilir şekilde tetikle
         this.reminderTimerId = setTimeout(() => {
             this.triggerDailyReminder();
         }, delayMs);

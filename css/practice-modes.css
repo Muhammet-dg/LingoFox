@@ -296,6 +296,31 @@
     color: var(--text-muted);
 }
 
+.practice-level-select {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    background: var(--indicator-bg, rgba(255, 255, 255, 0.08));
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    outline: none;
+    transition: var(--btn-transition);
+}
+
+[data-theme="dark"] .practice-level-select {
+    background: rgba(15, 23, 42, 0.65);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.practice-level-select:hover,
+.practice-level-select:focus-visible {
+    border-color: var(--primary);
+}
+
 .filter-weak-badge {
     font-size: 0.82rem;
     background: rgba(239, 68, 68, 0.08);
@@ -555,6 +580,16 @@
     color: var(--incorrect-text);
     border: 1.5px solid var(--incorrect);
     text-decoration: underline wavy var(--incorrect);
+}
+
+.word-tag.typo {
+    background: rgba(245, 158, 11, 0.16);
+    color: #d97706;
+    border: 1.5px solid #f59e0b;
+}
+
+[data-theme="dark"] .word-tag.typo {
+    color: #fbbf24;
 }
 
 /* --- BOTTOM ACTION NAV HIERARCHY (CLEAR & MODERN) --- */

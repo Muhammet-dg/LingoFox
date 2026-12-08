@@ -34,32 +34,35 @@ class StreakService {
     }
 
     /**
-     * İlk kurulum için başlangıç verilerini tohumlar (mevcut seriyi korur)
+     * İlk kurulum için başlangıç verilerini sıfırdan hazırlar (sahte seri tohumlamaz)
      */
     static initSeedData() {
-        const legacyStreak = parseInt(localStorage.getItem(this.LEGACY_STREAK_KEY) || '3', 10);
+        const rawLegacy = localStorage.getItem(this.LEGACY_STREAK_KEY);
+        const legacyStreak = rawLegacy !== null ? parseInt(rawLegacy, 10) : 0;
         const history = {};
         const today = new Date();
 
-        // Kullanıcının mevcut serisini (örn: 3 gün) takvime geçmiş olarak tohumla
-        const seedDays = Math.max(1, Math.min(legacyStreak, 7));
-        for (let i = 0; i < seedDays; i++) {
-            const d = new Date(today);
-            d.setDate(today.getDate() - i);
-            const key = this.formatDateKey(d);
-            history[key] = {
-                count: i === 0 ? 1 : 2,
-                activities: [
-                    { time: "10:30", type: "login", label: i === 0 ? "Bugün Giriş Yapıldı" : "Kelime Pratiği" }
-                ]
-            };
+        // Yalnızca eski sürümde gerçekten kaydedilmiş bir seri varsa koru, yeni kullanıcı 0'dan başlasın
+        const validLegacy = Number.isFinite(legacyStreak) && legacyStreak > 0 ? Math.min(legacyStreak, 365) : 0;
+        if (validLegacy > 0) {
+            for (let i = 0; i < validLegacy; i++) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const key = this.formatDateKey(d);
+                history[key] = {
+                    count: 1,
+                    activities: [
+                        { time: "12:00", type: "quiz", label: "Kelime Pratiği" }
+                    ]
+                };
+            }
         }
 
         const initial = {
-            streak: seedDays,
-            longestStreak: Math.max(seedDays, 5),
+            streak: validLegacy,
+            longestStreak: validLegacy,
             history: history,
-            lastActiveDate: this.formatDateKey(today)
+            lastActiveDate: validLegacy > 0 ? this.formatDateKey(today) : null
         };
 
         this.saveData(initial);
@@ -72,7 +75,7 @@ class StreakService {
     static saveData(data) {
         try {
             localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
-            localStorage.setItem(this.LEGACY_STREAK_KEY, String(data.streak || 1));
+            localStorage.setItem(this.LEGACY_STREAK_KEY, String(data.streak || 0));
         } catch (e) {
             console.warn("Streak save error:", e);
         }
@@ -253,10 +256,21 @@ class StreakService {
     }
 
     /**
+     * Sayfa açılışında seriyi yeniden hesaplayıp (gün atlandıysa sıfırlar) rozeti günceller
+     */
+    static syncOnLoad() {
+        const data = this.getData();
+        this.recalculateStreak(data);
+        this.saveData(data);
+        this.updateTopBarBadge(data.streak);
+        return data;
+    }
+
+    /**
      * Üst çubuktaki seri rozetini günceller
      */
     static updateTopBarBadge(streakValue) {
-        const val = streakValue !== undefined ? streakValue : (this.getData().streak || 1);
+        const val = streakValue !== undefined ? streakValue : (this.getData().streak || 0);
         const streakEl = document.getElementById('streakCount');
         const modalStreakEl = document.getElementById('modalStreakCount');
         if (streakEl) streakEl.textContent = val;

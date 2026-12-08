@@ -749,3 +749,14 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
     mix-blend-mode: overlay;
     fill: url(#creaticaGrainPattern);
 }
+
+/* Klavye Erişilebilirliği (A11y Focus-Visible) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}

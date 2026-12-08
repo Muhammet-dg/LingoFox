@@ -28,14 +28,59 @@ class DatabaseService {
 
             // Supabase Client Oluştur
             this.client = window.supabase.createClient(DB_CONFIG.SUPABASE_URL, DB_CONFIG.SUPABASE_ANON_KEY);
+
+            // RLS politikaları (auth.uid()::text = user_id) ile uyumlu anonim Supabase Auth oturumu dene
             this.userId = DB_CONFIG.getAnonymousUserId();
+            if (this.client.auth) {
+                try {
+                    const { data: sessionData } = await this.client.auth.getSession();
+                    let authUser = sessionData?.session?.user || null;
+                    if (!authUser && typeof this.client.auth.signInAnonymously === 'function') {
+                        const { data: anonData } = await this.client.auth.signInAnonymously();
+                        authUser = anonData?.user || null;
+                    }
+                    if (authUser && authUser.id) {
+                        this.userId = authUser.id;
+                    }
+                } catch (authErr) {
+                    console.warn("LingoFox DB: Anonim Auth oturumu açılamadı, yerel kimlik ile devam ediliyor:", authErr.message || authErr);
+                }
+            }
+
             this.isConnected = true;
             console.log("🚀 LingoFox DB: Supabase (PostgreSQL) veritabanına başarıyla bağlanıldı!");
+
+            // Buluttaki cümleleri ve pratik ilerlemesini arka planda yerel veriyle birleştir
+            this.hydrateFromCloud();
             return true;
         } catch (error) {
             console.error("LingoFox DB Bağlantı Hatası:", error);
             this.isConnected = false;
             return false;
+        }
+    }
+
+    /**
+     * Bulut bağlıysa uzaktaki ek cümleleri ve kullanıcı pratik ilerlemesini çeker
+     */
+    async hydrateFromCloud() {
+        if (!this.isReady()) return;
+        try {
+            if (typeof PracticeStorage !== 'undefined' && typeof PracticeStorage.syncFromCloud === 'function') {
+                await PracticeStorage.syncFromCloud();
+            }
+            const remoteSentences = await this.fetchSentences();
+            if (Array.isArray(remoteSentences) && remoteSentences.length > 0 && Array.isArray(window.mockSentences)) {
+                const existingIds = new Set(window.mockSentences.map(s => s.id));
+                remoteSentences.forEach(s => {
+                    if (s && s.id && s.english_sentence && !existingIds.has(s.id)) {
+                        window.mockSentences.push(s);
+                        existingIds.add(s.id);
+                    }
+                });
+            }
+        } catch (err) {
+            console.warn("LingoFox DB başlangıç senkronizasyon uyarısı:", err);
         }
     }
 
@@ -54,6 +99,7 @@ class DatabaseService {
 
         try {
             const payload = {
+                user_id: this.userId,
                 sentence_id: sentenceId,
                 mode: mode,
                 accuracy_score: accuracyScore,
@@ -64,7 +110,7 @@ class DatabaseService {
 
             const { data, error } = await this.client
                 .from('user_progress')
-                .upsert(payload, { onConflict: 'sentence_id,mode' })
+                .upsert(payload, { onConflict: 'user_id,sentence_id,mode' })
                 .select();
 
             if (error) {
@@ -87,7 +133,8 @@ class DatabaseService {
         try {
             const { data, error } = await this.client
                 .from('user_progress')
-                .select('*');
+                .select('*')
+                .eq('user_id', this.userId);
 
             if (error) {
                 console.warn("DB Veri Çekme Hatası:", error.message);
@@ -110,6 +157,7 @@ class DatabaseService {
             const { data, error } = await this.client
                 .from('practice_logs')
                 .insert([{
+                    user_id: this.userId,
                     sentence_id: sentenceId,
                     mode: mode,
                     user_transcript: userTranscript,

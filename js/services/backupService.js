@@ -13,10 +13,12 @@ class BackupService {
         'lingofox_mistakes',
         'lingofox_achievements_v1',
         'lingofox_mascot_v1',
-        'lingofox_daily_reminder_active',
+        'lingofox_notifications_enabled',
         'lingofox_typing_rush_best',
         'lingofox_speed_match_best',
         'lingofox_foxman_best',
+        'lingofox_map_layout',
+        'soundEnabled',
         'theme'
     ];
 
@@ -212,7 +214,10 @@ class BackupService {
 
         try {
             const data = this.pendingRestoreData;
+            const allowedKeys = new Set(this.STORAGE_KEYS);
             for (const key in data) {
+                if (!Object.prototype.hasOwnProperty.call(data, key)) continue;
+                if (!allowedKeys.has(key) && !key.startsWith('daily_quests_')) continue;
                 const val = data[key];
                 if (typeof val === 'string') {
                     localStorage.setItem(key, val);

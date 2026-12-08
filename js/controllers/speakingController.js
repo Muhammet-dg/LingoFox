@@ -7,25 +7,46 @@
             list: [...mockSentences],
             currentIndex: 0,
             isWeakOnly: false,
+            selectedLevel: 'all',
             isRecording: false,
             recognition: null
         };
 
-        function openSpeakingMode(filterWeak = false) {
+        function getFilteredSpeakingList(level, isWeakOnly) {
+            const baseList = (level && level !== 'all')
+                ? mockSentences.filter(s => (s.difficulty_level || '').toUpperCase() === level.toUpperCase())
+                : [...mockSentences];
+            if (!isWeakOnly) return baseList;
+            return PracticeStorage.getWeakSentences(baseList, 'speaking');
+        }
+
+        function openSpeakingMode(filterWeak = false, levelOverride = null) {
             playSound('click');
             speakingState.isWeakOnly = filterWeak;
+            if (levelOverride !== null) {
+                speakingState.selectedLevel = levelOverride;
+            }
+
+            const levelSelect = document.getElementById("speakingLevelFilter");
+            if (levelSelect) {
+                levelSelect.value = speakingState.selectedLevel || 'all';
+            }
 
             if (filterWeak) {
-                const weakList = PracticeStorage.getWeakSentences(mockSentences, 'speaking');
+                const weakList = getFilteredSpeakingList(speakingState.selectedLevel, true);
                 if (weakList.length === 0) {
-                    alert("Tebrikler! Telaffuz modunda zayıf veya tekrarlanması gereken cümleniz bulunmuyor.");
+                    if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                        NotificationService.showToast('Bu seviyede tekrarlanması gereken zayıf cümle bulunmuyor.', '🌟');
+                    } else {
+                        alert("Tebrikler! Telaffuz modunda zayıf veya tekrarlanması gereken cümleniz bulunmuyor.");
+                    }
                     speakingState.isWeakOnly = false;
-                    speakingState.list = [...mockSentences];
+                    speakingState.list = getFilteredSpeakingList(speakingState.selectedLevel, false);
                 } else {
                     speakingState.list = weakList;
                 }
             } else {
-                speakingState.list = [...mockSentences];
+                speakingState.list = getFilteredSpeakingList(speakingState.selectedLevel, false);
             }
 
             speakingState.currentIndex = 0;
@@ -33,8 +54,13 @@
             renderSpeakingSentence();
         }
 
+        function changeSpeakingLevel(level) {
+            speakingState.selectedLevel = level || 'all';
+            openSpeakingMode(speakingState.isWeakOnly, speakingState.selectedLevel);
+        }
+
         function toggleSpeakingWeakFilter() {
-            openSpeakingMode(!speakingState.isWeakOnly);
+            openSpeakingMode(!speakingState.isWeakOnly, speakingState.selectedLevel);
         }
 
         function renderSpeakingSentence() {
@@ -82,7 +108,9 @@
         function speakingStartRecord() {
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRec) {
-                alert("Tarayıcınız Web Speech (Ses Tanıma) API'sini desteklemiyor. Lütfen Google Chrome veya Microsoft Edge kullanın.");
+                if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                    NotificationService.showToast("Tarayıcınız Web Speech (Ses Tanıma) API'sini desteklemiyor. Chrome veya Edge kullanın.", '🎤');
+                }
                 return;
             }
 
@@ -162,7 +190,7 @@
             const micStatus = document.getElementById("speakingMicStatus");
             micStatus.innerText = "Telaffuz analiz edildi!";
 
-            const evalResult = SpeechComparator.compareSentences(current.english_sentence, spokenText);
+            const evalResult = SpeechComparator.compareSentences(current.english_sentence, spokenText, { mode: 'speaking' });
 
             // Inline highlight target sentence (Zero Layout Shift EdTech UX)
             const targetEnglishEl = document.getElementById("speakingTargetEnglish");
@@ -233,7 +261,7 @@
                     ${SpeechComparator.renderDiffHTML(evalResult.evaluatedWords)}
                 </div>
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color); font-size: 0.95rem; color: var(--text-muted);">
-                    <strong>Algılanan Telaffuz:</strong> "${spokenText}"
+                    <strong>Algılanan Telaffuz:</strong> "${SpeechComparator.escapeHtml(spokenText)}"
                 </div>
             `;
         }
@@ -244,7 +272,9 @@
                 speakingState.currentIndex++;
                 renderSpeakingSentence();
             } else {
-                alert("Tebrikler! Telaffuz modundaki tüm cümleleri tamamladınız.");
+                if (typeof NotificationService !== 'undefined' && NotificationService.showToast) {
+                    NotificationService.showToast('Tebrikler! Telaffuz modundaki tüm cümleleri tamamladınız.', '🎉');
+                }
             }
         }
 
@@ -262,6 +292,7 @@
 if (typeof window !== 'undefined') {
     window.speakingState = speakingState;
     window.openSpeakingMode = openSpeakingMode;
+    window.changeSpeakingLevel = changeSpeakingLevel;
     window.toggleSpeakingWeakFilter = toggleSpeakingWeakFilter;
     window.renderSpeakingSentence = renderSpeakingSentence;
     window.speakingPlayTarget = speakingPlayTarget;

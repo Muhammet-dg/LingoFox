@@ -74,6 +74,9 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
     currentSectionLabel = sectionLabel;
 
     const originalQuestions = (wordDatabase[cat] && wordDatabase[cat][sectionKey]) ? wordDatabase[cat][sectionKey] : [];
+    const savedWordsMap = (typeof LevelProgressService !== 'undefined' && LevelProgressService.getAllWords)
+        ? LevelProgressService.getAllWords()
+        : {};
     quizQuestions = shuffle(originalQuestions).map(q => ({
         id: q.id,
         word: q.word || q.question,
@@ -84,7 +87,8 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
         question: q.question || q.word,
         correct_answer: q.correct_answer || q.meaning,
         shuffledOptions: shuffle(q.options || []),
-        difficulty_reason: q.difficulty_reason || ""
+        difficulty_reason: q.difficulty_reason || "",
+        wasAlreadyCompleted: Boolean((savedWordsMap[q.id] && savedWordsMap[q.id].isCompleted) || q.isCompleted)
     }));
 
     currentWordResults = [];
@@ -112,15 +116,15 @@ function startQuiz(categoryKey, sectionKey, sectionLabel) {
 }
 
 /**
- * Doğru cevapta tıklanan şık üzerinde "+10 XP" ve yeşil mini parçacıklar (CSS particles) oluşturur
+ * Doğru cevapta tıklanan şık üzerinde kazanılan XP baloncuğu ve yeşil mini parçacıklar oluşturur
  */
-function spawnCorrectFeedbackFX(targetBtn) {
+function spawnCorrectFeedbackFX(targetBtn, xpAmount = 10) {
     if (!targetBtn) return;
 
-    // 1. Floating "+10 XP" metni
+    // 1. Floating XP metni (Gerçekte eklenen XP ile birebir uyumlu)
     const xpBadge = document.createElement("span");
     xpBadge.className = "floating-xp-pill";
-    xpBadge.innerText = "+10 XP ✨";
+    xpBadge.innerText = `+${xpAmount} XP ✨`;
     targetBtn.appendChild(xpBadge);
 
     // 2. Yeşil / Altın mini CSS parçacıkları
@@ -292,17 +296,20 @@ function handleAnswer(selectedBtn, selectedOption) {
             iconSpan.classList.add("pop-in");
         }
 
-        spawnCorrectFeedbackFX(selectedBtn);
+        // İlk kez doğru bilinen kelimede +10 XP, tekrar pekiştirmede +2 XP tanımla
+        const earnedXP = currentQuestion.wasAlreadyCompleted ? 2 : 10;
+        if (typeof QuestService !== 'undefined') {
+            QuestService.addXP(earnedXP);
+            QuestService.recordProgress('quiz', 1);
+        }
+
+        spawnCorrectFeedbackFX(selectedBtn, earnedXP);
 
         if (flashcardEl) {
             flashcardEl.classList.add("flashcard-correct-bounce");
         }
 
         if (typeof playSound === 'function') playSound('correct');
-
-        if (typeof QuestService !== 'undefined') {
-            QuestService.recordProgress('quiz', 1);
-        }
     } else {
         incorrectCount++;
         selectedBtn.classList.add("is-incorrect", "incorrect-choice", "btn-incorrect", "wrong-anim", "answer-shake-horizontal");
@@ -314,6 +321,10 @@ function handleAnswer(selectedBtn, selectedOption) {
 
         if (flashcardEl) {
             flashcardEl.classList.add("flashcard-wrong-shake");
+            // Yanlış cevapta kartın arka yüzünü çevirerek doğru anlamı göster
+            setTimeout(() => {
+                if (flashcardEl) flashcardEl.classList.add("flipped");
+            }, 220);
         }
 
         if (typeof playSound === 'function') playSound('incorrect');
@@ -336,13 +347,16 @@ function handleAnswer(selectedBtn, selectedOption) {
         });
     }
 
+    const slideOutDelay = isCorrect ? 720 : 1320;
+    const nextQuestionDelay = isCorrect ? 930 : 1530;
+
     // Sonraki soruya geçmeden önce mevcut kartı sola kaydırarak çıkar (slide-out-left)
     setTimeout(() => {
         if (currentIndex + 1 < quizQuestions.length) {
             if (flashcardEl) flashcardEl.classList.add("quiz-slide-out-left");
             if (optionsContainer) optionsContainer.classList.add("quiz-slide-out-left");
         }
-    }, 720);
+    }, slideOutDelay);
 
     setTimeout(() => {
         currentIndex++;
@@ -351,7 +365,7 @@ function handleAnswer(selectedBtn, selectedOption) {
         } else {
             finishQuiz();
         }
-    }, 930);
+    }, nextQuestionDelay);
 }
 
 /**
@@ -565,26 +579,6 @@ function backToMenu() {
 function backToSections() {
     if (typeof playSound === 'function') playSound('click');
     selectCategory(currentCategory, currentCategoryLabel, "backward");
-}
-
-function backToMainMenu() {
-    if (typeof playSound === 'function') playSound('click');
-    if (typeof LevelProgressService !== 'undefined') {
-        LevelProgressService.updateMainMenuUI();
-    }
-
-    const menuView = document.getElementById('menuView');
-    if (menuView) {
-        const animatedEls = menuView.querySelectorAll('.category-btn, .dictionary-menu-btn, .practice-modes-section, header');
-        animatedEls.forEach(el => {
-            el.style.animation = 'none';
-            el.offsetHeight;
-            el.style.animation = '';
-        });
-    }
-
-    document.body.classList.remove('in-arcade-mode');
-    switchView("active", "menuView", "backward");
 }
 
 // Global Window & ES Module Export Compatibility
