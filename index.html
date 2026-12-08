@@ -1430,7 +1430,7 @@
 
         <!-- SCRAMBLE VIEW (🧩 CÜMLE YAPBOZU) -->
         <div id="scrambleView" class="view">
-            <div class="sections-header" style="margin-bottom: 20px;">
+            <div class="sections-header scramble-clean-header">
                 <button class="back-btn" onclick="exitScrambleToMenu()" title="Menüye Dön">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1438,23 +1438,16 @@
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
                 </button>
-                <div class="sections-title-area"
-                    style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <div class="quiz-title-badge" style="margin-bottom: 0;">
-                            <span>🧩</span>
-                            <span id="scrambleLevelTag">A1</span>
-                        </div>
-                        <select id="scrambleLevelFilter" class="practice-level-select" onchange="changeScrambleLevel(this.value)" aria-label="Yapboz Seviyesi Seç">
-                            <option value="all">Tüm Seviyeler (100)</option>
-                            <option value="A1">A1 Başlangıç (20)</option>
-                            <option value="A2">A2 Temel (20)</option>
-                            <option value="B1">B1 Orta (20)</option>
-                            <option value="B2">B2 İleri Orta (20)</option>
-                            <option value="C1">C1 Akademik (20)</option>
-                        </select>
-                    </div>
-                    <div class="question-counter" id="scrambleCounter">Cümle 1 / 100</div>
+                <div class="scramble-header-right">
+                    <span class="scramble-counter-minimal" id="scrambleCounter">1 / 100</span>
+                    <select id="scrambleLevelFilter" class="practice-level-select scramble-level-select" onchange="changeScrambleLevel(this.value)" aria-label="Yapboz Seviyesi Seç">
+                        <option value="all">Tümü</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                    </select>
                 </div>
             </div>
 
@@ -1463,34 +1456,34 @@
                 <div class="progress-bar" id="scrambleProgressBar"></div>
             </div>
 
-            <!-- Hedef Cümle Kutusu (Türkçe Anlam & Dinleme İpucu) -->
+            <!-- Hedef Cümle Kutusu (Sadeleştirilmiş) -->
             <div class="scramble-prompt-card">
-                <div class="scramble-prompt-label">Hedef Türkçe Cümle:</div>
                 <div class="scramble-target-tr" id="scrambleTargetTr">Cümle yükleniyor...</div>
-                <button class="sound-play-btn" onclick="scramblePlayAudio()" title="Telaffuz İpucu">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    </svg>
-                    Telaffuzu Dinle
-                </button>
+                <div class="scramble-prompt-footer">
+                    <span class="scramble-inline-level" id="scrambleLevelTag">A1</span>
+                    <button class="sound-play-btn" onclick="scramblePlayAudio()" title="Telaffuz İpucu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        Dinle
+                    </button>
+                </div>
             </div>
 
-            <!-- Cevap Yuvası (Kullanıcının dizdiği kelimeler) -->
+            <!-- Cevap Yuvası -->
             <div class="scramble-answer-slot-wrap">
-                <div class="scramble-slot-title">
-                    <span>Oluşturulan İngilizce Cümle:</span>
-                    <button class="scramble-reset-btn" onclick="resetScramble()" title="Sıfırla">↺ Sıfırla</button>
-                </div>
                 <div class="scramble-answer-slot notranslate" id="scrambleAnswerSlot" lang="en" translate="no">
                     <!-- Kelime çipleri buraya dizilir -->
                 </div>
+                <div class="scramble-slot-actions">
+                    <button class="scramble-reset-btn" id="scrambleResetBtn" onclick="resetScramble()" title="Sıfırla" style="display: none;">↺ Temizle</button>
+                </div>
             </div>
 
-            <!-- Kelime Bankası (Karışık Verilen Kelimeler) -->
+            <!-- Kelime Bankası (Çerçevesiz, ferah çipler) -->
             <div class="scramble-bank-section">
-                <div class="scramble-bank-title">Kelimeleri Seç:</div>
                 <div class="scramble-word-bank notranslate" id="scrambleWordBank" lang="en" translate="no">
                     <!-- Tıklanabilir kelime çipleri -->
                 </div>

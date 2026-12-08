@@ -72,7 +72,7 @@ function renderScrambleSentence() {
     // Header ve Sayaç
     const counterEl = document.getElementById("scrambleCounter");
     if (counterEl) {
-        counterEl.innerText = `Cümle ${scrambleState.currentIndex + 1} / ${scrambleState.list.length}`;
+        counterEl.innerText = `${scrambleState.currentIndex + 1} / ${scrambleState.list.length}`;
     }
 
     const levelTag = document.getElementById("scrambleLevelTag");
@@ -167,7 +167,7 @@ function renderScrambleDOM() {
     if (scrambleState.placedTokens.length === 0) {
         const placeholder = document.createElement("div");
         placeholder.className = "scramble-slot-placeholder";
-        placeholder.innerText = "Aşağıdaki kelimelere dokunarak cümleyi oluşturun...";
+        placeholder.innerText = "Kelimelere dokunarak cümleyi kur...";
         answerSlot.appendChild(placeholder);
     } else {
         scrambleState.placedTokens.forEach((token, index) => {
@@ -195,9 +195,13 @@ function renderScrambleDOM() {
         wordBank.appendChild(chip);
     });
 
-    // Kontrol butonunu etkinleştir/pasifleştir
+    // Kontrol ve Temizle butonlarını güncelle
     if (checkBtn && !scrambleState.isChecked) {
         checkBtn.disabled = (scrambleState.placedTokens.length === 0);
+    }
+    const resetBtn = document.getElementById("scrambleResetBtn");
+    if (resetBtn) {
+        resetBtn.style.display = (scrambleState.placedTokens.length > 0 && !scrambleState.isChecked) ? "inline-flex" : "none";
     }
 }
 
