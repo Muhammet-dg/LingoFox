@@ -79,6 +79,19 @@
             document.getElementById("speakingTargetEnglish").innerText = current.english_sentence;
             document.getElementById("speakingTargetTurkish").innerText = current.turkish_translation;
 
+            // L1 Türkçe Telaffuz Koçu önizleme ipucu
+            const coachPreviewEl = document.getElementById("speakingCoachPreview");
+            if (coachPreviewEl) {
+                if (typeof L1CoachService !== 'undefined') {
+                    const previewTips = L1CoachService.analyzePronunciation([], current.english_sentence);
+                    coachPreviewEl.innerHTML = L1CoachService.renderPronunciationTipsHTML(previewTips, true);
+                    coachPreviewEl.style.display = previewTips.length > 0 ? "block" : "none";
+                } else {
+                    coachPreviewEl.innerHTML = "";
+                    coachPreviewEl.style.display = "none";
+                }
+            }
+
             // Mikrofon durumunu sıfırla
             speakingStopRecord();
             document.getElementById("speakingMicStatus").innerText = "Mikrofona tıklayın ve yukarıdaki cümleyi İngilizce okuyun.";
@@ -245,6 +258,13 @@
             if (evalResult.accuracyScore >= 80) scoreClass = 'score-pass';
             else if (evalResult.accuracyScore >= 50) scoreClass = 'score-warn';
 
+            const coachTipsHtml = (typeof L1CoachService !== 'undefined')
+                ? L1CoachService.renderPronunciationTipsHTML(
+                    L1CoachService.analyzePronunciation(evalResult.evaluatedWords, current.english_sentence),
+                    false
+                )
+                : "";
+
             resBox.innerHTML = `
                 <div class="diff-score-row">
                     <span class="score-circle-tag ${scoreClass}">
@@ -263,6 +283,7 @@
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color); font-size: 0.95rem; color: var(--text-muted);">
                     <strong>Algılanan Telaffuz:</strong> "${SpeechComparator.escapeHtml(spokenText)}"
                 </div>
+                ${coachTipsHtml}
             `;
         }
 
