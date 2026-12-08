@@ -19,7 +19,6 @@ class BackupService {
         'lingofox_foxman_best',
         'lingofox_map_layout',
         'lingofox_srs_v1',
-        'lingofox_placement_v1',
         'lingofox_lesson_mode',
         'soundEnabled',
         'theme'

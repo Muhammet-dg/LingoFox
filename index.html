@@ -345,18 +345,6 @@
                                 <div class="tool-item-pill" id="toolsMasteryPercentagePill" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">%0</div>
                             </button>
 
-                            <!-- 8.5 Adaptif Seviye Belirleme Sınavı -->
-                            <button class="tool-item-card" id="placementTestToolBtn" onclick="closeToolsMenu(); PlacementTestService.open();" role="menuitem" title="Seviye Belirleme Sınavı">
-                                <div class="tool-item-icon-box quest-box">
-                                    <span class="tool-emoji">🎯</span>
-                                </div>
-                                <div class="tool-item-info">
-                                    <div class="tool-item-name">Seviye Belirleme Testi</div>
-                                    <div class="tool-item-desc">12 soruda seviyeni ölç, kilitleri aç</div>
-                                </div>
-                                <div class="tool-item-pill quest-pill">12 Soru</div>
-                            </button>
-
                             <!-- 8.6 Sahte Dost & Telaffuz Koçu -->
                             <button class="tool-item-card" id="l1CoachToolBtn" onclick="closeToolsMenu(); L1CoachService.openCoachModal();" role="menuitem" title="Sahte Dost & Telaffuz Koçu">
                                 <div class="tool-item-icon-box mistake-box">
@@ -413,18 +401,6 @@
 
                 <!-- Unutma Kalkanı (FSRS Günlük Tekrar Kuyruğu) -->
                 <div id="srsShieldBanner" class="srs-shield-banner" style="display: none;"></div>
-
-                <!-- Adaptif Seviye Belirleme Testi Banner'ı -->
-                <div id="placementTestBanner" class="placement-banner" style="display: none;">
-                    <div class="placement-banner-left">
-                        <span class="placement-banner-icon">🎯</span>
-                        <div>
-                            <div class="placement-banner-title">Seviyeni 2 Dakikada Belirle</div>
-                            <div class="placement-banner-sub">12 soruluk adaptif testle bildiğin seviyelerin kilidini anında aç!</div>
-                        </div>
-                    </div>
-                    <button type="button" class="placement-banner-btn" onclick="PlacementTestService.open()">Testi Başlat →</button>
-                </div>
 
                 <!-- Kompakt Seviye Kartları Grid'i -->
                 <div class="category-grid" id="categoryGrid">
@@ -1868,23 +1844,6 @@
                 <button type="button" id="l1TabPronTraps" class="l1-tab-btn" onclick="L1CoachService.renderCoachModalTab('pronTraps')">🤫 Sessiz Harfler & Kurallar</button>
             </div>
             <div class="l1-modal-body" id="l1CoachModalBody"></div>
-        </div>
-    </div>
-
-    <!-- ADAPTİF SEVİYE BELİRLEME SINAVI MODALI -->
-    <div id="placementTestModal" class="streak-modal-overlay" style="display: none;" onclick="if(event.target===this) PlacementTestService.close()">
-        <div class="streak-modal-card placement-modal-card">
-            <div class="streak-modal-header">
-                <div class="streak-modal-title-wrap">
-                    <span class="streak-modal-emoji">🎯</span>
-                    <div>
-                        <h3 class="streak-modal-title">Adaptif Seviye Belirleme Testi</h3>
-                        <p class="streak-modal-sub">12 soruda seviyeni ölç, alt bölümlerin kilidini aç</p>
-                    </div>
-                </div>
-                <button type="button" class="streak-modal-close" onclick="PlacementTestService.close()" aria-label="Kapat">✕</button>
-            </div>
-            <div class="placement-modal-body" id="placementModalBody"></div>
         </div>
     </div>
 
