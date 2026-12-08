@@ -64,6 +64,15 @@ function extractSpeedMatchPool() {
         }
     }
 
+    // Akıllı Arcade Havuzu: Öğrenilen/zorlanılan kelimeler ve kullanıcının aktif seviyesi önceliklendirilir
+    const smartInfo = (typeof SRSService !== 'undefined' && typeof SRSService.getSmartArcadePool === 'function')
+        ? SRSService.getSmartArcadePool(rawList)
+        : null;
+    const priorityWordSet = new Set(
+        smartInfo ? smartInfo.priority.map(x => String(x.word || '').replace(/\([^)]*\)/g, '').split(',')[0].trim().toLowerCase()) : []
+    );
+    const priorityEntries = [];
+
     rawList.forEach(item => {
         if (!item || !item.word || !item.meaning) return;
         // Parantez içi ekleri ve alternatif virgülleri temizle
@@ -77,7 +86,9 @@ function extractSpeedMatchPool() {
                 seen.add(key);
                 const entry = { en, tr, level };
 
-                if (level === 'A1') {
+                if (priorityWordSet.has(key)) {
+                    priorityEntries.push(entry);
+                } else if (level === 'A1') {
                     if (en.length <= 5) pools.A1_short.push(entry);
                     else pools.A1_rest.push(entry);
                 } else if (level === 'A2') {
@@ -96,6 +107,7 @@ function extractSpeedMatchPool() {
     });
 
     // Her seviyeyi kendi içinde rastgele karıştır
+    shuffleArray(priorityEntries);
     shuffleArray(pools.A1_short);
     shuffleArray(pools.A1_rest);
     shuffleArray(pools.A2);
@@ -103,8 +115,9 @@ function extractSpeedMatchPool() {
     shuffleArray(pools.B2);
     shuffleArray(pools.C1);
 
-    // Kesin Kolaydan Zora Sıralama: Kolay A1 -> Standart A1 -> A2 -> B1 -> B2 -> C1
+    // Öncelik: Kullanıcının öğrendiği/zorlandığı kelimeler -> Kolaydan Zora CEFR
     return [
+        ...priorityEntries,
         ...pools.A1_short,
         ...pools.A1_rest,
         ...pools.A2,

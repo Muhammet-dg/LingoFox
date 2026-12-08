@@ -59,6 +59,23 @@ function prepareTieredPools() {
         }
     }
 
+    // Akıllı Arcade Havuzu: Öğrenilen/zorlanılan kelimeler ve aktif CEFR seviyesi öne alınır
+    if (typeof SRSService !== 'undefined' && typeof SRSService.getSmartArcadePool === 'function') {
+        const smart = SRSService.getSmartArcadePool(rawList);
+        if (smart && Array.isArray(smart.combined) && smart.combined.length > 0) {
+            rawList = smart.combined;
+        }
+    }
+
+    const priorityEnSet = new Set();
+    if (typeof SRSService !== 'undefined' && typeof SRSService.getSmartArcadePool === 'function') {
+        const smartP = SRSService.getSmartArcadePool(rawList);
+        (smartP.priority || []).forEach(p => {
+            const cw = String(p.word || '').replace(/\([^)]*\)/g, '').split(/[,/]/)[0].trim().toLowerCase();
+            if (cw) priorityEnSet.add(cw);
+        });
+    }
+
     rawList.forEach(item => {
         if (!item || !item.word || !item.meaning) return;
         // Sadece temiz tek kelimelik İngilizce kelimeleri al (boşluk veya özel sembol içermeyen)
@@ -104,15 +121,24 @@ function prepareTieredPools() {
         return arr;
     };
 
-    // Tier 1 için: Oyuncunun ilk karşılaştığı kelimeler 3 harfli çok kolay kelimeler olsun, ardından 4 harfliler gelsin
-    shuffle(tier1_3chars);
-    shuffle(tier1_4chars);
-    tiers[1] = [...tier1_3chars, ...tier1_4chars];
+    const prioritizeAndShuffle = (arr) => {
+        const prio = [];
+        const norm = [];
+        arr.forEach(item => {
+            if (priorityEnSet.has(item.en)) prio.push(item);
+            else norm.push(item);
+        });
+        shuffle(prio);
+        shuffle(norm);
+        return [...prio, ...norm];
+    };
 
-    shuffle(tiers[2]);
-    shuffle(tiers[3]);
-    shuffle(tiers[4]);
-    shuffle(tiers[5]);
+    // Tier 1 için: Öğrenilen/zorlanılan kelimeler en önde, sonra 3 harfliler ve 4 harfliler
+    tiers[1] = [...prioritizeAndShuffle(tier1_3chars), ...prioritizeAndShuffle(tier1_4chars)];
+    tiers[2] = prioritizeAndShuffle(tiers[2]);
+    tiers[3] = prioritizeAndShuffle(tiers[3]);
+    tiers[4] = prioritizeAndShuffle(tiers[4]);
+    tiers[5] = prioritizeAndShuffle(tiers[5]);
 
     typingRushState.tiers = tiers;
     typingRushState.tierIndices = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };

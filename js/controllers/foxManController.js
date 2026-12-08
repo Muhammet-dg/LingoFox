@@ -46,6 +46,14 @@ function extractFoxManPool() {
         }
     }
 
+    const smartInfo = (typeof SRSService !== 'undefined' && typeof SRSService.getSmartArcadePool === 'function')
+        ? SRSService.getSmartArcadePool(rawList)
+        : null;
+    const priorityWordSet = new Set(
+        smartInfo ? smartInfo.priority.map(x => String(x.word || '').replace(/\([^)]*\)/g, '').split(',')[0].trim().toLowerCase()) : []
+    );
+    const priorityEntries = [];
+
     rawList.forEach(item => {
         if (!item || !item.word || !item.meaning) return;
         const en = item.word.replace(/\([^)]*\)/g, '').split(',')[0].trim();
@@ -64,7 +72,9 @@ function extractFoxManPool() {
                     length: en.length
                 };
 
-                if (level === 'A1') {
+                if (priorityWordSet.has(key)) {
+                    priorityEntries.push(wordEntry);
+                } else if (level === 'A1') {
                     if (en.length <= 5) rawTiers.A1_short.push(wordEntry);
                     else rawTiers.A1_rest.push(wordEntry);
                 } else if (level === 'A2') {
@@ -91,6 +101,7 @@ function extractFoxManPool() {
         return arr;
     };
 
+    shuffle(priorityEntries);
     shuffle(rawTiers.A1_short);
     shuffle(rawTiers.A1_rest);
     shuffle(rawTiers.A2);
@@ -98,8 +109,9 @@ function extractFoxManPool() {
     shuffle(rawTiers.B2);
     shuffle(rawTiers.C1);
 
-    // Kesin kolaydan zora hiyerarşisi: A1 (Kısa) -> A1 (Standart) -> A2 -> B1 -> B2 -> C1
+    // Öncelik: Kullanıcının öğrendiği/zorlandığı kelimeler -> Kolaydan Zora CEFR
     return [
+        ...priorityEntries,
         ...rawTiers.A1_short,
         ...rawTiers.A1_rest,
         ...rawTiers.A2,
