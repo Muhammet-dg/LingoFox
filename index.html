@@ -144,6 +144,12 @@
 
             <!-- Sağ: Seri, Ses, Tema, İstatistik -->
             <div class="app-bar-actions">
+                <!-- Günlük Pratik Serisi (Üst Bar Kompakt Rozeti) -->
+                <button type="button" class="header-streak-pill" id="streakBadgeBtn" onclick="openStreakModal()" title="Günlük Pratik Serisi" aria-label="Günlük Pratik Serisi">
+                    <span class="header-streak-flame" aria-hidden="true">🔥</span>
+                    <span class="streak-count" id="streakCount">0</span>
+                </button>
+
                 <!-- Tema Değiştirici (Gece / Gündüz Geçiş Switch - Akıcı & Donmasız) -->
                 <label id="theme-toggle-button" title="Tema Değiştir (Gece / Gündüz)" aria-label="Tema Değiştir">
                     <input type="checkbox" id="toggle">
@@ -229,21 +235,7 @@
 
                         <!-- Araçlar Listesi (3D Dokunsal Butonlar) -->
                         <div class="tools-panel-grid">
-                            <!-- 1. Günlük Pratik Serisi -->
-                            <button class="tool-item-card" id="streakBadgeBtn" onclick="openStreakFromTools(event)" role="menuitem" title="Günlük Pratik Serisi">
-                                <div class="tool-item-icon-box flame-box">
-                                    <span class="tool-emoji">🔥</span>
-                                </div>
-                                <div class="tool-item-info">
-                                    <div class="tool-item-name">Pratik Serisi</div>
-                                    <div class="tool-item-desc">Serini koru, her gün pratik yap</div>
-                                </div>
-                                <div class="tool-item-pill flame-pill">
-                                    <span class="streak-count" id="streakCount">0</span> <span class="streak-lbl">Gün</span>
-                                </div>
-                            </button>
-
-                            <!-- 2. Günlük Görevler -->
+                            <!-- 1. Günlük Görevler -->
                             <button class="tool-item-card" id="dailyQuestsBtn" onclick="openQuestsFromTools(event)" role="menuitem" title="Günlük Görevler">
                                 <div class="tool-item-icon-box quest-box">
                                     <span class="tool-emoji">🎯</span>

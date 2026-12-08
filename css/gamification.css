@@ -1718,3 +1718,51 @@
     background: rgba(239, 68, 68, 0.15);
     color: #ef4444;
 }
+
+
+/* Üst Bar Kompakt Günlük Seri Rozeti */
+.header-streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    background: rgba(249, 115, 22, 0.12);
+    color: #ea580c;
+    font-weight: 800;
+    font-size: 0.85rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .header-streak-pill {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: rgba(251, 146, 60, 0.38);
+    color: #fb923c;
+}
+
+.header-streak-pill:hover {
+    transform: translateY(-1px);
+    background: rgba(249, 115, 22, 0.22);
+    border-color: rgba(249, 115, 22, 0.55);
+}
+
+.header-streak-pill:active {
+    transform: scale(0.96);
+}
+
+.header-streak-flame {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+@media (max-width: 480px) {
+    .header-streak-pill {
+        padding: 4px 9px;
+        font-size: 0.8rem;
+        gap: 4px;
+    }
+}
