@@ -301,30 +301,6 @@
                                 <div class="tool-switch-pill is-on" id="soundSwitchStatus">Açık</div>
                             </button>
 
-                            <!-- 6. Başarılar & Kupalar -->
-                            <button class="tool-item-card" id="achievementsBtn" onclick="openAchievementsFromTools(event)" role="menuitem" title="Başarılar & Kupalar">
-                                <div class="tool-item-icon-box quest-box">
-                                    <span class="tool-emoji">🏆</span>
-                                </div>
-                                <div class="tool-item-info">
-                                    <div class="tool-item-name">Kupa & Başarılar</div>
-                                    <div class="tool-item-desc">Kazanılan rozetler ve hedefler</div>
-                                </div>
-                                <div class="tool-item-pill quest-pill" id="achievementsBadgeCount">0/13</div>
-                            </button>
-
-                            <!-- 7. Tilki Maskotu & Odası -->
-                            <button class="tool-item-card" id="mascotClosetBtn" onclick="openMascotFromTools(event)" role="menuitem" title="Tilki Maskotu & Odası">
-                                <div class="tool-item-icon-box flame-box">
-                                    <span class="tool-emoji">🦊</span>
-                                </div>
-                                <div class="tool-item-info">
-                                    <div class="tool-item-name">Tilki Maskotu</div>
-                                    <div class="tool-item-desc">Sev, giydir ve durumunu gör</div>
-                                </div>
-                                <div class="tool-item-pill flame-pill user-xp-display" id="toolsMascotStatusPill">0 XP</div>
-                            </button>
-
                             <!-- 8. Kelime Hakimiyeti -->
                             <button class="tool-item-card" id="masteryMatrixBtn" onclick="openMasteryFromTools(event)" role="menuitem" title="Kelime Hakimiyet Matrisi">
                                 <div class="tool-item-icon-box quest-box">
@@ -1706,44 +1682,6 @@
         </div>
     </div>
 
-    <!-- 🦊 MASCOT CLOSET MODAL -->
-    <div id="mascotModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) MascotService.closeModal()">
-        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
-            <div class="lingofox-modal-header">
-                <div class="lingofox-modal-title-group">
-                    <span class="lingofox-modal-header-icon">🦊</span>
-                    <div>
-                        <div class="lingofox-modal-title">LingoFox Maskot Odası</div>
-                        <div class="lingofox-modal-subtitle">Tilkini sev, besle ve XP ile giydir</div>
-                    </div>
-                </div>
-                <button class="lingofox-modal-close-btn" onclick="MascotService.closeModal()" title="Kapat">✕</button>
-            </div>
-            <div class="lingofox-modal-body" id="mascotModalContent">
-                <!-- MascotService.renderModalContent() tarafından çizilir -->
-            </div>
-        </div>
-    </div>
-
-    <!-- 🏆 ACHIEVEMENTS & TROPHIES MODAL -->
-    <div id="achievementsModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) AchievementService.closeModal()">
-        <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
-            <div class="lingofox-modal-header">
-                <div class="lingofox-modal-title-group">
-                    <span class="lingofox-modal-header-icon">🏆</span>
-                    <div>
-                        <div class="lingofox-modal-title">Başarılar & Kupalar</div>
-                        <div class="lingofox-modal-subtitle">Hedefleri tamamla, XP ve madalyalar kazan</div>
-                    </div>
-                </div>
-                <button class="lingofox-modal-close-btn" onclick="AchievementService.closeModal()" title="Kapat">✕</button>
-            </div>
-            <div class="lingofox-modal-body" id="achievementsModalContent">
-                <!-- AchievementService.renderModalContent() tarafından çizilir -->
-            </div>
-        </div>
-    </div>
-
     <!-- 💾 DATA BACKUP & RESTORE MODAL -->
     <div id="backupModal" class="lingofox-modal-backdrop" onclick="if(event.target === this) BackupService.closeModal()">
         <div class="lingofox-modal-dialog" onclick="event.stopPropagation()">
@@ -1849,8 +1787,6 @@
     <script defer src="js/services/questService.js"></script>
     <script defer src="js/services/mistakeService.js"></script>
     <script defer src="js/services/notificationService.js"></script>
-    <script defer src="js/services/mascotService.js"></script>
-    <script defer src="js/services/achievementService.js"></script>
     <script defer src="js/services/backupService.js"></script>
     <script defer src="js/services/l1CoachService.js"></script>
     <script defer src="js/services/contextEngine.js"></script>

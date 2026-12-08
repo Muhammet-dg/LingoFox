@@ -199,9 +199,8 @@ window.addEventListener('popstate', (e) => {
         document.getElementById('mistakeModal'),
         document.getElementById('streakModalBackdrop'),
         document.getElementById('masteryModal'),
-        document.getElementById('mascotModal'),
-        document.getElementById('achievementsModal'),
-        document.getElementById('backupModal')
+        document.getElementById('backupModal'),
+        document.getElementById('l1CoachModal')
     ];
     let modalClosed = false;
     openModals.forEach(m => {
@@ -288,22 +287,6 @@ function openMistakesFromTools(e) {
     if (e) e.stopPropagation();
     closeToolsMenu();
     if (typeof openMistakeModal === 'function') openMistakeModal();
-}
-
-function openAchievementsFromTools(e) {
-    if (e) e.stopPropagation();
-    closeToolsMenu();
-    if (typeof AchievementService !== 'undefined' && AchievementService.openModal) {
-        AchievementService.openModal();
-    }
-}
-
-function openMascotFromTools(e) {
-    if (e) e.stopPropagation();
-    closeToolsMenu();
-    if (typeof MascotService !== 'undefined' && MascotService.openModal) {
-        MascotService.openModal();
-    }
 }
 
 function openMasteryFromTools(e) {
@@ -809,17 +792,6 @@ window.addEventListener("DOMContentLoaded", () => {
     // 📓 Hata Defteri Rozetini Güncelle
     if (typeof MistakeService !== 'undefined') {
         MistakeService.updateBadge();
-    }
-
-    // 🦊 LingoFox Maskot Kartını Çiz
-    if (typeof MascotService !== 'undefined') {
-        MascotService.renderWidget();
-    }
-
-    // 🏆 Başarılar Servisini Başlat & Rozetleri Güncelle
-    if (typeof AchievementService !== 'undefined') {
-        AchievementService.checkAchievements('init');
-        AchievementService.updateBadge();
     }
 
     // Başlangıç ses ikonlarını ve durum hapını senkronize et

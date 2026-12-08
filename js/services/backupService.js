@@ -11,8 +11,6 @@ class BackupService {
         'lingofox_streak',
         'lingofox_user_xp',
         'lingofox_mistakes',
-        'lingofox_achievements_v1',
-        'lingofox_mascot_v1',
         'lingofox_notifications_enabled',
         'lingofox_typing_rush_best',
         'lingofox_speed_match_best',
