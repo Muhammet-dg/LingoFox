@@ -959,16 +959,47 @@
     -webkit-overflow-scrolling: touch;
 }
 
-/* Custom Sleek Scrollbar for Modal */
-.streak-modal::-webkit-scrollbar {
-    width: 5px;
+/* Custom Sleek Scrollbar for Modal (Temaya uyumlu, köşelerden taşmayan ince çubuk) */
+.streak-modal {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(129, 140, 248, 0.24) transparent;
 }
+
+.streak-modal::-webkit-scrollbar {
+    width: 4px;
+}
+
 .streak-modal::-webkit-scrollbar-track {
     background: transparent;
+    margin: 16px 0;
 }
+
 .streak-modal::-webkit-scrollbar-thumb {
-    background: var(--border-color);
+    background: rgba(129, 140, 248, 0.24);
     border-radius: 999px;
+}
+
+.streak-modal::-webkit-scrollbar-thumb:hover {
+    background: rgba(129, 140, 248, 0.48);
+}
+
+[data-theme="light"] .streak-modal {
+    scrollbar-color: rgba(99, 102, 241, 0.22) transparent;
+}
+
+[data-theme="light"] .streak-modal::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.22);
+}
+
+@media (max-width: 768px) {
+    .streak-modal {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .streak-modal::-webkit-scrollbar {
+        display: none;
+        width: 0;
+    }
 }
 
 .streak-modal-backdrop.active .streak-modal {

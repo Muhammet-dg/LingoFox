@@ -5,20 +5,11 @@
 /* Google Fonts are preloaded in index.html to avoid CSS blocking waterfall */
 
 /* ========================================================================= */
-/* --- GLOBAL MODERN SCROLLBAR (ÇİRKİN BEYAZ SCROLLBAR'I YOK ETME) --- */
+/* --- GLOBAL MODERN SCROLLBAR (SAYFA TEMASINA UYUMLU İNCE SCROLLBAR) --- */
 /* ========================================================================= */
-:root {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-
-:root[data-theme="light"] {
-    scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
-}
-
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -26,20 +17,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(129, 140, 248, 0.22);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(129, 140, 248, 0.42);
 }
 
 [data-theme="light"] ::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(99, 102, 241, 0.22);
 }
 
 [data-theme="light"] ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(99, 102, 241, 0.4);
 }
 
 /* CSS custom properties for rotating border gradient */
