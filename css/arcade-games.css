@@ -1667,6 +1667,15 @@ body.in-arcade-mode .app-container {
     --accent-color-rgb: 14, 165, 233;
 }
 
+/* Tuzak Avcısı & Ses Avcısı: Geri / Ana Menü Çıkış Butonu Her Ekranda Görünür */
+#trapBlitzView .arcade-inline-back-btn,
+#soundSniperView .arcade-inline-back-btn {
+    display: inline-flex !important;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
 /* Typing Rush Hafıza Modu Anahtarı */
 .tr-memory-toggle-btn {
     border: 1px solid rgba(236, 72, 153, 0.35);

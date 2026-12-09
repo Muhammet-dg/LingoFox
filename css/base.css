@@ -680,6 +680,15 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
     }
 }
 
+/* Oyun ve Etkinliklerde Üst Bar (Araçlar, Seri, Tema) Gizlenir */
+body.in-activity-mode .top-app-bar {
+    display: none !important;
+}
+
+body.in-activity-mode .app-container {
+    padding-top: max(14px, env(safe-area-inset-top, 14px)) !important;
+}
+
 /* Klavye Erişilebilirliği (A11y Focus-Visible) */
 button:focus-visible,
 a:focus-visible,

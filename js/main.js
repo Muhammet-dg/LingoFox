@@ -116,6 +116,15 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
 
     // Her sayfa geçişinde önceki ekranın tüm arka plan süreçlerini temizle
     cleanupActiveScreen();
+    if (typeof closeToolsMenu === 'function') closeToolsMenu();
+
+    // Oyun ve etkinlik ekranlarında üst çubuğu (Araçlar, Seri, Tema) gizleyerek odak modu aç
+    const ACTIVITY_VIEWS = new Set([
+        'quizView', 'resultView', 'dictationView', 'speakingView',
+        'scrambleView', 'speedMatchView', 'typingRushView', 'foxManView',
+        'trapBlitzView', 'soundSniperView'
+    ]);
+    document.body.classList.toggle('in-activity-mode', ACTIVITY_VIEWS.has(toId));
 
     // Quiz ve Düşen Kelimeler ekranlarında kilitli tam ekran görünüm
     document.body.classList.toggle('in-quiz-mode', toId === 'quizView');
