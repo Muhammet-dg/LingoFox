@@ -1133,8 +1133,22 @@
 
 .streak-week-strip {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
+}
+
+@media (max-width: 380px) {
+    .streak-modal {
+        padding: 18px 14px 16px;
+    }
+    .streak-week-strip {
+        gap: 3px;
+    }
+    .week-day-circle {
+        width: 26px;
+        height: 26px;
+        font-size: 0.72rem;
+    }
 }
 
 .streak-week-day {

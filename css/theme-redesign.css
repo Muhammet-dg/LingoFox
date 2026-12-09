@@ -461,6 +461,20 @@ h1, h2, h3, h4,
     .tools-dropdown-panel {
         width: min(256px, calc(100vw - 20px)) !important;
     }
+    .card .cat-content {
+        padding: 12px !important;
+    }
+    .card .cat-top {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .card .cat-level-pill {
+        font-size: 0.66rem !important;
+        padding: 2px 7px !important;
+    }
+    .card .cat-badge-mini {
+        font-size: 0.68rem !important;
+    }
 }
 
 .tools-panel-header,
@@ -1144,6 +1158,9 @@ h1, h2, h3, h4,
 #sectionsView .lmd-Controls-row {
     display: flex;
     flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    min-width: 0;
     gap: 12px !important;
     padding-top: 4px;
     border-top: 1px solid var(--border-subtle);
@@ -1152,6 +1169,9 @@ h1, h2, h3, h4,
 #sectionsView .lmd-filter-chips {
     display: flex;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 6px !important;
     flex-wrap: nowrap !important;
     overflow-x: auto;
