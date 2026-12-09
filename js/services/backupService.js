@@ -15,6 +15,8 @@ class BackupService {
         'lingofox_typing_rush_best',
         'lingofox_speed_match_best',
         'lingofox_foxman_best',
+        'lingofox_trap_blitz_best',
+        'lingofox_sound_sniper_best',
         'lingofox_map_layout',
         'lingofox_srs_v1',
         'lingofox_lesson_mode',

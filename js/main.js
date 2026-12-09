@@ -72,6 +72,16 @@ function cleanupActiveScreen() {
         if (typeof scrambleState !== 'undefined' && scrambleState) {
             scrambleState.isChecked = false;
         }
+
+        // Trap Blitz
+        if (typeof stopTrapBlitzGame === 'function') {
+            stopTrapBlitzGame();
+        }
+
+        // Sound Sniper
+        if (typeof stopSoundSniperGame === 'function') {
+            stopSoundSniperGame();
+        }
     } catch (e) {
         console.warn("Controller cleanup error:", e);
     }

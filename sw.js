@@ -2,7 +2,7 @@
 // --- LINGOFOX HIGH-PERFORMANCE SERVICE WORKER (PWA & NOTIFICATIONS) ---
 // =========================================================================
 
-const CACHE_NAME = 'lingofox-cache-v12';
+const CACHE_NAME = 'lingofox-cache-v13';
 
 // Pre-cached critical assets for instant, 60 FPS offline boot
 const STATIC_ASSETS = [
@@ -42,6 +42,8 @@ const STATIC_ASSETS = [
     './js/controllers/speedMatchController.js',
     './js/controllers/typingRushController.js',
     './js/controllers/foxManController.js',
+    './js/controllers/trapBlitzController.js',
+    './js/controllers/soundSniperController.js',
     './js/controllers/streakModalController.js',
     './icons/icon.svg',
     './icons/icon-192.png',

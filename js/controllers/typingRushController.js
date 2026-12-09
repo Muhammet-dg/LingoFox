@@ -26,6 +26,7 @@ const typingRushState = {
     animFrameId: null,
     lastFrameTime: 0,
     isPlaying: false,
+    memoryMode: false,
     currentStageHeight: 480
 };
 
@@ -307,10 +308,15 @@ function spawnFallingWord() {
         }
     }
 
-    // DOM Elementi oluştur: İngilizce kelime üstte büyük ve belirgin, Türkçe anlamı altta ipucu olarak
+    // DOM Elementi oluştur: Hafıza Modunda sadece Türkçe + ilk harf maskesi, normalde EN + TR
     const wordEl = document.createElement("div");
-    wordEl.className = `falling-word tier-${item.tier || 1}`;
-    wordEl.innerHTML = `<span class="fw-text">${item.en.toUpperCase()}</span><span class="fw-hint">${item.tr}</span>`;
+    wordEl.className = `falling-word tier-${item.tier || 1}${typingRushState.memoryMode ? ' is-memory-card' : ''}`;
+    if (typingRushState.memoryMode) {
+        const masked = item.en.charAt(0).toUpperCase() + " " + "_ ".repeat(Math.max(1, item.en.length - 1)).trim();
+        wordEl.innerHTML = `<span class="fw-text">${item.tr}</span><span class="fw-hint fw-mask-hint">${masked}</span>`;
+    } else {
+        wordEl.innerHTML = `<span class="fw-text">${item.en.toUpperCase()}</span><span class="fw-hint">${item.tr}</span>`;
+    }
     wordEl.style.left = `${randomXPercent}%`;
     wordEl.style.transform = `translate3d(-50%, 8px, 0)`;
 
@@ -623,10 +629,11 @@ function destroyWord(item) {
         pronounceSentence(item.en, 1.2);
     }
 
-    // Skor hesaplama: Kelime harf uzunluğu ve yükseklik riski bonusu
+    // Skor hesaplama: Kelime harf uzunluğu ve yükseklik riski bonusu (Hafıza Modunda 2x!)
     const letterBonus = Math.max(1, item.en.length) * 15;
     const heightBonus = Math.max(40, Math.round(item.y / 3));
-    const earnedPoints = 80 + letterBonus + heightBonus;
+    const basePoints = 80 + letterBonus + heightBonus;
+    const earnedPoints = typingRushState.memoryMode ? basePoints * 2 : basePoints;
     typingRushState.score += earnedPoints;
     typingRushState.wordsDestroyed++;
 
@@ -807,11 +814,25 @@ function exitTypingRushToMenu() {
     backToMainMenu();
 }
 
+function toggleTypingRushMemoryMode() {
+    typingRushState.memoryMode = !typingRushState.memoryMode;
+    const btn = document.getElementById("trMemoryModeBtn");
+    if (btn) {
+        btn.classList.toggle("active", typingRushState.memoryMode);
+        btn.innerText = typingRushState.memoryMode ? "🧠 Hafıza: AÇIK (2x)" : "🧠 Hafıza (2x)";
+    }
+    if (typeof playSound === "function") playSound("click");
+    if (typingRushState.isPlaying) {
+        startTypingRushGame();
+    }
+}
+
 // Global Window Nesnesine Bağla
 if (typeof window !== 'undefined') {
     window.typingRushState = typingRushState;
     window.openTypingRushMode = openTypingRushMode;
     window.startTypingRushGame = startTypingRushGame;
+    window.toggleTypingRushMemoryMode = toggleTypingRushMemoryMode;
     window.handleTypingInput = handleTypingInput;
     window.handleTypingKeyDown = handleTypingKeyDown;
     window.restartTypingRush = restartTypingRush;
