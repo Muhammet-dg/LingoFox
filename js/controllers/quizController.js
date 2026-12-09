@@ -34,9 +34,11 @@ function setQuizLessonMode(mode) {
 }
 
 function updateLessonModeToggleUI() {
+    const modeRow = document.getElementById("quizModeRow");
     const toggleWrap = document.getElementById("quizModeToggle");
     const microBtn = document.getElementById("modeMicroBtn");
     const classicBtn = document.getElementById("modeClassicBtn");
+    if (modeRow) modeRow.style.display = isSRSMode ? "none" : "flex";
     if (toggleWrap) toggleWrap.style.display = isSRSMode ? "none" : "inline-flex";
     if (microBtn) microBtn.classList.toggle("active", getLessonMode() === 'micro');
     if (classicBtn) classicBtn.classList.toggle("active", getLessonMode() === 'classic');
@@ -386,7 +388,7 @@ function renderQuestion(isNextSlide = true) {
     // Soru sayacı
     const counterEl = document.getElementById("questionCounter");
     if (counterEl) {
-        counterEl.innerText = `Soru ${currentIndex + 1} / ${quizQuestions.length}`;
+        counterEl.innerText = `${currentIndex + 1} / ${quizQuestions.length}`;
     }
 
     // Smooth Progress Bar güncellemesi
@@ -808,7 +810,7 @@ function renderMicroStep(isNextSlide = true) {
 
     const counterEl = document.getElementById("questionCounter");
     if (counterEl) {
-        counterEl.innerText = `Adım ${microStepIndex + 1} / ${microSteps.length}`;
+        counterEl.innerText = `${microStepIndex + 1} / ${microSteps.length}`;
     }
 
     const progBar = document.getElementById("progressBar");

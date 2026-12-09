@@ -1328,25 +1328,33 @@
 }
 
 /* 2. Mikro-Ders Mod Seçici & Faz Göstergesi */
+.quiz-mode-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
 .quiz-mode-toggle {
     display: inline-flex;
     align-items: center;
-    background: rgba(148, 163, 184, 0.16);
+    background: rgba(148, 163, 184, 0.14);
     border: 1px solid var(--border-color);
     border-radius: 999px;
     padding: 3px;
-    gap: 3px;
+    gap: 4px;
 }
 
 .quiz-mode-btn {
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 6px 13px;
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.18s ease;
 }
 
@@ -1360,9 +1368,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin: 10px 0 12px;
-    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
 }
 
 .micro-group-badge {
@@ -1405,14 +1414,14 @@
 }
 
 .micro-context-box {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(99, 102, 241, 0.08);
-    border: 1px solid rgba(99, 102, 241, 0.22);
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--card-bg, rgba(30, 41, 59, 0.72));
+    border: 1px solid rgba(99, 102, 241, 0.28);
     text-align: left;
     width: 100%;
-    max-width: 440px;
+    flex-shrink: 0;
 }
 
 .micro-collocation-row {

@@ -717,31 +717,31 @@ body.view-transitioning {
 }
 
 body.in-quiz-mode .app-container {
-    height: calc(100dvh - 58px);
-    max-height: calc(100dvh - 58px);
-    padding-top: 10px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    height: 100dvh;
+    max-height: none;
+    padding-top: max(12px, env(safe-area-inset-top, 12px));
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-y: auto;
 }
 
 #quizView.active {
     display: flex !important;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     flex: 1;
-    height: 100%;
-    max-height: calc(100dvh - 80px);
-    overflow: clip;
-    padding: 2px 4px 6px;
-    gap: 10px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 2px 4px 16px;
+    gap: 12px;
 }
 
 .quiz-top-header {
     margin-bottom: 0 !important;
     flex-shrink: 0;
-    gap: 12px;
+    gap: 10px;
 }
 
 .quiz-header-bar {
@@ -750,30 +750,38 @@ body.in-quiz-mode .app-container {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: 8px;
+    min-width: 0;
 }
 
 .quiz-title-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--primary);
     background: var(--primary-light);
     border: 1px solid rgba(99, 102, 241, 0.25);
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: var(--radius-full);
     margin-bottom: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 68%;
 }
 
 .question-counter {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 800;
     color: var(--text-muted);
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    padding: 5px 12px;
+    padding: 6px 12px;
     border-radius: var(--radius-full);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* Smooth Progress Bar (Yağ Gibi Akıcı Dolum) */

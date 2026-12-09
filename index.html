@@ -792,23 +792,22 @@
                 </button>
                 <div class="sections-title-area quiz-header-bar">
                     <div class="quiz-title-badge" id="quizCatBadge">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                        </svg>
                         <span id="quizCategoryName">Category</span>
                     </div>
-                    <div class="quiz-mode-toggle" id="quizModeToggle" role="group" aria-label="Ders Modu">
-                        <button type="button" id="modeMicroBtn" class="quiz-mode-btn active" onclick="setQuizLessonMode('micro')" title="Tanı → Bağlamda Gör → Üret">🎓 Mikro-Ders</button>
-                        <button type="button" id="modeClassicBtn" class="quiz-mode-btn" onclick="setQuizLessonMode('classic')" title="Hızlı 4 şıklı test">⚡ Klasik</button>
-                    </div>
-                    <div class="question-counter" id="questionCounter">Soru 1 / 15</div>
+                    <div class="question-counter" id="questionCounter">1 / 15</div>
                 </div>
             </div>
 
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Ders Modu Seçici (Mikro-Ders / Klasik) -->
+            <div class="quiz-mode-row" id="quizModeRow">
+                <div class="quiz-mode-toggle" id="quizModeToggle" role="group" aria-label="Ders Modu">
+                    <button type="button" id="modeMicroBtn" class="quiz-mode-btn active" onclick="setQuizLessonMode('micro')" title="Tanı → Bağlamda Gör → Üret">🎓 Mikro-Ders</button>
+                    <button type="button" id="modeClassicBtn" class="quiz-mode-btn" onclick="setQuizLessonMode('classic')" title="Hızlı 4 şıklı test">⚡ Klasik</button>
+                </div>
             </div>
 
             <!-- Mikro-Ders Faz Göstergesi (1. Tanı -> 2. Bağlamda Gör -> 3. Üret) -->
@@ -841,7 +840,6 @@
                         <div class="flashcard-center-body">
                             <div class="flashcard-word notranslate" id="frontWord" lang="en" translate="no">Loading...</div>
                             <span class="flashcard-prompt-hint">Doğru Türkçe karşılığını seçin</span>
-                            <div class="micro-context-box" id="microContextBox" style="display: none;"></div>
                         </div>
                     </div>
                     <!-- Back Face -->
@@ -857,6 +855,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Mikro-Ders Bağlam & Örnek Cümle Kutusu (Kartın altında, kesilmeden tam görünür) -->
+            <div class="micro-context-box" id="microContextBox" style="display: none;"></div>
 
             <!-- L1 Sahte Dost & Sessiz Harf Koçu Şeridi -->
             <div id="quizL1CoachSlot" style="display: none;"></div>
