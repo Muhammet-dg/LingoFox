@@ -330,68 +330,42 @@ select,
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
-    will-change: transform;
-    transform: translateZ(0);
 }
 
 .blob-1 {
-    width: 480px;
-    height: 480px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
-    top: -120px;
-    left: -120px;
-    filter: blur(85px);
-    animation: floatBlob1 24s ease-in-out infinite alternate;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.05) 42%, rgba(99, 102, 241, 0) 70%);
+    top: -160px;
+    left: -160px;
 }
 
 .blob-2 {
-    width: 440px;
-    height: 440px;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(14, 165, 233, 0) 70%);
-    bottom: 5%;
-    right: -100px;
-    filter: blur(90px);
-    animation: floatBlob2 28s ease-in-out infinite alternate;
+    width: 580px;
+    height: 580px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0.04) 42%, rgba(14, 165, 233, 0) 70%);
+    bottom: -60px;
+    right: -140px;
 }
 
 .blob-3 {
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.10) 0%, rgba(249, 115, 22, 0) 70%);
-    top: 35%;
-    left: 25%;
-    filter: blur(95px);
-    animation: floatBlob3 32s ease-in-out infinite alternate;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.09) 0%, rgba(249, 115, 22, 0.03) 40%, rgba(249, 115, 22, 0) 70%);
+    top: 32%;
+    left: 20%;
 }
 
 [data-theme="dark"] .blob-1 {
-    background: radial-gradient(circle, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 70%);
-    filter: blur(90px);
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.13) 0%, rgba(45, 212, 191, 0.04) 42%, rgba(45, 212, 191, 0) 70%);
 }
 
 [data-theme="dark"] .blob-2 {
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.14) 0%, rgba(129, 140, 248, 0) 70%);
-    filter: blur(95px);
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.13) 0%, rgba(129, 140, 248, 0.04) 42%, rgba(129, 140, 248, 0) 70%);
 }
 
 [data-theme="dark"] .blob-3 {
-    background: radial-gradient(circle, rgba(251, 146, 60, 0.10) 0%, rgba(251, 146, 60, 0) 70%);
-    filter: blur(100px);
-}
-
-@keyframes floatBlob1 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(50px, 40px) scale(1.1); }
-}
-
-@keyframes floatBlob2 {
-    0% { transform: translate(0, 0) scale(1.05); }
-    100% { transform: translate(-60px, -50px) scale(0.95); }
-}
-
-@keyframes floatBlob3 {
-    0% { transform: translate(0, 0) scale(0.98); }
-    100% { transform: translate(40px, -40px) scale(1.08); }
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 40%, rgba(251, 146, 60, 0) 70%);
 }
 
 /* Headings & Brand Typography Integration (Outfit & Plus Jakarta Sans) */
@@ -421,7 +395,7 @@ h1, h2, h3, h4,
 /* --- MOBİL PWA KÖKTEN PERFORMANS & GPU OPTİMİZASYONU --- */
 /* ========================================================================= */
 @media (max-width: 768px) {
-    /* 1. Mobilde GPU'yu yormayan sıfır CPU tüketimli statik ambient parıltı */
+    /* 1. Mobilde sıfır blur-shader maliyeti ile akıcı 60 FPS ambient parıltı */
     .bg-blob-container {
         display: block !important;
         opacity: 0.85;
@@ -429,7 +403,21 @@ h1, h2, h3, h4,
 
     .bg-blob {
         animation: none !important;
-        filter: blur(75px);
+        filter: none !important;
+    }
+
+    /* 1.5 Mobilde kayan kartlarda ağır backdrop-filter yerine hızlı cam efekti + containment */
+    .card,
+    .dict-word-card,
+    .section-card,
+    .option-btn,
+    .quiz-option-btn,
+    .speed-card,
+    .scramble-prompt-card,
+    .srs-shield-banner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        contain: layout style;
     }
 
     /* 2. Tüm tıklanabilir elemanlara gecikmesiz touch-action (300ms gecikmeyi bitir) */
@@ -667,78 +655,29 @@ button:active:not(:disabled):not(.quiz-option-btn):not(.flashcard-speak-btn):not
 /* ========================================================================= */
 .grain-gradient-bg {
     position: fixed;
-    top: -40px;
-    left: -40px;
-    right: -40px;
-    bottom: -40px;
-    width: calc(100vw + 80px);
-    height: calc(100vh + 80px);
-    height: calc(100lvh + 80px);
-    overflow: hidden;
-    pointer-events: none;
+    inset: 0;
     z-index: 0;
+    pointer-events: none;
     contain: strict;
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(129, 140, 248, 0.45), transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(88, 96, 186, 0.4), transparent 55%),
+        linear-gradient(160deg, #6e76cc 0%, #5860ba 55%, #636bc4 100%);
 }
 
-.grain-gradient-bg .grain-svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+[data-theme="dark"] .grain-gradient-bg {
+    background:
+        radial-gradient(ellipse at 18% 12%, rgba(28, 39, 98, 0.85), transparent 55%),
+        radial-gradient(ellipse at 82% 88%, rgba(19, 25, 66, 0.9), transparent 55%),
+        linear-gradient(165deg, #0d1333 0%, #070a1e 58%, #0a0f2c 100%);
 }
 
-/* GÜNDÜZ MODU (LIGHT / DAY) */
-.grain-base-rect,
-[data-theme="light"] .grain-base-rect {
-    fill: #6e76cc;
-}
-
-.grain-rect-grad1,
-[data-theme="light"] .grain-rect-grad1 {
-    fill: url(#creaticaLinearGrad1);
-}
-
-.grain-rect-grad2,
-[data-theme="light"] .grain-rect-grad2 {
-    fill: url(#creaticaLinearGrad2);
-}
-
-.grain-rect-grad3,
-[data-theme="light"] .grain-rect-grad3 {
-    fill: url(#creaticaLinearGrad3);
-}
-
-.grain-noise-rect,
-[data-theme="light"] .grain-noise-rect {
-    opacity: 0.32;
-    mix-blend-mode: overlay;
-    fill: url(#creaticaGrainPattern);
-}
-
-/* GECE MODU (DARK / NIGHT) */
-[data-theme="dark"] .grain-base-rect {
-    fill: #070a1e;
-}
-
-[data-theme="dark"] .grain-rect-grad1 {
-    fill: url(#creaticaLinearGradDark1);
-}
-
-[data-theme="dark"] .grain-rect-grad2 {
-    fill: url(#creaticaLinearGradDark2);
-}
-
-[data-theme="dark"] .grain-rect-grad3 {
-    fill: url(#creaticaLinearGradDark3);
-}
-
-[data-theme="dark"] .grain-noise-rect {
-    opacity: 0.28;
-    mix-blend-mode: overlay;
-    fill: url(#creaticaGrainPattern);
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Klavye Erişilebilirliği (A11y Focus-Visible) */
