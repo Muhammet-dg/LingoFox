@@ -387,10 +387,16 @@
     display: block;
 }
 
-/* Forward Page Transition: Outgoing slides left, Incoming slides from right (Simultaneous!) */
+/* Forward Page Transition: Outgoing fades/slides smoothly out of flow so incoming renders at top with zero layout jump */
 .view.page-slide-exit-forward {
     display: block !important;
-    animation: pageSlideExitForward 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: absolute !important;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto !important;
+    z-index: 1;
+    animation: pageSlideExitForward 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     pointer-events: none;
 }
 
@@ -401,19 +407,21 @@
     }
     100% {
         opacity: 0;
-        transform: translate3d(-32px, 0, 0) scale(0.965);
+        transform: translate3d(-16px, 0, 0) scale(0.98);
     }
 }
 
 .view.page-slide-enter-forward {
     display: block !important;
-    animation: pageSlideEnterForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    position: relative;
+    z-index: 2;
+    animation: pageSlideEnterForward 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes pageSlideEnterForward {
     0% {
         opacity: 0;
-        transform: translate3d(36px, 0, 0) scale(0.98);
+        transform: translate3d(18px, 0, 0) scale(0.99);
     }
     100% {
         opacity: 1;
@@ -421,10 +429,16 @@
     }
 }
 
-/* Backward Page Transition: Outgoing slides right, Incoming slides from left (Simultaneous!) */
+/* Backward Page Transition */
 .view.page-slide-exit-backward {
     display: block !important;
-    animation: pageSlideExitBackward 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: absolute !important;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto !important;
+    z-index: 1;
+    animation: pageSlideExitBackward 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     pointer-events: none;
 }
 
@@ -435,19 +449,21 @@
     }
     100% {
         opacity: 0;
-        transform: translate3d(32px, 0, 0) scale(0.965);
+        transform: translate3d(16px, 0, 0) scale(0.98);
     }
 }
 
 .view.page-slide-enter-backward {
     display: block !important;
-    animation: pageSlideEnterBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    position: relative;
+    z-index: 2;
+    animation: pageSlideEnterBackward 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes pageSlideEnterBackward {
     0% {
         opacity: 0;
-        transform: translate3d(-36px, 0, 0) scale(0.98);
+        transform: translate3d(-18px, 0, 0) scale(0.99);
     }
     100% {
         opacity: 1;
@@ -1613,9 +1629,11 @@
 }
 
 .section-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
 }
 
 .section-card {
@@ -1777,8 +1795,13 @@
 }
 
 .filter-select option {
-    background: #0b0f19;
-    color: #f8fafc;
+    background: var(--bg-surface, #ffffff);
+    color: var(--text-main, #0f172a);
+}
+
+[data-theme="dark"] .filter-select option {
+    background: #1D2026;
+    color: #ECEDEF;
 }
 
 /* --- MODERN GAMIFIED VOCABULARY LIST --- */
@@ -1786,12 +1809,14 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-height: calc(100dvh - 195px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 6px 8px 48px 4px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0 36px 0;
+}
+
+#dictLoadMoreWrap {
+    grid-column: 1 / -1;
+    width: 100%;
 }
 
 .dict-word-list::-webkit-scrollbar {
@@ -1965,53 +1990,53 @@
 .dict-word-badge {
     font-family: var(--font-heading);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 700;
     padding: 3px 9px;
     border-radius: var(--radius-full);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.14));
     color: var(--text-main);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border-color);
     white-space: nowrap;
 }
 
 .dict-word-badge.cat-a1 {
-    background: rgba(59, 130, 246, 0.16);
-    color: #60a5fa;
-    border-color: rgba(59, 130, 246, 0.35);
+    background: var(--lvl-a1-bg, rgba(59, 130, 246, 0.16));
+    color: var(--lvl-a1-fg, #2563eb);
+    border-color: transparent;
 }
 
 .dict-word-badge.cat-a2 {
-    background: rgba(6, 182, 212, 0.16);
-    color: #22d3ee;
-    border-color: rgba(6, 182, 212, 0.35);
+    background: var(--lvl-a2-bg, rgba(6, 182, 212, 0.16));
+    color: var(--lvl-a2-fg, #059669);
+    border-color: transparent;
 }
 
 .dict-word-badge.cat-b1 {
-    background: rgba(16, 185, 129, 0.16);
-    color: #34d399;
-    border-color: rgba(16, 185, 129, 0.35);
+    background: var(--lvl-b1-bg, rgba(16, 185, 129, 0.16));
+    color: var(--lvl-b1-fg, #7c5810);
+    border-color: transparent;
 }
 
 .dict-word-badge.cat-b2 {
-    background: rgba(245, 158, 11, 0.16);
-    color: #fbbf24;
-    border-color: rgba(245, 158, 11, 0.35);
+    background: var(--lvl-b2-bg, rgba(245, 158, 11, 0.16));
+    color: var(--lvl-b2-fg, #9a4319);
+    border-color: transparent;
 }
 
 .dict-word-badge.cat-c1 {
-    background: rgba(139, 92, 246, 0.16);
-    color: #a78bfa;
-    border-color: rgba(139, 92, 246, 0.35);
+    background: var(--lvl-c1-bg, rgba(139, 92, 246, 0.16));
+    color: var(--lvl-c1-fg, #5b4094);
+    border-color: transparent;
 }
 
 .dict-word-section {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--text-subtle, #94a3b8);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted, #64748b);
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.12));
+    border: 1px solid var(--border-color);
     padding: 3px 8px;
     border-radius: 8px;
     white-space: nowrap;
@@ -2024,8 +2049,8 @@
     width: 34px;
     height: 34px;
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.12));
+    border: 1px solid var(--border-color);
     color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
@@ -2037,10 +2062,10 @@
 }
 
 .copy-word-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.25);
-    transform: scale(1.08);
+    color: var(--primary);
+    background: var(--primary-light);
+    border-color: var(--primary);
+    transform: scale(1.06);
 }
 
 .copy-word-btn.copied {
@@ -2123,7 +2148,7 @@
 /* --- RIPPLE EFFECT --- */
 .ripple-container {
     position: relative;
-    overflow: hidden;
+    overflow: hidden !important;
 }
 
 .ripple {
@@ -2418,12 +2443,11 @@
 }
 
 .quest-item-desc {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
     margin-bottom: 6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    line-height: 1.35;
 }
 
 .quest-progress-track {
@@ -2645,6 +2669,35 @@
     border-color: var(--primary);
     transform: translateY(-1px);
     box-shadow: var(--shadow-sm);
+}
+
+.mistake-item-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-close-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.12));
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal-close-icon:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
 }
 
 .mistake-item-word-row {
@@ -3057,22 +3110,26 @@
 /* --- PATHWAY & GRID STAGE CONTAINERS --- */
 .stages-grid-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    width: 100%;
+    min-width: 0;
 }
 
 @media (max-width: 600px) {
     .stages-grid-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 .stages-pathway-container {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     position: relative;
     padding: 8px 0 20px;
+    width: 100%;
+    min-width: 0;
 }
 
 /* Connecting vertical spine in Pathway view */
@@ -3124,6 +3181,9 @@
 /* --- LEVEL STAGE CARD (UNLOCKED, ACTIVE, COMPLETED, LOCKED) --- */
 .level-stage-card {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     text-align: left;
     font-family: inherit;
     position: relative;
@@ -3167,6 +3227,7 @@
 }
 
 .stage-card-body {
+    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
