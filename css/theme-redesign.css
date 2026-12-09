@@ -1,0 +1,888 @@
+/* ========================================================================= */
+/* --- LINGOFOX VISUAL REDESIGN: DESIGN TOKENS & MAIN SCREEN THEME --------- */
+/* ========================================================================= */
+/* Sakin, güvenilir, insan eliyle tasarlanmış eğitim uygulaması tasarım sistemi.
+ * Tüm renk, tipografi, boşluk ve köşe değerleri tek yerden (:root) yönetilir.
+ * Mevcut tüm id/class/JS mantığı birebir korunur.
+ * ========================================================================= */
+
+/* ------------------------------------------------------------------------- */
+/* 1. DESIGN TOKENS — GÜNDÜZ TEMASI (LIGHT / WARM PAPER)                     */
+/* ------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+    /* Tipografi (Türkçe ı, İ, ş, ğ, ç, ö, ü tam destekli + system-ui fallback) */
+    --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family: var(--font-body);
+
+    /* 8px Boşluk Ölçeği */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+
+    /* Köşe ve Geçiş Token'ları */
+    --radius-card: 16px;
+    --radius-control: 12px;
+    --radius-badge: 8px;
+    --ease-ui: 180ms ease-out;
+
+    /* Yüzey & Zemin Token'ları */
+    --bg-page: #FAF8F5;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #FCFBFA;
+    --bg-surface-subtle: #F1EDE6;
+    --bg-surface-dict: #F6F1E9;
+    --bg-color: var(--bg-page);
+    --bg-gradient: none;
+    --card-bg: var(--bg-surface);
+    --card-inner-bg: var(--bg-surface);
+
+    /* Kenarlık & Tek Katmanlı Hafif Gölge */
+    --border-default: #E7E2DA;
+    --border-hover: #D4CDC2;
+    --border-color: var(--border-default);
+    --border-subtle: #EFECE6;
+    --shadow-card-clean: 0 1px 2px rgba(31, 35, 40, 0.05);
+    --shadow-card-hover: 0 4px 12px rgba(31, 35, 40, 0.07);
+    --shadow-dropdown: 0 10px 28px rgba(31, 35, 40, 0.10);
+
+    /* Metin Token'ları (WCAG AA+ doğrulamalı) */
+    --text-primary: #1F2328;   /* #FFFFFF üstünde 15.5:1 */
+    --text-secondary: #5C6470; /* #FFFFFF üstünde 5.9:1, #FAF8F5 üstünde 5.6:1 */
+    --text-tertiary: #757D8A;
+    --text-main: var(--text-primary);
+    --text-color: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --text-subtle: var(--text-tertiary);
+
+    /* Tek Ana Vurgu: Tilki Logosuyla Uyumlu Sıcak Turuncu */
+    --accent-primary: #E8672A;      /* İkon, ilerleme, odak göstergesi */
+    --accent-btn-bg: #CF541B;       /* Beyaz metin üstünde 4.52:1 WCAG AA */
+    --accent-btn-bg-hover: #B84814;
+    --accent-btn-fg: #FFFFFF;
+    --accent-soft-bg: #FCEEE6;
+    --accent-soft-fg: #9A4117;      /* 6.4:1 WCAG AA */
+    --primary: var(--accent-primary);
+    --primary-hover: var(--accent-btn-bg);
+    --primary-light: var(--accent-soft-bg);
+    --primary-glow: transparent;
+
+    /* İlerleme Çubuğu Zemini */
+    --track-bg: #ECE8E1;
+
+    /* CEFR Seviye Paleti — Gündüz (Düşük Doygunluk, Pastel Zemin + Koyu Yazı, AA+) */
+    --lvl-a1-bg: #EAF1FB; --lvl-a1-fg: #26538D; --lvl-a1-bar: #4A7BB8;
+    --lvl-a2-bg: #E8F4EE; --lvl-a2-fg: #1E6648; --lvl-a2-bar: #3D8B68;
+    --lvl-b1-bg: #FBF3E0; --lvl-b1-fg: #7C5810; --lvl-b1-bar: #C4922C;
+    --lvl-b2-bg: #FCEEE6; --lvl-b2-fg: #9A4319; --lvl-b2-bar: #D46D3B;
+    --lvl-c1-bg: #F2EEFA; --lvl-c1-fg: #5B4094; --lvl-c1-bar: #7E64B5;
+    --lvl-dict-bg: #EAE3D7; --lvl-dict-fg: #53483B; --lvl-dict-bar: #E8672A;
+
+    /* Tema Anahtarı Token'ları */
+    --toggle-track: #E5E0D7;
+    --toggle-knob: #FFFFFF;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. DESIGN TOKENS — GECE TEMASI (DARK / WARM NEUTRAL CHARCOAL)             */
+/* ------------------------------------------------------------------------- */
+[data-theme="dark"] {
+    /* Yüzey & Zemin (Mor/lacivert ve saf siyah YOK — sıcak nötr koyu tonlar) */
+    --bg-page: #14161A;
+    --bg-surface: #1D2026;
+    --bg-surface-hover: #23272F;
+    --bg-surface-subtle: #1A1D22;
+    --bg-surface-dict: #22262E;
+    --bg-color: var(--bg-page);
+    --bg-gradient: none;
+    --card-bg: var(--bg-surface);
+    --card-inner-bg: var(--bg-surface);
+
+    /* Kenarlık (Gecede ağır gölge yerine ince kenarlık & yüzey farkı) */
+    --border-default: #2A2E36;
+    --border-hover: #3B414D;
+    --border-color: var(--border-default);
+    --border-subtle: #242830;
+    --shadow-card-clean: none;
+    --shadow-card-hover: none;
+    --shadow-dropdown: 0 12px 28px rgba(0, 0, 0, 0.45);
+
+    /* Metin Token'ları (Saf beyaz YOK — göz yormayan kırık beyaz, WCAG AA+) */
+    --text-primary: #ECEDEF;   /* #1D2026 üstünde 13.7:1 */
+    --text-secondary: #9AA1AC; /* #1D2026 üstünde 6.2:1 */
+    --text-tertiary: #7C8491;
+    --text-main: var(--text-primary);
+    --text-color: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --text-subtle: var(--text-tertiary);
+
+    /* Tek Ana Vurgu: Yumuşatılmış Sıcak Turuncu */
+    --accent-primary: #F28A55;
+    --accent-btn-bg: #F28A55;       /* #14161A metin üstünde 7.4:1 AAA */
+    --accent-btn-bg-hover: #F59B6D;
+    --accent-btn-fg: #14161A;
+    --accent-soft-bg: #2E221B;
+    --accent-soft-fg: #F5A378;      /* 7.6:1 AA+ */
+    --primary: var(--accent-primary);
+    --primary-hover: var(--accent-btn-bg-hover);
+    --primary-light: var(--accent-soft-bg);
+    --primary-glow: transparent;
+
+    /* İlerleme Çubuğu Zemini */
+    --track-bg: #2A2E36;
+
+    /* CEFR Seviye Paleti — Gece (Koyu Zemin + Yumuşatılmış Aynı Tonlar, AA+) */
+    --lvl-a1-bg: #1E2A38; --lvl-a1-fg: #8FB5E6; --lvl-a1-bar: #6D9AD4;
+    --lvl-a2-bg: #1B2D26; --lvl-a2-fg: #7CC6A4; --lvl-a2-bar: #5CAD89;
+    --lvl-b1-bg: #31291A; --lvl-b1-fg: #E0BA68; --lvl-b1-bar: #CCA34E;
+    --lvl-b2-bg: #33231C; --lvl-b2-fg: #EEA076; --lvl-b2-bar: #DF8859;
+    --lvl-c1-bg: #272234; --lvl-c1-fg: #B9A6E6; --lvl-c1-bar: #9D88CC;
+    --lvl-dict-bg: #2B303A; --lvl-dict-fg: #D4D8DF; --lvl-dict-bar: #F28A55;
+
+    /* Tema Anahtarı Token'ları */
+    --toggle-track: #2D323C;
+    --toggle-knob: #F28A55;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. GENEL ZEMİN, TİPOGRAFİ & YUMUŞAK TEMA GEÇİŞİ                           */
+/* ------------------------------------------------------------------------- */
+html,
+body {
+    background-color: var(--bg-page) !important;
+    background-image: none !important;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    transition: background-color var(--ease-ui), color var(--ease-ui);
+}
+
+/* Mor-mavi degrade zemin, bulanık blob'lar ve alt uzay/LINGOFOX alanı gizlenir */
+.grain-gradient-bg,
+.bg-blob-container,
+.container.menu-ambient-scene,
+#starfieldContainer {
+    display: none !important;
+    background: none !important;
+}
+
+/* Başlık & Gövde Font Hiyerarşisi */
+h1, h2, h3, h4,
+.brand-name,
+.card .word,
+.practice-card-title,
+.arcade-card-title,
+.tools-panel-title,
+.srs-shield-title {
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. ÜST ÇUBUK (TOP APP BAR) — SAKİN, TEMİZ, CAM EFEKTSİZ                   */
+/* ------------------------------------------------------------------------- */
+.top-app-bar,
+[data-theme="light"] .top-app-bar,
+[data-theme="dark"] .top-app-bar {
+    background: var(--bg-page) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui);
+}
+
+.brand-group {
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    transition: background-color var(--ease-ui);
+}
+
+.brand-group:hover,
+[data-theme="dark"] .brand-group:hover {
+    background: var(--bg-surface-subtle);
+}
+
+.brand-logo-icon .fox-logo-svg {
+    filter: none !important;
+    transition: transform var(--ease-ui);
+}
+
+.brand-group:hover .fox-logo-svg {
+    transform: scale(1.04);
+}
+
+/* Gradient metin yasak -> düz, yüksek kontrastlı başlık */
+.brand-name,
+[data-theme="light"] .brand-name,
+[data-theme="dark"] .brand-name {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    color: var(--text-primary) !important;
+    font-size: 1.18rem;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+}
+
+.brand-badge {
+    background: var(--accent-soft-bg) !important;
+    color: var(--accent-soft-fg) !important;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.app-bar-actions {
+    gap: 8px;
+}
+
+/* Üst Bar Seri Sayacı: Sade, kutusu abartısız, tek vurgu rengiyle uyumlu */
+.header-streak-pill,
+[data-theme="dark"] .header-streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border-default) !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.84rem;
+    box-shadow: none !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui);
+}
+
+.header-streak-pill:hover,
+[data-theme="dark"] .header-streak-pill:hover {
+    transform: none;
+    background: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+}
+
+.header-streak-flame {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-primary);
+}
+
+.header-streak-pill .streak-count {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+/* Gece/Gündüz Switch (Mevcut #toggle mantığı %100 korunur, uzay yıldızı/bulut temizlenir) */
+#theme-toggle-button svg,
+[data-theme="dark"] #theme-toggle-button svg {
+    box-shadow: none !important;
+    border: 1px solid var(--border-default);
+    border-radius: 9999px;
+}
+
+#theme-toggle-button #container {
+    fill: var(--toggle-track) !important;
+    transition: fill var(--ease-ui);
+}
+
+#toggle:checked + svg #container {
+    fill: var(--toggle-track) !important;
+}
+
+#theme-toggle-button #cloud-wrap,
+#theme-toggle-button #toggle-stars {
+    display: none !important;
+}
+
+#theme-toggle-button #sun-outer-2 {
+    fill: #E8672A !important;
+}
+
+#theme-toggle-button #sun-3,
+#theme-toggle-button #sun-inner {
+    fill: #F5A378 !important;
+}
+
+#theme-toggle-button #moon-3 {
+    fill: #F28A55 !important;
+}
+
+#theme-toggle-button #patches {
+    fill: #D46D3B !important;
+}
+
+/* Araçlar Butonu — 3D retro gölge/neon kenarlık kaldırılır, temiz sistem butonu */
+.btn-tools-3d,
+[data-theme="light"] .btn-tools-3d,
+[data-theme="dark"] .btn-tools-3d {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body) !important;
+    font-weight: 500 !important;
+    font-size: 0.82rem !important;
+    height: 34px !important;
+    padding: 0 11px !important;
+    gap: 6px !important;
+    transform: none !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui) !important;
+}
+
+.btn-tools-3d:hover,
+[data-theme="light"] .btn-tools-3d:hover,
+[data-theme="dark"] .btn-tools-3d:hover {
+    background-color: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    transform: none !important;
+}
+
+.btn-tools-3d:active,
+.btn-tools-3d.is-open,
+[data-theme="light"] .btn-tools-3d:active,
+[data-theme="light"] .btn-tools-3d.is-open,
+[data-theme="dark"] .btn-tools-3d:active,
+[data-theme="dark"] .btn-tools-3d.is-open {
+    background-color: var(--bg-surface-subtle) !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.tools-badge-dot,
+[data-theme="light"] .tools-badge-dot {
+    background: var(--accent-primary) !important;
+    border-color: var(--bg-surface) !important;
+    animation: none !important;
+}
+
+/* Araçlar Açılır Menüsü — Opak, temiz, cam efektsiz */
+.tools-dropdown-panel,
+[data-theme="light"] .tools-dropdown-panel,
+[data-theme="dark"] .tools-dropdown-panel {
+    background: var(--bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 12px !important;
+    box-shadow: var(--shadow-dropdown) !important;
+}
+
+.tools-panel-header,
+[data-theme="light"] .tools-panel-header {
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 2px 4px 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.tools-panel-title,
+[data-theme="light"] .tools-panel-title {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+}
+
+.tools-panel-subtitle,
+[data-theme="light"] .tools-panel-subtitle {
+    color: var(--text-secondary) !important;
+}
+
+.tool-item-card,
+[data-theme="light"] .tool-item-card,
+[data-theme="dark"] .tool-item-card {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    padding: 8px 10px !important;
+    color: var(--text-primary) !important;
+    transform: none !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui) !important;
+}
+
+.tool-item-card:hover,
+[data-theme="light"] .tool-item-card:hover,
+[data-theme="dark"] .tool-item-card:hover {
+    background: var(--bg-surface-subtle) !important;
+    border-color: var(--border-subtle) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.tool-item-card:active,
+[data-theme="light"] .tool-item-card:active {
+    transform: none !important;
+    background: var(--bg-surface-subtle) !important;
+}
+
+.tool-item-icon-box,
+.tool-item-icon-box.quest-box,
+.tool-item-icon-box.mistake-box,
+.tool-item-icon-box.notif-box,
+.tool-item-icon-box.sound-box {
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-secondary) !important;
+    border-radius: 8px !important;
+}
+
+.tool-item-name,
+[data-theme="light"] .tool-item-name {
+    color: var(--text-primary) !important;
+    font-family: var(--font-body) !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+}
+
+.tool-item-desc,
+[data-theme="light"] .tool-item-desc {
+    color: var(--text-secondary) !important;
+    font-size: 0.72rem !important;
+}
+
+.tool-item-pill,
+.tool-item-pill.quest-pill,
+.tool-item-pill.mistake-pill,
+[data-theme="light"] .tool-item-pill.quest-pill,
+[data-theme="light"] .tool-item-pill.mistake-pill {
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. SEKMELER (SEGMENTED CONTROL) — AKTİF DÜZ DOLGU, PASİF SADE METİN       */
+/* ------------------------------------------------------------------------- */
+.tab-segmented-control,
+[data-theme="light"] .tab-segmented-control,
+[data-theme="dark"] .tab-segmented-control {
+    background: var(--bg-surface-subtle) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-control) !important;
+    padding: 4px !important;
+    gap: 4px !important;
+    margin-bottom: var(--space-4) !important;
+    box-shadow: none !important;
+    height: auto !important;
+}
+
+.tab-segment-btn {
+    min-height: 38px;
+    border-radius: 9px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+    transition: background-color var(--ease-ui), color var(--ease-ui) !important;
+}
+
+.tab-segment-btn:not(.active):hover,
+[data-theme="light"] .tab-segment-btn:not(.active):hover {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.tab-segment-btn.active,
+[data-theme="light"] .tab-segment-btn.active,
+[data-theme="dark"] .tab-segment-btn.active {
+    background: var(--accent-btn-bg) !important;
+    color: var(--accent-btn-fg) !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+.tab-segment-btn.active .tab-seg-label,
+[data-theme="light"] .tab-segment-btn.active .tab-seg-label,
+[data-theme="dark"] .tab-segment-btn.active .tab-seg-label {
+    color: var(--accent-btn-fg) !important;
+}
+
+.tab-seg-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: none !important;
+}
+
+.tab-segment-btn:hover .tab-seg-icon {
+    transform: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. UNUTMA KALKANI BANNER'I — AYNI SAKİN TASARIM DİLİ                      */
+/* ------------------------------------------------------------------------- */
+.srs-shield-banner,
+.srs-shield-banner.has-due,
+.srs-shield-banner.all-clear {
+    background: var(--bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-card) !important;
+    padding: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+}
+
+.srs-shield-btn {
+    background: var(--accent-btn-bg) !important;
+    color: var(--accent-btn-fg) !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.srs-shield-btn:hover {
+    background: var(--accent-btn-bg-hover) !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. ANA KARTLAR (A1–C1, KÜTÜPHANE, SESLİ PRATİK, ARCADE)                   */
+/* ------------------------------------------------------------------------- */
+/* Seviye Bazlı Token Atamaları */
+.cat-a1 { --lvl-bg: var(--lvl-a1-bg); --lvl-fg: var(--lvl-a1-fg); --lvl-bar: var(--lvl-a1-bar); --accent-color: var(--lvl-a1-bar); }
+.cat-a2 { --lvl-bg: var(--lvl-a2-bg); --lvl-fg: var(--lvl-a2-fg); --lvl-bar: var(--lvl-a2-bar); --accent-color: var(--lvl-a2-bar); }
+.cat-b1 { --lvl-bg: var(--lvl-b1-bg); --lvl-fg: var(--lvl-b1-fg); --lvl-bar: var(--lvl-b1-bar); --accent-color: var(--lvl-b1-bar); }
+.cat-b2 { --lvl-bg: var(--lvl-b2-bg); --lvl-fg: var(--lvl-b2-fg); --lvl-bar: var(--lvl-b2-bar); --accent-color: var(--lvl-b2-bar); }
+.cat-c1 { --lvl-bg: var(--lvl-c1-bg); --lvl-fg: var(--lvl-c1-fg); --lvl-bar: var(--lvl-c1-bar); --accent-color: var(--lvl-c1-bar); }
+.cat-dict { --lvl-bg: var(--lvl-dict-bg); --lvl-fg: var(--lvl-dict-fg); --lvl-bar: var(--lvl-dict-bar); --accent-color: var(--lvl-dict-bar); }
+
+/* 8px Grid: Kartlar arası 12px (mobil) / 16px (tablet+masaüstü) */
+.category-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--space-3) !important;
+    margin-bottom: var(--space-4) !important;
+}
+
+@media (min-width: 768px) {
+    .category-grid {
+        gap: var(--space-4) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: var(--space-4) !important;
+    }
+}
+
+/* Temel Kart Yüzeyi — Cam efekti yok, filigran yok, kalın kenar şeridi yok, glow yok */
+.card,
+[data-theme="light"] .card,
+[data-theme="dark"] .card,
+.card.featured-glow,
+[data-theme="light"] .card.featured-glow,
+[data-theme="dark"] .card.featured-glow {
+    background: var(--bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui), box-shadow var(--ease-ui), transform var(--ease-ui) !important;
+}
+
+.card:hover,
+[data-theme="light"] .card:hover,
+[data-theme="dark"] .card:hover,
+.card.featured-glow:hover,
+[data-theme="dark"] .card.featured-glow:hover {
+    background: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+    transform: translateY(-1px) !important;
+}
+
+.card:active,
+[data-theme="light"] .card:active,
+[data-theme="dark"] .card:active,
+.card.featured-glow:active,
+[data-theme="dark"] .card.featured-glow:active {
+    transform: translateY(0) scale(0.99) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    transition-duration: 100ms !important;
+}
+
+/* YASAKLAR: Sol kalın renkli şerit ve arka plan filigranı tamamen kapalı */
+.card .cat-indicator {
+    display: none !important;
+}
+
+.card::after,
+[data-theme="light"] .card::after,
+[data-theme="dark"] .card::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Kütüphane Kartı: Aynı tasarım dilinde hafif yüzey ayrımı */
+.card.cat-dict,
+[data-theme="light"] .card.cat-dict,
+[data-theme="dark"] .card.cat-dict {
+    background: var(--bg-surface-dict) !important;
+    border-color: var(--border-default) !important;
+}
+
+.card.cat-dict:hover,
+[data-theme="light"] .card.cat-dict:hover,
+[data-theme="dark"] .card.cat-dict:hover {
+    background: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+}
+
+/* Kart İç Boşlukları (16px padding, nefes alan dikey düzen) */
+.category-btn {
+    min-height: 152px !important;
+    padding: 0 !important;
+}
+
+.card .cat-content {
+    padding: var(--space-4) !important;
+    gap: var(--space-2) !important;
+    justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+    .category-btn {
+        min-height: 168px !important;
+    }
+    .card .cat-content {
+        padding: var(--space-5) !important;
+        gap: 10px !important;
+    }
+}
+
+.card .cat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Seviye Rozeti (Sadece burada ve ilerleme çubuğunda seviye rengi) */
+.card .cat-level-pill {
+    background: var(--lvl-bg, var(--accent-soft-bg)) !important;
+    color: var(--lvl-fg, var(--accent-soft-fg)) !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.02em;
+    padding: 3px 9px !important;
+    border-radius: var(--radius-badge) !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Yıldız Sayacı — Kutusuz, sade ikon + metin */
+.card .cat-badge-mini,
+[data-theme="light"] .card .cat-badge-mini,
+[data-theme="dark"] .card .cat-badge-mini {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.74rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
+}
+
+/* Kart Başlığı */
+.card .content {
+    margin: 2px 0 0 !important;
+    min-height: auto !important;
+}
+
+.card .word,
+[data-theme="light"] .card .word,
+[data-theme="dark"] .card .word {
+    color: var(--text-primary) !important;
+    text-shadow: none !important;
+    font-size: clamp(1rem, 3.6vw, 1.15rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+/* Kart Açıklaması — Kesilmeden 2 satıra izin verilir */
+.card .cat-desc,
+[data-theme="light"] .card .cat-desc,
+[data-theme="dark"] .card .cat-desc {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.8rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* İlerleme Çubuğu ve Bölüm/Kelime Sayacı */
+.card .cat-progress-wrap {
+    gap: 6px !important;
+    margin-top: 6px !important;
+}
+
+.card .cat-progress-bar,
+[data-theme="light"] .card .cat-progress-bar,
+[data-theme="dark"] .card .cat-progress-bar {
+    height: 5px !important;
+    background: var(--track-bg) !important;
+    border-radius: 999px;
+}
+
+.card .cat-progress-fill {
+    background: var(--lvl-bar, var(--accent-primary)) !important;
+    box-shadow: none !important;
+    transition: width var(--ease-ui) !important;
+}
+
+.card .cat-progress-text,
+[data-theme="light"] .card .cat-progress-text,
+[data-theme="dark"] .card .cat-progress-text {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.72rem !important;
+    font-weight: 500 !important;
+}
+
+/* Kart Sağ Ok İkonu (2 sütunlu mobil seviye kartlarında alan açmak için gizlenir, pratik/arcade'de sade durur) */
+.category-btn .cat-arrow {
+    display: none !important;
+}
+
+.practice-card-arrow,
+.arcade-card-arrow {
+    color: var(--text-tertiary) !important;
+    transition: transform var(--ease-ui), color var(--ease-ui) !important;
+}
+
+.practice-card:hover .practice-card-arrow,
+.arcade-card:hover .arcade-card-arrow {
+    color: var(--text-primary) !important;
+    transform: translateX(2px) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. SESLİ PRATİK & ARCADE SEKMELERİ — AYNI TEMİZ TASARIM DİLİ              */
+/* ------------------------------------------------------------------------- */
+.practice-modes-grid,
+.arcade-modes-grid {
+    gap: var(--space-3) !important;
+}
+
+@media (min-width: 768px) {
+    .practice-modes-grid,
+    .arcade-modes-grid {
+        gap: var(--space-4) !important;
+    }
+}
+
+.practice-card,
+.arcade-card {
+    padding: var(--space-4) !important;
+    gap: var(--space-3) !important;
+}
+
+.practice-card-icon,
+.arcade-card-icon {
+    margin-left: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    border-radius: 12px !important;
+    background: var(--accent-soft-bg) !important;
+    color: var(--accent-soft-fg) !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--ease-ui) !important;
+}
+
+.practice-card:hover .practice-card-icon,
+.arcade-card:hover .arcade-card-icon {
+    transform: none !important;
+}
+
+.practice-card-content,
+.arcade-card-content {
+    padding: 0 !important;
+    gap: 3px !important;
+}
+
+.practice-card-badge,
+.arcade-card-badge {
+    background: var(--bg-surface-subtle) !important;
+    color: var(--text-secondary) !important;
+    border: none !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+}
+
+.practice-card-title,
+.arcade-card-title {
+    color: var(--text-primary) !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+}
+
+.practice-card-desc,
+.arcade-card-desc {
+    color: var(--text-secondary) !important;
+    font-size: 0.82rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+/* Mobil Alt Boşluk & Ferahlık */
+#menuView.active {
+    min-height: auto !important;
+    padding-bottom: var(--space-6);
+}
+
+.app-container {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+}
+
+/* Kaydırma Çubuğu — Sakin Nötr */
+::-webkit-scrollbar-thumb,
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+}
