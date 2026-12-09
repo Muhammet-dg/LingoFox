@@ -404,6 +404,63 @@ h1, h2, h3, h4,
     border-radius: var(--radius-card) !important;
     padding: 12px !important;
     box-shadow: var(--shadow-dropdown) !important;
+    max-width: calc(100vw - 24px) !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Dar Mobil Ekranlarda Üst Bar Taşma Koruması (320px - 430px) */
+@media (max-width: 430px) {
+    .top-app-bar-container {
+        padding: 0 10px !important;
+        gap: 6px !important;
+    }
+    .brand-group {
+        gap: 6px !important;
+        padding: 2px 4px !important;
+        min-width: 0;
+    }
+    .brand-badge {
+        display: none !important;
+    }
+    .brand-name,
+    [data-theme="light"] .brand-name,
+    [data-theme="dark"] .brand-name {
+        font-size: 1.06rem !important;
+    }
+    .app-bar-actions {
+        gap: 5px !important;
+    }
+    .header-streak-pill,
+    [data-theme="dark"] .header-streak-pill {
+        height: 32px !important;
+        padding: 0 8px !important;
+        font-size: 0.8rem !important;
+        gap: 4px !important;
+    }
+    #theme-toggle-button,
+    #theme-toggle-button svg,
+    [data-theme="dark"] #theme-toggle-button svg {
+        width: 42px !important;
+        height: 26px !important;
+    }
+    .btn-tools-3d,
+    [data-theme="light"] .btn-tools-3d,
+    [data-theme="dark"] .btn-tools-3d {
+        height: 32px !important;
+        padding: 0 8px !important;
+        font-size: 0.76rem !important;
+        gap: 4px !important;
+    }
+}
+
+@media (max-width: 365px) {
+    .btn-tools-3d .tools-btn-text {
+        display: none !important;
+    }
+    .tools-dropdown-panel {
+        width: min(256px, calc(100vw - 20px)) !important;
+    }
 }
 
 .tools-panel-header,
@@ -835,9 +892,25 @@ h1, h2, h3, h4,
 }
 
 .practice-card,
-.arcade-card {
+.arcade-card,
+.card.practice-card,
+.card.arcade-card {
     padding: var(--space-4) !important;
     gap: var(--space-3) !important;
+    min-height: 96px !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+    .practice-card,
+    .arcade-card,
+    .card.practice-card,
+    .card.arcade-card {
+        min-height: 112px !important;
+        padding: 18px 20px !important;
+    }
 }
 
 .practice-card-icon,
@@ -866,6 +939,8 @@ h1, h2, h3, h4,
 .arcade-card-content {
     padding: 0 !important;
     gap: 3px !important;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .practice-card-badge,
@@ -940,7 +1015,17 @@ h1, h2, h3, h4,
     font-size: 0.82rem !important;
 }
 
-/* Üst Özet Kartı: 9 renkli kutu yerine sade, ferah tek kart */
+/* Üst Özet Kartı ve Kapsayıcı: Asla yatay taşmaz, masaüstünde 3 sütuna bölünmez */
+#sectionsView #sectionsContainer,
+#sectionsView .section-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--space-4) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
 #sectionsView .level-map-dashboard-card {
     background: var(--bg-surface) !important;
     backdrop-filter: none !important;
@@ -948,11 +1033,24 @@ h1, h2, h3, h4,
     border: 1px solid var(--border-default) !important;
     border-radius: var(--radius-card) !important;
     padding: var(--space-4) !important;
-    margin-bottom: var(--space-4) !important;
+    margin-bottom: 0 !important;
     box-shadow: var(--shadow-card-clean) !important;
     display: flex;
     flex-direction: column;
     gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#sectionsView .stages-pathway-container,
+#sectionsView .stages-grid-container,
+#sectionsView .pathway-stage-row,
+#sectionsView .level-stage-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
 }
 
 #sectionsView .lmd-top-row {
@@ -1201,9 +1299,15 @@ h1, h2, h3, h4,
     color: var(--accent-soft-fg) !important;
 }
 
-#sectionsView .stage-status-pill.completed {
+#sectionsView .stage-status-pill.completed,
+#sectionsView .stage-status-pill.unlocked-now {
     background: var(--lvl-a2-bg) !important;
     color: var(--lvl-a2-fg) !important;
+}
+
+#sectionsView .stage-status-pill.unlocked {
+    background: var(--bg-surface-subtle) !important;
+    color: var(--text-secondary) !important;
 }
 
 #sectionsView .stage-status-pill.locked {
@@ -1412,4 +1516,34 @@ h1, h2, h3, h4,
     background: var(--bg-surface-subtle);
     border: 1px solid var(--border-default);
     color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 11. TÜM MODALLAR & İÇ EKRAN KARTLARI — TEKİL TEMA YÜZEY UYUMU             */
+/* ------------------------------------------------------------------------- */
+.streak-modal,
+[data-theme="dark"] .streak-modal,
+.quest-modal-card,
+[data-theme="dark"] .quest-modal-card,
+.mistake-modal-card,
+[data-theme="dark"] .mistake-modal-card,
+.lingofox-modal-dialog,
+[data-theme="dark"] .lingofox-modal-dialog,
+.arcade-modal-card,
+[data-theme="dark"] .arcade-modal-card {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-dropdown) !important;
+    box-sizing: border-box !important;
+}
+
+.practice-panel,
+.result-card,
+.scramble-prompt-card,
+.dict-word-card,
+.tb-card {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-default) !important;
+    box-sizing: border-box;
 }
