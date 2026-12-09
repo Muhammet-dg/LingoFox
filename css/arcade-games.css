@@ -1651,3 +1651,341 @@ body.in-arcade-mode .app-container {
 }
 
 
+
+
+/* ========================================================================= */
+/* --- YENİ ARCADE OYUNLARI: TUZAK AVCISI, SES AVCISI & HAFIZA MODU (60 FPS) --- */
+/* ========================================================================= */
+
+.arcade-card.mode-trap {
+    --accent-color: #f97316;
+    --accent-color-rgb: 249, 115, 22;
+}
+
+.arcade-card.mode-sniper {
+    --accent-color: #0ea5e9;
+    --accent-color-rgb: 14, 165, 233;
+}
+
+/* Typing Rush Hafıza Modu Anahtarı */
+.tr-memory-toggle-btn {
+    border: 1px solid rgba(236, 72, 153, 0.35);
+    background: rgba(236, 72, 153, 0.12);
+    color: #f472b6;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.tr-memory-toggle-btn.active {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    border-color: transparent;
+    color: #fff;
+}
+
+.falling-word.is-memory-card .fw-mask-hint {
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #fbbf24;
+}
+
+/* 🔥 TUZAK AVCISI (TRAP BLITZ) */
+.tb-stage {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tb-swipe-guide {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0 6px;
+}
+
+.tb-card {
+    background: var(--card-bg, rgba(30, 41, 59, 0.85));
+    border: 1.5px solid var(--border-color);
+    border-radius: 22px;
+    padding: 28px 20px;
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    touch-action: pan-y;
+    user-select: none;
+    contain: layout style;
+}
+
+.tb-card.tb-enter {
+    animation: tbPopIn 0.2s ease-out;
+}
+
+@keyframes tbPopIn {
+    from { opacity: 0.5; transform: translate3d(0, 10px, 0) scale(0.97); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.tb-card.swipe-hint-right { border-color: #10b981; }
+.tb-card.swipe-hint-left { border-color: #ef4444; }
+.tb-card.card-correct-flash { border-color: #10b981; background: rgba(16, 185, 129, 0.14); }
+.tb-card.card-wrong-flash { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+
+.tb-card-kind {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.tb-card-prompt {
+    font-size: clamp(1.18rem, 4vw, 1.52rem);
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.tb-card-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.tb-feedback {
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.tb-feedback.is-ok {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+}
+
+.tb-feedback.is-err {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+}
+
+.tb-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.tb-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 16px 14px;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.12s ease;
+    touch-action: manipulation;
+}
+
+.tb-btn:active { transform: scale(0.96); }
+.tb-btn-trap { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.32); }
+.tb-btn-true { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.32); }
+
+#tbTimer.is-urgent {
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+/* 🎧 SES AVCISI (SOUND SNIPER) */
+.ss-mode-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.ss-mode-pill {
+    border: 1px solid var(--border-color);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ss-mode-pill.active {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #fff;
+}
+
+.ss-stage {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ss-timer-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+}
+
+.ss-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #0ea5e9, #10b981);
+    transition: width 0.06s linear;
+}
+
+.ss-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.ss-round-badge {
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.ss-speed-badge {
+    color: var(--text-muted);
+}
+
+.ss-orb-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.ss-audio-orb {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    background: radial-gradient(circle at 35% 30%, #38bdf8, #0284c7 70%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.38);
+    transition: transform 0.15s ease;
+    touch-action: manipulation;
+}
+
+.ss-audio-orb:active { transform: scale(0.94); }
+.ss-audio-orb.is-pulsing { animation: ssOrbPulse 0.45s ease-out; }
+
+@keyframes ssOrbPulse {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.09); }
+    100% { transform: scale(1); }
+}
+
+.ss-orb-icon { font-size: 2.1rem; line-height: 1; }
+.ss-orb-label { font-size: 0.78rem; font-weight: 800; }
+
+.ss-slow-btn {
+    border: 1px solid var(--border-color);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ss-reveal-box {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.ss-reveal-box.is-ok {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+}
+
+.ss-reveal-box.is-err {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+}
+
+.ss-targets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ss-target-btn {
+    border: 1.5px solid var(--border-color);
+    background: var(--card-bg, rgba(30, 41, 59, 0.82));
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 18px 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+}
+
+.ss-target-btn:active:not(:disabled) { transform: scale(0.96); }
+.ss-target-btn.is-hit {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.ss-target-btn.is-miss {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
