@@ -345,7 +345,7 @@ function typingRushGameLoop(currentTime) {
     const timeFactor = Math.min(deltaTime / 16.66, 2.5);
 
     const stage = document.getElementById("typingStage");
-    const stageHeight = stage ? stage.clientHeight : 480;
+    const stageHeight = typingRushState.currentStageHeight || 480;
 
     // Mobil sanal klavye açıldığında/kapandığında kelimelerin aniden lazer çizgisine çarpmasını önle:
     if (typingRushState.currentStageHeight && Math.abs(typingRushState.currentStageHeight - stageHeight) > 10) {

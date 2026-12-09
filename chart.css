@@ -18,9 +18,8 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
-    /* Mobil Donanım İvmeli Akıcı Geçişler (duration-150 ease-out) */
-    transform: translateZ(0);
-    will-change: transform, box-shadow;
+    /* Mobil Donanım İvmeli Akıcı Geçişler (idle kartlarda aşırı VRAM tüketimini önle) */
+    contain: layout style;
     transition: transform 0.15s ease-out,
         box-shadow 0.15s ease-out,
         border-color 0.15s ease-out,
