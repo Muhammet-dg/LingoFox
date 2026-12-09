@@ -139,6 +139,17 @@
     --accent-glow: rgba(45, 212, 191, 0.25);
 }
 
+.mode-coach {
+    --accent-color: #ea580c;
+    --accent-color-rgb: 234, 88, 12;
+    --accent-glow: rgba(234, 88, 12, 0.25);
+}
+[data-theme="dark"] .mode-coach {
+    --accent-color: #fb923c;
+    --accent-color-rgb: 251, 146, 60;
+    --accent-glow: rgba(251, 146, 60, 0.25);
+}
+
 .practice-card-icon {
     width: 48px;
     height: 48px;
@@ -688,42 +699,29 @@
 /* --- QUIZ VIEW, LOCKED 100DVH LAYOUT, GLASSMORPHIC CARD & 3D OPTIONS --- */
 /* ========================================================================= */
 
-/* 1. İstenmeyen Kaydırma Çubuğu (Scrollbar Flicker) & Taşma Çözümü */
-html,
-body,
-.app-container,
-.view,
-#quizView {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-.app-container::-webkit-scrollbar,
-.view::-webkit-scrollbar,
-#quizView::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-}
-
-body.in-quiz-mode,
+/* 1. Quiz Ekranı Doğal Kaydırma & Taşmasız Düzen */
 body.view-transitioning {
-    height: 100vh;
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden !important;
+    overflow-x: hidden !important;
+}
+
+body.in-quiz-mode {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    max-height: none;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
 }
 
 body.in-quiz-mode .app-container {
-    height: 100dvh;
+    min-height: 100dvh;
+    height: auto;
     max-height: none;
     padding-top: max(12px, env(safe-area-inset-top, 12px));
-    padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
+    overflow: visible;
 }
 
 #quizView.active {
@@ -809,84 +807,144 @@ body.in-quiz-mode .app-container {
     box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
 }
 
-/* 2. Soru Kartı ve Tipografi Yenilemesi (Glassmorphism & Merkezi Odak) */
+/* 2. Soru Kartı ve Tipografi Yenilemesi (3D Grid Overlay — Asla Metin Kesmez) */
 .flashcard-wrapper {
     perspective: 1000px;
     width: 100%;
-    flex: 1 1 auto;
-    min-height: 155px;
-    max-height: 235px;
+    flex: 0 0 auto;
+    min-height: 168px;
+    height: auto;
+    max-height: none;
     margin-bottom: 4px;
-    display: flex;
-    align-items: stretch;
+    display: block;
 }
 
 .flashcard {
     width: 100%;
-    height: 100%;
-    min-height: 155px;
+    height: auto;
+    min-height: 168px;
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
 }
 
 .flashcard.flipped {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) !important;
 }
 
 .flashcard-front,
 .flashcard-back {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
+    position: relative;
     width: 100%;
-    height: 100%;
+    height: auto;
+    min-height: 168px;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: 22px;
     padding: 18px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-    overflow: hidden;
+    overflow: visible;
+    box-sizing: border-box;
 }
 
-/* Glassmorphism & Koyu Degrade + Hafif Neon Border */
+/* Glassmorphism & Temiz Yüzey */
 .flashcard-front {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 249, 0.88) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1.5px solid rgba(99, 102, 241, 0.28);
-    box-shadow: 0 14px 32px -8px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    background: var(--bg-surface, #ffffff);
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-card-clean, 0 4px 16px rgba(15, 23, 42, 0.06));
     z-index: 2;
 }
 
 [data-theme="dark"] .flashcard-front {
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.92) 100%);
-    border: 1.5px solid rgba(129, 140, 248, 0.32);
-    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.55),
-        0 0 24px rgba(99, 102, 241, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: var(--bg-surface, #1D2026);
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
 }
 
-/* Ambient subtle radial glow inside card */
 .flashcard-front::before {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
 }
 
 .flashcard-back {
-    background: var(--card-inner-bg);
-    border: 1.5px solid var(--border-color);
+    background: var(--bg-surface, #ffffff);
+    border: 1.5px solid var(--incorrect, #ef4444);
+    box-shadow: var(--shadow-card-clean, 0 4px 16px rgba(15, 23, 42, 0.06));
     transform: rotateY(180deg);
     justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+[data-theme="dark"] .flashcard-back {
+    background: var(--bg-surface, #1D2026);
+    border-color: rgba(239, 68, 68, 0.55);
+}
+
+.flashcard-back-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.flashcard-meaning-title {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--correct-light, rgba(16, 185, 129, 0.14));
+    color: var(--correct-text, #047857);
+}
+
+[data-theme="dark"] .flashcard-meaning-title {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+}
+
+.flashcard-meaning {
+    font-family: var(--font-heading);
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.flashcard-sentence-box {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.1));
+    border: 1px solid var(--border-subtle, var(--border-color));
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.flashcard-sentence-en {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.flashcard-sentence-tr {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+    word-break: break-word;
 }
 
 /* Kart Üst Satırı: Sol Üstte Kelime Türü Pill Badge, Sağ Üstte Ses Butonu */
@@ -1091,11 +1149,11 @@ body.in-quiz-mode .app-container {
 .quiz-option-btn .option-text,
 .option-btn .option-text {
     flex: 1;
+    min-width: 0;
     text-align: left;
-    line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: break-word;
 }
 
 /* Kontrastlı Yuvarlak Harf Rozetleri (A, B, C, D) */
@@ -1413,31 +1471,30 @@ body.in-quiz-mode .app-container {
     filter: grayscale(25%);
 }
 
-/* Mobil & Dar Ekran Dengelemesi (Taşmasız 100dvh) */
+/* Mobil & Dar Ekran Dengelemesi (Taşmasız & Kırpılmasız) */
 @media (max-height: 700px),
 (max-width: 480px) {
     #quizView.active {
-        gap: 8px;
-        padding-bottom: 4px;
+        gap: 10px;
+        padding-bottom: 16px;
     }
 
-    .flashcard-wrapper {
-        min-height: 130px;
-        max-height: 185px;
-    }
-
-    .flashcard {
-        min-height: 130px;
+    .flashcard-wrapper,
+    .flashcard,
+    .flashcard-front,
+    .flashcard-back {
+        min-height: 148px;
+        max-height: none;
     }
 
     .flashcard-front,
     .flashcard-back {
-        padding: 14px 16px;
+        padding: 16px 16px;
     }
 
     .flashcard-word,
     .question-word {
-        font-size: 1.9rem;
+        font-size: 1.75rem;
     }
 
     .options-grid,
@@ -1448,7 +1505,7 @@ body.in-quiz-mode .app-container {
     .quiz-option-btn,
     .option-btn {
         padding: 11px 14px;
-        font-size: 0.96rem;
+        font-size: 0.95rem;
     }
 
     .option-indicator {
@@ -1463,9 +1520,39 @@ body.in-quiz-mode .app-container {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    padding: 36px 28px;
+    padding: 28px 22px;
     text-align: center;
     box-shadow: var(--shadow-card);
+}
+
+.result-illustration {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    border: 1.5px solid var(--border-color);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-heading {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 4px 0 6px;
+    line-height: 1.25;
+}
+
+.result-subheading {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 440px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
 }
 
 .score-circle {
@@ -1485,26 +1572,77 @@ body.in-quiz-mode .app-container {
 
 .stat-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 24px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 22px;
 }
 
 .stat-box {
-    background: var(--bg-color);
+    background: var(--bg-surface-subtle, var(--bg-color));
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 14px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
 }
 
-.stat-value {
-    font-size: 1.35rem;
+.stat-value,
+.stat-val {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
     font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.15;
 }
 
-.stat-label {
-    font-size: 0.78rem;
+.stat-val.val-correct {
+    color: var(--correct, #10b981);
+}
+
+.stat-val.val-wrong {
+    color: var(--incorrect, #ef4444);
+}
+
+.stat-val.val-rate {
+    color: var(--primary, #ea580c);
+}
+
+.stat-label,
+.stat-lbl {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
     color: var(--text-muted);
+}
+
+.action-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.action-area .btn {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    justify-content: center;
+}
+
+.action-area .btn:nth-child(3),
+.action-area .btn-next-stage {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 400px) {
+    .action-area {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* ========================================================================= */
@@ -1555,7 +1693,7 @@ body.in-quiz-mode .app-container {
 .scramble-target-tr {
     font-size: 1.25rem;
     font-weight: 800;
-    color: var(--text-color, #f8fafc);
+    color: var(--text-main);
     line-height: 1.45;
     margin-bottom: 14px;
     letter-spacing: -0.01em;
@@ -1573,18 +1711,18 @@ body.in-quiz-mode .app-container {
     font-weight: 800;
     padding: 5px 10px;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.14);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: var(--accent-soft-bg, rgba(245, 158, 11, 0.14));
+    color: var(--accent-soft-fg, #d97706);
+    border: 1px solid var(--border-color);
 }
 
 .scramble-prompt-card .sound-play-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(99, 102, 241, 0.14);
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    color: #818cf8;
+    background: var(--bg-surface-subtle, rgba(99, 102, 241, 0.1));
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
     border-radius: 999px;
     padding: 5px 14px;
     font-size: 0.82rem;
@@ -1594,9 +1732,9 @@ body.in-quiz-mode .app-container {
 }
 
 .scramble-prompt-card .sound-play-btn:hover {
-    background: rgba(99, 102, 241, 0.28);
+    background: var(--primary);
     color: #ffffff;
-    border-color: #6366f1;
+    border-color: var(--primary);
     transform: scale(1.03);
 }
 
@@ -1631,8 +1769,8 @@ body.in-quiz-mode .app-container {
 
 .scramble-answer-slot {
     min-height: 78px;
-    background: rgba(15, 23, 42, 0.32);
-    border: 1.5px dashed rgba(99, 102, 241, 0.35);
+    background: var(--bg-surface-subtle, rgba(148, 163, 184, 0.12));
+    border: 1.5px dashed var(--border-hover, rgba(100, 116, 139, 0.45));
     border-radius: var(--radius-lg, 16px);
     padding: 14px;
     display: flex;
@@ -1643,10 +1781,15 @@ body.in-quiz-mode .app-container {
     transition: border-color 0.25s ease, background 0.25s ease;
 }
 
+[data-theme="dark"] .scramble-answer-slot {
+    background: rgba(15, 23, 42, 0.38);
+    border-color: rgba(148, 163, 184, 0.35);
+}
+
 .scramble-answer-slot:not(:has(.scramble-slot-placeholder)) {
     border-style: solid;
-    border-color: rgba(99, 102, 241, 0.55);
-    background: rgba(15, 23, 42, 0.48);
+    border-color: var(--primary);
+    background: var(--bg-surface);
 }
 
 .scramble-slot-placeholder {
@@ -1676,26 +1819,32 @@ body.in-quiz-mode .app-container {
 
 /* Kelime Baloncukları (Word Chips) */
 .scramble-chip {
-    padding: 11px 20px;
+    padding: 10px 18px;
     border-radius: 28px;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-    color: var(--text-color, #f1f5f9);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-surface, #ffffff);
+    color: var(--text-main);
+    box-shadow: var(--shadow-card-clean, 0 2px 6px rgba(15, 23, 42, 0.06));
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     user-select: none;
     position: relative;
     touch-action: manipulation;
 }
 
+[data-theme="dark"] .scramble-chip {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: var(--bg-surface, #1D2026);
+    color: var(--text-main);
+}
+
 .scramble-chip:hover {
-    transform: translateY(-3px) scale(1.03);
-    border-color: #6366f1;
-    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-card-hover, 0 6px 16px rgba(0, 0, 0, 0.12));
 }
 
 .scramble-chip:active {
@@ -1750,15 +1899,32 @@ body.in-quiz-mode .app-container {
 }
 
 .scramble-feedback.success {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.25));
+    background: var(--correct-light, rgba(16, 185, 129, 0.14));
     border: 1px solid rgba(16, 185, 129, 0.45);
-    color: #e2e8f0;
+    color: var(--correct-text, #047857);
+}
+
+[data-theme="dark"] .scramble-feedback.success {
+    background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0;
 }
 
 .scramble-feedback.error {
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.25));
+    background: var(--incorrect-light, rgba(239, 68, 68, 0.12));
     border: 1px solid rgba(239, 68, 68, 0.45);
+    color: var(--incorrect-text, #b91c1c);
+}
+
+[data-theme="dark"] .scramble-feedback.error {
+    background: rgba(239, 68, 68, 0.18);
     color: #fca5a5;
+}
+
+.scramble-feedback.celebration-card {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 20px;
 }
 
 .feedback-badge-xp {
@@ -1906,14 +2072,18 @@ body.in-quiz-mode .app-container {
     margin: -10px 0 20px 0;
     padding: 12px 20px;
     border-radius: 14px;
-    background: rgba(249, 115, 22, 0.09);
-    border: 1.5px dashed rgba(249, 115, 22, 0.35);
-    color: #fb923c;
+    background: rgba(249, 115, 22, 0.1);
+    border: 1.5px dashed rgba(249, 115, 22, 0.4);
+    color: #c2410c;
     font-size: 0.95rem;
     font-weight: 600;
     text-align: center;
     line-height: 1.45;
     animation: fadeInSlideDown 0.22s ease-out;
+}
+
+[data-theme="dark"] .dictation-hint-box {
+    color: #fb923c;
 }
 
 @keyframes fadeInSlideDown {
