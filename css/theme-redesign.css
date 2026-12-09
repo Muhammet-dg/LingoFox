@@ -886,3 +886,346 @@ h1, h2, h3, h4,
 [data-theme="light"] ::-webkit-scrollbar-thumb {
     background: var(--border-hover);
 }
+
+
+/* ------------------------------------------------------------------------- */
+/* 9. SEVİYE İLERLEME HARİTASI (#sectionsView) — SADE, TEK DİL, KARMAŞASIZ   */
+/* ------------------------------------------------------------------------- */
+#sectionsView .sections-header {
+    margin-bottom: var(--space-4) !important;
+    gap: var(--space-3);
+}
+
+#sectionsView .back-btn {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+}
+
+#sectionsView .sections-title {
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    font-size: 1.18rem !important;
+}
+
+#sectionsView .sections-subtitle {
+    color: var(--text-secondary) !important;
+    font-size: 0.82rem !important;
+}
+
+/* Üst Özet Kartı: 9 renkli kutu yerine sade, ferah tek kart */
+#sectionsView .level-map-dashboard-card {
+    background: var(--bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-card) !important;
+    padding: var(--space-4) !important;
+    margin-bottom: var(--space-4) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+}
+
+#sectionsView .lmd-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* İstatistikler: 3 ayrı renkli/parlak kutu yerine sade, kutusuz satır */
+#sectionsView .lmd-stat-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px !important;
+}
+
+#sectionsView .lmd-pill,
+#sectionsView .lmd-pill.stars-pill,
+#sectionsView .lmd-pill.stages-pill,
+#sectionsView .lmd-pill.words-pill {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+}
+
+/* Yol / Izgara Seçici: Nötr, ana CTA ile yarışmayan sakin kontrol */
+#sectionsView .lmd-layout-toggle {
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+    gap: 2px !important;
+    display: inline-flex;
+}
+
+#sectionsView .lmd-toggle-btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    padding: 5px 10px !important;
+    box-shadow: none !important;
+}
+
+#sectionsView .lmd-toggle-btn.active {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-card-clean) !important;
+}
+
+/* İlerleme Çubuğu */
+#sectionsView .lmd-progress-wrap {
+    margin: 0 !important;
+}
+
+#sectionsView .lmd-progress-labels {
+    font-size: 0.8rem !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: 6px !important;
+}
+
+#sectionsView .lmd-progress-labels strong {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+#sectionsView .lmd-progress-track {
+    height: 6px !important;
+    background: var(--track-bg) !important;
+    border-radius: 999px !important;
+}
+
+#sectionsView .lmd-progress-fill {
+    background: var(--lvl-bar, var(--accent-primary)) !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+}
+
+/* Filtreler + Başla Butonu Satırı */
+#sectionsView .lmd-Controls-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px !important;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+#sectionsView .lmd-filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#sectionsView .lmd-filter-chips::-webkit-scrollbar {
+    display: none;
+}
+
+#sectionsView .lmd-filter-chip {
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid transparent !important;
+    color: var(--text-secondary) !important;
+    border-radius: 8px !important;
+    padding: 6px 11px !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: none !important;
+}
+
+#sectionsView .lmd-filter-chip.active {
+    background: var(--accent-soft-bg) !important;
+    border-color: transparent !important;
+    color: var(--accent-soft-fg) !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Ana Başlat Butonu — Rastgele mor yerine tek ana vurgu (Sıcak Turuncu) */
+#sectionsView .lmd-quick-play-btn {
+    width: 100%;
+    background: var(--accent-btn-bg) !important;
+    color: var(--accent-btn-fg) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color var(--ease-ui) !important;
+}
+
+#sectionsView .lmd-quick-play-btn:hover {
+    background: var(--accent-btn-bg-hover) !important;
+    transform: none !important;
+}
+
+/* Bölüm Kartları (Pathway & Grid) — Neon çerçeve yok, temiz okunaklı hiyerarşi */
+#sectionsView .level-stage-card {
+    background: var(--bg-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-card) !important;
+    padding: var(--space-4) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+    gap: 12px !important;
+    transition: background-color var(--ease-ui), border-color var(--ease-ui) !important;
+}
+
+#sectionsView .level-stage-card:hover:not(:disabled) {
+    background: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+    transform: none !important;
+}
+
+#sectionsView .level-stage-card.is-active-stage {
+    border: 1.5px solid var(--accent-primary) !important;
+    box-shadow: var(--shadow-card-clean) !important;
+}
+
+#sectionsView .level-stage-card.is-locked {
+    background: var(--bg-surface-subtle) !important;
+    border-color: var(--border-subtle) !important;
+    opacity: 0.78 !important;
+}
+
+/* Sol İkon Kutusu */
+#sectionsView .stage-node-icon {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    border-radius: 12px !important;
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none !important;
+}
+
+#sectionsView .stage-num-tag {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Kart Üst Satırı: Çakışan renkli rozetler yerine sade metin */
+#sectionsView .stage-card-top-row {
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+#sectionsView .stage-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#sectionsView .section-badge {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: var(--text-tertiary) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em;
+}
+
+#sectionsView .stage-word-count-lbl {
+    color: var(--text-secondary) !important;
+    font-size: 0.72rem !important;
+    font-weight: 400 !important;
+}
+
+#sectionsView .stage-status-pill {
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    padding: 3px 9px !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+#sectionsView .stage-status-pill.active-now {
+    background: var(--accent-soft-bg) !important;
+    color: var(--accent-soft-fg) !important;
+}
+
+#sectionsView .stage-status-pill.completed {
+    background: var(--lvl-a2-bg) !important;
+    color: var(--lvl-a2-fg) !important;
+}
+
+#sectionsView .stage-status-pill.locked {
+    background: transparent !important;
+    color: var(--text-tertiary) !important;
+    padding: 0 !important;
+}
+
+/* Kart Başlığı & Açıklaması (Kilitli kartta da net okunur) */
+#sectionsView .section-title {
+    font-family: var(--font-heading) !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+#sectionsView .level-stage-card.is-locked .section-title {
+    color: var(--text-secondary) !important;
+}
+
+#sectionsView .section-desc {
+    color: var(--text-secondary) !important;
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+}
+
+#sectionsView .stage-card-action {
+    color: var(--text-tertiary) !important;
+}
+
+#sectionsView .stage-star.earned {
+    color: var(--accent-primary) !important;
+    text-shadow: none !important;
+}
+
+#sectionsView .stage-star.empty {
+    color: var(--border-hover) !important;
+}
+
+@media (min-width: 768px) {
+    #sectionsView .lmd-Controls-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    #sectionsView .lmd-quick-play-btn {
+        width: auto;
+        min-width: 190px;
+    }
+}
