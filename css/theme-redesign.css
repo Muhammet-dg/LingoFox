@@ -197,6 +197,16 @@ h1, h2, h3, h4,
     transition: background-color var(--ease-ui), border-color var(--ease-ui);
 }
 
+/* iOS Safari / PWA üst kenar Liquid Glass bulanıklığını önle */
+@media (max-width: 767px) {
+    .top-app-bar,
+    [data-theme="light"] .top-app-bar,
+    [data-theme="dark"] .top-app-bar {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+
 .brand-group {
     gap: 8px;
     padding: 4px 6px;
@@ -282,12 +292,27 @@ h1, h2, h3, h4,
     color: var(--text-primary);
 }
 
-/* Gece/Gündüz Switch (Mevcut #toggle mantığı %100 korunur, uzay yıldızı/bulut temizlenir) */
+/* Gece/Gündüz Switch (Mevcut #toggle mantığı %100 korunur, Retina netliğinde tam piksel boyut) */
+#theme-toggle-button {
+    width: 48px !important;
+    height: 30px !important;
+    font-size: 8px !important;
+}
+
 #theme-toggle-button svg,
 [data-theme="dark"] #theme-toggle-button svg {
+    width: 48px !important;
+    height: 30px !important;
     box-shadow: none !important;
     border: 1px solid var(--border-default);
     border-radius: 9999px;
+    contain: none !important;
+}
+
+#theme-toggle-button #button,
+#theme-toggle-button #sun,
+#theme-toggle-button #moon {
+    will-change: auto !important;
 }
 
 #theme-toggle-button #container {
