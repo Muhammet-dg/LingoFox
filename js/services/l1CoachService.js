@@ -649,11 +649,15 @@ class L1CoachService {
         if (!modal) return;
         this.renderCoachModalTab("falseFriends");
         modal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+        const body = document.getElementById("l1CoachModalBody");
+        if (body) body.scrollTop = 0;
     }
 
     static closeCoachModal() {
         const modal = document.getElementById("l1CoachModal");
         if (modal) modal.style.display = "none";
+        document.body.style.overflow = "";
     }
 
     static renderCoachModalTab(tab = "falseFriends") {
