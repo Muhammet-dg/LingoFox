@@ -109,10 +109,31 @@ window.cleanup = cleanup;
 window.cleanupActiveScreen = cleanupActiveScreen;
 
 // --- VIEW CONTROLLER (WITH ANIMATIONS & HISTORY LIFECYCLE) ---
+let activeViewTransitionTimer = null;
+
 function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
     const fromView = (fromId === 'active') ? document.querySelector('.view.active') : document.getElementById(fromId);
     const toView = document.getElementById(toId);
     if (!toView) return;
+
+    // Bekleyen eski geçiş zamanlayıcısını iptal et (hızlı geri/ileri tıklamalarda ekranın gizlenmesini önler)
+    if (activeViewTransitionTimer) {
+        clearTimeout(activeViewTransitionTimer);
+        activeViewTransitionTimer = null;
+    }
+
+    // Önceki yarım kalmış geçiş sınıflarını temizle
+    document.querySelectorAll('.view').forEach(v => {
+        v.classList.remove(
+            'page-slide-exit-forward', 'page-slide-exit-backward',
+            'page-slide-enter-forward', 'page-slide-enter-backward',
+            'slide-out-left', 'slide-out-right', 'slide-in-right', 'slide-in-left'
+        );
+        if (v !== fromView && v !== toView) {
+            v.classList.remove('active');
+            v.classList.add('hidden');
+        }
+    });
 
     // Her sayfa geçişinde önceki ekranın tüm arka plan süreçlerini temizle
     cleanupActiveScreen();
@@ -164,12 +185,13 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
     // Sayfayı her geçişte en üste al
     window.scrollTo({ top: 0, behavior: 'instant' });
 
-    setTimeout(() => {
-        if (fromView && fromView !== toView) {
+    activeViewTransitionTimer = setTimeout(() => {
+        activeViewTransitionTimer = null;
+        if (fromView && fromView !== toView && !fromView.classList.contains('active')) {
             fromView.classList.add('hidden');
             fromView.classList.remove(exitClass, 'slide-out-left', 'slide-out-right', 'page-slide-exit-forward', 'page-slide-exit-backward');
         }
-        toView.classList.remove(enterClass, 'slide-in-right', 'slide-in-left', 'page-slide-enter-forward', 'page-slide-enter-backward');
+        toView.classList.remove('hidden', enterClass, 'slide-in-right', 'slide-in-left', 'page-slide-enter-forward', 'page-slide-enter-backward');
         document.body.classList.remove('view-transitioning');
 
         // Re-trigger stagger animations for menuView items on every navigation back
@@ -181,7 +203,7 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
                 el.style.animation = '';
             });
         }
-    }, 300);
+    }, 260);
 }
 
 // --- BACK TO MAIN MENU ---
@@ -388,7 +410,7 @@ function updateToolsBadgeDot() {
 function updateThemeMetaColor(theme) {
     const meta = document.getElementById("themeMetaColor");
     if (meta) {
-        meta.setAttribute("content", theme === "dark" ? "#070a1e" : "#6e76cc");
+        meta.setAttribute("content", theme === "dark" ? "#14161A" : "#FAF8F5");
     }
 }
 
@@ -895,11 +917,15 @@ window.addEventListener("DOMContentLoaded", () => {
             circle.style.width = circle.style.height = diameter + "px";
 
             const rect = target.getBoundingClientRect();
-            circle.style.left = (e.clientX - rect.left - radius) + "px";
-            circle.style.top = (e.clientY - rect.top - radius) + "px";
+            const isSyntheticClick = (e.clientX === 0 && e.clientY === 0);
+            circle.style.left = (isSyntheticClick ? (rect.width / 2 - radius) : (e.clientX - rect.left - radius)) + "px";
+            circle.style.top = (isSyntheticClick ? (rect.height / 2 - radius) : (e.clientY - rect.top - radius)) + "px";
             circle.className = "ripple";
 
             target.appendChild(circle);
+            setTimeout(() => {
+                if (circle.parentNode) circle.remove();
+            }, 620);
         }
     });
 });

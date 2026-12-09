@@ -318,7 +318,11 @@ function renderQuestion(isNextSlide = true) {
             "quiz-slide-in-right"
         );
         flashcardEl.offsetHeight; // reflow for smooth slide-in
-        flashcardEl.classList.add(isNextSlide ? "quiz-slide-in-right" : "question-slide-in");
+        const enterCls = isNextSlide ? "quiz-slide-in-right" : "question-slide-in";
+        flashcardEl.classList.add(enterCls);
+        setTimeout(() => {
+            if (flashcardEl) flashcardEl.classList.remove("quiz-slide-in-right", "question-slide-in");
+        }, 360);
     }
 
     const frontWordEl = document.getElementById("frontWord");
@@ -502,11 +506,15 @@ function handleAnswer(selectedBtn, selectedOption) {
         }
 
         if (flashcardEl) {
+            flashcardEl.classList.remove("question-slide-in", "quiz-slide-in-right");
             flashcardEl.classList.add("flashcard-wrong-shake");
             // Yanlış cevapta kartın arka yüzünü çevirerek doğru anlamı göster
             setTimeout(() => {
-                if (flashcardEl) flashcardEl.classList.add("flipped");
-            }, 220);
+                if (flashcardEl) {
+                    flashcardEl.classList.remove("flashcard-wrong-shake", "question-slide-in", "quiz-slide-in-right");
+                    flashcardEl.classList.add("flipped");
+                }
+            }, 320);
         }
 
         if (typeof playSound === 'function') playSound('incorrect');
@@ -822,7 +830,11 @@ function renderMicroStep(isNextSlide = true) {
     if (flashcardEl) {
         flashcardEl.classList.remove("flipped", "flashcard-correct-bounce", "flashcard-wrong-shake", "question-slide-in", "quiz-slide-out-left", "quiz-slide-in-right");
         flashcardEl.offsetHeight;
-        flashcardEl.classList.add(isNextSlide ? "quiz-slide-in-right" : "question-slide-in");
+        const enterCls = isNextSlide ? "quiz-slide-in-right" : "question-slide-in";
+        flashcardEl.classList.add(enterCls);
+        setTimeout(() => {
+            if (flashcardEl) flashcardEl.classList.remove("quiz-slide-in-right", "question-slide-in");
+        }, 360);
     }
 
     const frontWordEl = document.getElementById("frontWord");
@@ -1000,8 +1012,14 @@ function handleMicroAnswer(selectedBtn, selectedEn, correctEn, q, phase) {
         const iconSpan = selectedBtn.querySelector(".quiz-feedback-icon");
         if (iconSpan) { iconSpan.innerHTML = "✕"; iconSpan.classList.add("pop-in"); }
         if (flashcardEl) {
+            flashcardEl.classList.remove("question-slide-in", "quiz-slide-in-right");
             flashcardEl.classList.add("flashcard-wrong-shake");
-            setTimeout(() => { if (flashcardEl) flashcardEl.classList.add("flipped"); }, 220);
+            setTimeout(() => {
+                if (flashcardEl) {
+                    flashcardEl.classList.remove("flashcard-wrong-shake", "question-slide-in", "quiz-slide-in-right");
+                    flashcardEl.classList.add("flipped");
+                }
+            }, 320);
         }
         if (typeof playSound === 'function') playSound('incorrect');
         if (typeof MistakeService !== 'undefined') {

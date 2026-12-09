@@ -322,6 +322,13 @@ function spawnFallingWord() {
 
     stage.appendChild(wordEl);
 
+    // Uzun kelimelerin sağ/sol sahne kenarından taşmasını önlemek için gerçek genişliğe göre sınırla
+    const stageW = stage.clientWidth || 340;
+    const pillW = wordEl.offsetWidth || 120;
+    const safeHalfPct = Math.min(46, Math.ceil(((pillW / 2) + 10) / stageW * 100));
+    randomXPercent = Math.max(safeHalfPct, Math.min(100 - safeHalfPct, randomXPercent));
+    wordEl.style.left = `${randomXPercent}%`;
+
     // Hıza hafif rastlantısallık kat
     const randomSpeedVariation = (Math.random() * 0.16) - 0.08;
     const wordSpeed = Math.max(0.5, typingRushState.baseSpeed + randomSpeedVariation);
@@ -351,12 +358,13 @@ function typingRushGameLoop(currentTime) {
     const timeFactor = Math.min(deltaTime / 16.66, 2.5);
 
     const stage = document.getElementById("typingStage");
-    const stageHeight = typingRushState.currentStageHeight || 480;
+    const liveStageHeight = (stage && stage.clientHeight > 60) ? stage.clientHeight : (typingRushState.currentStageHeight || 480);
 
     // Mobil sanal klavye açıldığında/kapandığında kelimelerin aniden lazer çizgisine çarpmasını önle:
-    if (typingRushState.currentStageHeight && Math.abs(typingRushState.currentStageHeight - stageHeight) > 10) {
-        rescaleFallingWords(stageHeight);
+    if (typingRushState.currentStageHeight && Math.abs(typingRushState.currentStageHeight - liveStageHeight) > 10) {
+        rescaleFallingWords(liveStageHeight);
     }
+    const stageHeight = typingRushState.currentStageHeight || liveStageHeight;
 
     // Klavye açıkken ekran boyutu daraldığında, düşüş hızını sahne yüksekliğine oranla ayarla
     const heightScale = Math.max(0.60, Math.min(1.15, stageHeight / 480));
