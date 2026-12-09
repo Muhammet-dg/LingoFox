@@ -2,7 +2,7 @@
 // --- LINGOFOX HIGH-PERFORMANCE SERVICE WORKER (PWA & NOTIFICATIONS) ---
 // =========================================================================
 
-const CACHE_NAME = 'lingofox-cache-v19';
+const CACHE_NAME = 'lingofox-cache-v20';
 
 // Pre-cached critical assets for instant, 60 FPS offline boot
 const STATIC_ASSETS = [
