@@ -826,24 +826,6 @@
                 <div class="progress-bar" id="progressBar"></div>
             </div>
 
-            <!-- Ders Modu Seçici (Mikro-Ders / Klasik) -->
-            <div class="quiz-mode-row" id="quizModeRow">
-                <div class="quiz-mode-toggle" id="quizModeToggle" role="group" aria-label="Ders Modu">
-                    <button type="button" id="modeMicroBtn" class="quiz-mode-btn active" onclick="setQuizLessonMode('micro')" title="Tanı → Bağlamda Gör → Üret">🎓 Mikro-Ders</button>
-                    <button type="button" id="modeClassicBtn" class="quiz-mode-btn" onclick="setQuizLessonMode('classic')" title="Hızlı 4 şıklı test">⚡ Klasik</button>
-                </div>
-            </div>
-
-            <!-- Mikro-Ders Faz Göstergesi (1. Tanı -> 2. Bağlamda Gör -> 3. Üret) -->
-            <div class="micro-phase-bar" id="microPhaseBar" style="display: none;">
-                <span class="micro-group-badge" id="microGroupLabel">Grup 1/3</span>
-                <span class="micro-phase-pill active" id="phasePill_introduce">1. Tanı</span>
-                <span class="micro-phase-arrow">→</span>
-                <span class="micro-phase-pill" id="phasePill_cloze">2. Bağlam</span>
-                <span class="micro-phase-arrow">→</span>
-                <span class="micro-phase-pill" id="phasePill_produce">3. Üret</span>
-            </div>
-
             <!-- 3D Glassmorphic Language Card -->
             <div class="flashcard-wrapper">
                 <div class="flashcard" id="flashcard">
@@ -879,9 +861,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Mikro-Ders Bağlam & Örnek Cümle Kutusu (Kartın altında, kesilmeden tam görünür) -->
-            <div class="micro-context-box" id="microContextBox" style="display: none;"></div>
 
             <!-- L1 Sahte Dost & Sessiz Harf Koçu Şeridi -->
             <div id="quizL1CoachSlot" style="display: none;"></div>
