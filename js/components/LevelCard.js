@@ -70,60 +70,50 @@ class LevelCard {
             btn.title = `${secMeta.name} (${wordCount} Kelime)`;
         }
 
-        // Durum rozeti (Tamamlandı / Aktif / Kilitli)
+        // Durum rozeti (Minimal: sadece tamamlandı / sıradaki / yeni açıldı)
         let statusBadgeHtml = '';
         if (isJustUnlocked) {
-            statusBadgeHtml = `<span class="stage-status-pill unlocked-now">🔓 Kilit Açıldı!</span>`;
+            statusBadgeHtml = `<span class="stage-status-pill unlocked-now">Açıldı</span>`;
         } else if (isCompleted) {
             statusBadgeHtml = `<span class="stage-status-pill completed">✓ %${stageData.bestScore}</span>`;
         } else if (isActive && !isLocked) {
-            statusBadgeHtml = `<span class="stage-status-pill active-now">🔥 Sıradaki</span>`;
-        } else if (isLocked) {
-            statusBadgeHtml = `<span class="stage-status-pill locked">🔒 Kilitli</span>`;
-        } else {
-            statusBadgeHtml = `<span class="stage-status-pill unlocked">Açık</span>`;
+            statusBadgeHtml = `<span class="stage-status-pill active-now">Sıradaki</span>`;
         }
 
-        // Sol ikon alanı (Kilitli ise kilit ikonu, tamamlandıysa kupa/onay, aktifse bölüm ikonu)
+        // Sol ikon alanı: Kilitliyse sade kilit SVG, açıksa sade bölüm numarası
         const iconContent = isLocked
-            ? `<svg class="lock-svg-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
-            : (isJustUnlocked
-                ? `<span class="unlock-icon-anim">🔓</span>`
-                : `<span>${secMeta.icon || '📘'}</span>`);
+            ? `<svg class="lock-svg-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+            : `<span class="stage-num-clean">${stageNum}</span>`;
+
+        const subtitleText = isLocked
+            ? `${wordCount} kelime`
+            : `${wordCount} kelime${secMeta.desc ? ` • ${secMeta.desc}` : ''}`;
+
+        const starsHtml = (!isLocked && (isCompleted || stageData.stars > 0))
+            ? this.renderStars(stageData.stars, false)
+            : '';
 
         btn.innerHTML = `
-            <div class="stage-node-badge-wrap">
-                <div class="section-icon stage-node-icon ${isLocked ? 'locked-icon' : ''}">
-                    ${iconContent}
-                    <span class="stage-num-tag">#${stageNum}</span>
-                </div>
+            <div class="section-icon stage-node-icon ${isLocked ? 'locked-icon' : ''} ${isCompleted ? 'completed-icon' : ''} ${isActive && !isLocked ? 'active-icon' : ''}">
+                ${iconContent}
             </div>
             <div class="section-info stage-card-body">
-                <div class="stage-card-top-row">
-                    <div class="stage-meta-left">
-                        <span class="section-badge">${secMeta.level} • BÖLÜM ${stageNum}</span>
-                        <span class="stage-word-count-lbl">${wordCount} Kelime</span>
-                    </div>
-                    ${statusBadgeHtml}
-                </div>
                 <div class="stage-title-row">
                     <span class="section-title">${secMeta.name}</span>
-                    ${this.renderStars(stageData.stars, isLocked)}
+                    <div class="stage-right-meta">
+                        ${starsHtml}
+                        ${statusBadgeHtml}
+                    </div>
                 </div>
-                <span class="section-desc">${isLocked ? `🔒 Önceki bölümü %80+ başarıyla tamamla` : secMeta.desc}</span>
+                <span class="section-desc">${subtitleText}</span>
             </div>
-            <div class="section-arrow stage-card-action">
-                ${isLocked ? `
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                ` : `
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            ${!isLocked ? `
+                <div class="section-arrow stage-card-action">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
-                `}
-            </div>
+                </div>
+            ` : ''}
         `;
 
         if (!isLocked && typeof onSelect === 'function') {

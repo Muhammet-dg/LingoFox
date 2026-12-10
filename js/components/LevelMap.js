@@ -146,11 +146,6 @@ class LevelMap {
                     <button type="button" class="lmd-filter-chip ${this.currentFilter === 'unlocked' ? 'active' : ''}" data-filter="unlocked">🔥 Açık Bölümler</button>
                     <button type="button" class="lmd-filter-chip ${this.currentFilter === 'completed' ? 'active' : ''}" data-filter="completed">✓ Tamamlanan (${stats.completedStages})</button>
                 </div>
-                ${activeStageInfo && activeStageInfo.meta ? `
-                    <button type="button" class="btn btn-primary lmd-quick-play-btn" id="quickStartActiveStageBtn">
-                        🚀 Bölüm ${activeStageInfo.stage}'e Başla
-                    </button>
-                ` : ''}
             </div>
         `;
         container.appendChild(banner);
@@ -173,14 +168,6 @@ class LevelMap {
                 this.render(catKey, catLabel, onStartStage);
             });
         });
-
-        // Hızlı Başlat butonu
-        const quickBtn = banner.querySelector('#quickStartActiveStageBtn');
-        if (quickBtn && activeStageInfo && activeStageInfo.meta && typeof onStartStage === 'function') {
-            quickBtn.addEventListener('click', () => {
-                onStartStage(cat, activeStageInfo.meta.key, activeStageInfo.meta.name);
-            });
-        }
 
         // 2. Bölüm Listesi / Yol Haritası Kapsayıcısı
         const stagesWrapper = document.createElement('div');
