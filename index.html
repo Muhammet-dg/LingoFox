@@ -1675,8 +1675,10 @@
     <!-- STREAK & CALENDAR ACTIVITY TRACKER MODAL -->
     <div id="streakModalBackdrop" class="streak-modal-backdrop" onclick="closeStreakModal(event)">
         <div class="streak-modal" onclick="event.stopPropagation()">
-            <!-- Close Button (X) -->
-            <button class="streak-close-x" onclick="closeStreakModal()" title="Kapat" aria-label="Kapat">✕</button>
+            <!-- Sticky Top-Right Close Button (X) -->
+            <div class="streak-modal-topbar">
+                <button type="button" class="streak-close-x" onclick="closeStreakModal()" title="Kapat" aria-label="Kapat">✕</button>
+            </div>
 
             <!-- Hero Section -->
             <div class="streak-hero-section">
@@ -1744,26 +1746,6 @@
                     <span class="streak-stat-lbl">Toplam Aktif Gün</span>
                 </div>
             </div>
-
-            <!-- 🔔 Günlük Hatırlatıcı Kartı (Seri Koruması) -->
-            <div class="streak-reminder-card">
-                <div class="streak-reminder-info">
-                    <span class="streak-reminder-icon">🔔</span>
-                    <div>
-                        <span class="streak-reminder-title">Günlük Hatırlatıcı (20:00)</span>
-                        <span class="streak-reminder-desc">Serini kaybetmemek için her akşam bildirim al</span>
-                    </div>
-                </div>
-                <label class="switch-toggle" title="20:00 Hatırlatıcı">
-                    <input type="checkbox" id="streakModalReminderToggle"
-                        onchange="NotificationService.toggleFromCheckbox(this.checked)">
-                    <span class="switch-slider"></span>
-                </label>
-            </div>
-
-            <button class="btn btn-primary streak-modal-close-btn" onclick="closeStreakModal()">
-                Pratik Yapmaya Devam Et
-            </button>
         </div>
     </div>
 

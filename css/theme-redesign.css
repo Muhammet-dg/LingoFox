@@ -1541,3 +1541,33 @@ h1, h2, h3, h4,
     border-color: var(--border-default) !important;
     box-sizing: border-box;
 }
+
+/* Seri Modalı Sabit Üst Kapatma Tuşu (Kaydırırken de hep görünür) */
+.streak-modal-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -34px;
+    pointer-events: none;
+}
+
+.streak-modal .streak-close-x {
+    position: static !important;
+    pointer-events: auto;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: var(--bg-surface-subtle) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-secondary) !important;
+    font-size: 1rem !important;
+    box-shadow: var(--shadow-card-clean) !important;
+}
+
+.streak-modal .streak-close-x:hover {
+    color: var(--text-primary) !important;
+    border-color: var(--border-hover) !important;
+    transform: none !important;
+}
