@@ -231,18 +231,6 @@ function renderQuestion(isNextSlide = true) {
         promptHintEl.innerText = "Doğru Türkçe karşılığını seçin";
     }
 
-    const coachSlot = document.getElementById("quizL1CoachSlot");
-    if (coachSlot) {
-        if (typeof L1CoachService !== 'undefined') {
-            const coachHtml = L1CoachService.renderWordCoachBanner(englishWord);
-            coachSlot.innerHTML = coachHtml;
-            coachSlot.style.display = coachHtml ? "block" : "none";
-        } else {
-            coachSlot.innerHTML = "";
-            coachSlot.style.display = "none";
-        }
-    }
-
     const frontTypeEl = document.getElementById("frontWordType");
     if (frontTypeEl) {
         frontTypeEl.innerText = (currentQuestion.type || details.type || "KELİME").toUpperCase();
@@ -267,14 +255,9 @@ function renderQuestion(isNextSlide = true) {
         frontWordEl.onclick = triggerPronunciation;
     }
 
-    // Flashcard arka yüz bilgileri (bağlamsal örnek cümle ile)
-    const ctx = (typeof ContextEngine !== 'undefined') ? ContextEngine.getWordContext(currentQuestion) : null;
+    // Flashcard arka yüzü (yalnızca doğru Türkçe anlam)
     const backMeaningEl = document.getElementById("backMeaning");
-    const backEnEl = document.getElementById("backSentenceEn");
-    const backTrEl = document.getElementById("backSentenceTr");
     if (backMeaningEl) backMeaningEl.innerText = currentQuestion.correct_answer;
-    if (backEnEl) backEnEl.innerText = ctx ? `"${ctx.sentenceEn}"` : `${currentQuestion.level} • Bölüm ${currentQuestion.stage}`;
-    if (backTrEl) backTrEl.innerText = ctx ? ctx.sentenceTr : (currentQuestion.difficulty_reason || details.tr || "");
 
     // Soru sayacı
     const counterEl = document.getElementById("questionCounter");

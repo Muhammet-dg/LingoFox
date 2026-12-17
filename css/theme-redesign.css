@@ -1072,32 +1072,29 @@ h1, h2, h3, h4,
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
-/* İstatistikler: 3 ayrı renkli/parlak kutu yerine sade, kutusuz satır */
-#sectionsView .lmd-stat-pills {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 14px !important;
+#sectionsView .lmd-progress-summary {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
 }
 
-#sectionsView .lmd-pill,
-#sectionsView .lmd-pill.stars-pill,
-#sectionsView .lmd-pill.stages-pill,
-#sectionsView .lmd-pill.words-pill {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    color: var(--text-secondary) !important;
-    font-family: var(--font-body) !important;
-    font-size: 0.8rem !important;
-    font-weight: 500 !important;
+#sectionsView .lmd-progress-title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
 }
 
-/* Yol / Izgara Seçici: Nötr, ana CTA ile yarışmayan sakin kontrol */
+#sectionsView .lmd-progress-pct {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Yol / Izgara Seçici: Nötr, sade kontrol */
 #sectionsView .lmd-layout-toggle {
     background: var(--bg-surface-subtle) !important;
     border: 1px solid var(--border-default) !important;
@@ -1105,6 +1102,7 @@ h1, h2, h3, h4,
     padding: 3px !important;
     gap: 2px !important;
     display: inline-flex;
+    flex-shrink: 0;
 }
 
 #sectionsView .lmd-toggle-btn {
@@ -1115,7 +1113,7 @@ h1, h2, h3, h4,
     font-family: var(--font-body) !important;
     font-size: 0.78rem !important;
     font-weight: 500 !important;
-    padding: 5px 10px !important;
+    padding: 5px 11px !important;
     box-shadow: none !important;
 }
 
@@ -1127,25 +1125,11 @@ h1, h2, h3, h4,
 }
 
 /* İlerleme Çubuğu */
-#sectionsView .lmd-progress-wrap {
-    margin: 0 !important;
-}
-
-#sectionsView .lmd-progress-labels {
-    font-size: 0.8rem !important;
-    color: var(--text-secondary) !important;
-    margin-bottom: 6px !important;
-}
-
-#sectionsView .lmd-progress-labels strong {
-    color: var(--text-primary) !important;
-    font-weight: 600 !important;
-}
-
 #sectionsView .lmd-progress-track {
     height: 6px !important;
     background: var(--track-bg) !important;
     border-radius: 999px !important;
+    overflow: hidden;
 }
 
 #sectionsView .lmd-progress-fill {
@@ -1154,32 +1138,15 @@ h1, h2, h3, h4,
     border-radius: 999px !important;
 }
 
-/* Filtreler + Başla Butonu Satırı */
-#sectionsView .lmd-Controls-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch !important;
-    width: 100%;
-    min-width: 0;
-    gap: 12px !important;
-    padding-top: 4px;
-    border-top: 1px solid var(--border-subtle);
-}
-
+/* Filtreler: 3 eşit sütun, yatay kaydırma veya kesilme yok */
 #sectionsView .lmd-filter-chips {
-    display: flex;
-    align-items: center;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     gap: 6px !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-#sectionsView .lmd-filter-chips::-webkit-scrollbar {
-    display: none;
+    overflow: visible !important;
 }
 
 #sectionsView .lmd-filter-chip {
@@ -1187,12 +1154,14 @@ h1, h2, h3, h4,
     border: 1px solid transparent !important;
     color: var(--text-secondary) !important;
     border-radius: 8px !important;
-    padding: 6px 11px !important;
+    padding: 7px 6px !important;
     font-family: var(--font-body) !important;
-    font-size: 0.78rem !important;
+    font-size: 0.76rem !important;
     font-weight: 500 !important;
+    text-align: center !important;
     white-space: nowrap;
-    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     box-shadow: none !important;
 }
 

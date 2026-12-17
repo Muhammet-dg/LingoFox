@@ -823,6 +823,7 @@ body.in-quiz-mode .app-container {
     width: 100%;
     height: auto;
     min-height: 168px;
+    border-radius: 22px;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
