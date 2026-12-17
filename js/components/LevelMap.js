@@ -110,42 +110,29 @@ class LevelMap {
 
         container.innerHTML = '';
 
-        // 1. Üst Seviye Özet ve Hızlı Başlatma Kartı (Gamified Dashboard Banner)
+        // 1. Üst Seviye Özet Kartı (Sade, taşmasız ve kaydırmasız)
         const banner = document.createElement('div');
         banner.className = 'level-map-dashboard-card';
         banner.innerHTML = `
             <div class="lmd-top-row">
-                <div class="lmd-stat-pills">
-                    <span class="lmd-pill stars-pill">⭐ ${stats.totalStars} / ${stats.maxStars} Yıldız</span>
-                    <span class="lmd-pill stages-pill">🏆 ${stats.completedStages} / ${stats.totalStages} Bölüm</span>
-                    <span class="lmd-pill words-pill">📚 ${stats.learnedWords} / ${stats.totalWords} Kelime</span>
+                <div class="lmd-progress-summary">
+                    <span class="lmd-progress-title">İlerleme</span>
+                    <strong class="lmd-progress-pct">%${stats.progressPercent}</strong>
                 </div>
                 <div class="lmd-layout-toggle" role="group" aria-label="Görünüm Seçimi">
-                    <button type="button" class="lmd-toggle-btn ${this.currentLayout === 'pathway' ? 'active' : ''}" data-layout="pathway" title="Yol Haritası Görünümü">
-                        🗺️ Yol
-                    </button>
-                    <button type="button" class="lmd-toggle-btn ${this.currentLayout === 'grid' ? 'active' : ''}" data-layout="grid" title="Kart Izgarası Görünümü">
-                        🎴 Izgara
-                    </button>
+                    <button type="button" class="lmd-toggle-btn ${this.currentLayout === 'pathway' ? 'active' : ''}" data-layout="pathway" title="Liste Görünümü">Yol</button>
+                    <button type="button" class="lmd-toggle-btn ${this.currentLayout === 'grid' ? 'active' : ''}" data-layout="grid" title="Izgara Görünümü">Izgara</button>
                 </div>
             </div>
 
-            <div class="lmd-progress-wrap">
-                <div class="lmd-progress-labels">
-                    <span>Seviye İlerlemesi (%80+ başarı yeni bölümü açar)</span>
-                    <strong>%${stats.progressPercent}</strong>
-                </div>
-                <div class="lmd-progress-track">
-                    <div class="lmd-progress-fill" style="width: ${Math.max(3, stats.progressPercent)}%"></div>
-                </div>
+            <div class="lmd-progress-track">
+                <div class="lmd-progress-fill" style="width: ${Math.max(stats.progressPercent > 0 ? 4 : 0, stats.progressPercent)}%"></div>
             </div>
 
-            <div class="lmd-Controls-row">
-                <div class="lmd-filter-chips">
-                    <button type="button" class="lmd-filter-chip ${this.currentFilter === 'all' ? 'active' : ''}" data-filter="all">Tümü (${sections.length})</button>
-                    <button type="button" class="lmd-filter-chip ${this.currentFilter === 'unlocked' ? 'active' : ''}" data-filter="unlocked">🔥 Açık Bölümler</button>
-                    <button type="button" class="lmd-filter-chip ${this.currentFilter === 'completed' ? 'active' : ''}" data-filter="completed">✓ Tamamlanan (${stats.completedStages})</button>
-                </div>
+            <div class="lmd-filter-chips" role="tablist" aria-label="Bölüm Filtresi">
+                <button type="button" class="lmd-filter-chip ${this.currentFilter === 'all' ? 'active' : ''}" data-filter="all">Tümü (${sections.length})</button>
+                <button type="button" class="lmd-filter-chip ${this.currentFilter === 'unlocked' ? 'active' : ''}" data-filter="unlocked">Açık</button>
+                <button type="button" class="lmd-filter-chip ${this.currentFilter === 'completed' ? 'active' : ''}" data-filter="completed">Biten (${stats.completedStages})</button>
             </div>
         `;
         container.appendChild(banner);
