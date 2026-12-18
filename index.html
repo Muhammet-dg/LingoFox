@@ -491,6 +491,29 @@
                     </button>
                 </div>
 
+                <!-- Seviyeli Cümle Testleri (A1 -> C1) -->
+                <button type="button" class="sentence-menu-card" id="sentenceTestsMenuBtn" onclick="openSentenceTests('a1')">
+                    <div class="sq-menu-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+                    </div>
+                    <div class="sq-menu-content">
+                        <div class="sq-menu-top">
+                            <span class="sq-menu-title">Cümle Testleri</span>
+                            <span class="sq-menu-pill">A1 → C1</span>
+                        </div>
+                        <span class="sq-menu-desc">Basitten zora seviye seviye günlük ve akademik cümleler</span>
+                        <div class="sq-menu-progress-row">
+                            <div class="sq-menu-progress-bar">
+                                <div class="sq-menu-progress-fill" id="sentenceMenuProgressFill" style="width: 0%"></div>
+                            </div>
+                            <span class="sq-menu-progress-text" id="sentenceMenuProgressText">0/20 Bölüm • 200 Cümle</span>
+                        </div>
+                    </div>
+                    <div class="sq-menu-arrow" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </button>
+
                 <!-- Parallax Starfield Animation (From Uiverse.io by jaykdoe) -->
                 <div class="container menu-ambient-scene" id="starfieldContainer">
                     <div id="stars"></div>
@@ -943,6 +966,83 @@
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
                     </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SENTENCE TESTS: LEVEL & STAGE MAP VIEW -->
+        <div id="sentenceLevelsView" class="view">
+            <div class="sections-header">
+                <button type="button" class="back-btn" onclick="SentenceQuizController.backToMenu()" title="Ana Menüye Dön" aria-label="Ana Menüye Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area">
+                    <div class="sections-title">Cümle Testleri</div>
+                    <div class="sections-subtitle" id="sentenceLevelsSubtitle">0/20 Bölüm Tamamlandı • Basitten Zora</div>
+                </div>
+            </div>
+
+            <div class="sq-level-tabs" id="sentenceLevelTabs" role="tablist" aria-label="Cümle Seviyeleri"></div>
+            <div class="sq-level-info-card" id="sentenceLevelInfoCard"></div>
+            <div class="sq-stages-list" id="sentenceStagesList"></div>
+        </div>
+
+        <!-- SENTENCE TESTS: ACTIVE QUIZ VIEW -->
+        <div id="sentenceQuizView" class="view">
+            <div class="sections-header quiz-top-header">
+                <button type="button" class="back-btn" onclick="SentenceQuizController.backToLevels()" title="Bölümlere Dön" aria-label="Bölümlere Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="sections-title-area quiz-header-bar">
+                    <div class="quiz-title-badge">
+                        <span id="sqStageBadge">A1 • Bölüm 1</span>
+                    </div>
+                    <div class="question-counter" id="sqCounter">1 / 10</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="sqProgressBar"></div>
+            </div>
+
+            <div class="sq-prompt-card" id="sqPromptCard">
+                <div class="sq-prompt-top">
+                    <span class="sq-dir-tag" id="sqDirTag">EN → TR</span>
+                    <button type="button" class="sq-speak-btn" id="sqSpeakBtn" title="Cümleyi Dinle" aria-label="Cümleyi Dinle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="sq-prompt-text" id="sqPromptText">Loading...</div>
+                <div class="sq-prompt-hint" id="sqPromptHint">Doğru Türkçe çevirisini seç</div>
+            </div>
+
+            <div class="sq-options-list" id="sqOptionsContainer"></div>
+        </div>
+
+        <!-- SENTENCE TESTS: RESULT VIEW -->
+        <div id="sentenceResultView" class="view">
+            <div class="sq-result-card">
+                <div class="sq-result-stars" id="sqResultStars"></div>
+                <h2 class="sq-result-title" id="sqResultTitle">Bölüm Tamamlandı!</h2>
+                <p class="sq-result-sub" id="sqResultSubtitle">A1 • Bölüm 1</p>
+                <div class="sq-result-score" id="sqResultScore">%100</div>
+                <div class="sq-result-stats" id="sqResultStats">10 doğru • 0 yanlış</div>
+                <div class="sq-result-unlock" id="sqResultUnlock" style="display: none;"></div>
+                <div class="sq-result-actions">
+                    <button type="button" class="sq-res-btn sq-res-btn-primary" id="sqResultNextBtn" style="display: none;">Sonraki Bölüm →</button>
+                    <button type="button" class="sq-res-btn sq-res-btn-secondary" onclick="SentenceQuizController.retryCurrentStage()">Tekrar Çöz</button>
+                    <button type="button" class="sq-res-btn sq-res-btn-ghost" onclick="SentenceQuizController.backToLevels()">Bölümlere Dön</button>
                 </div>
             </div>
         </div>
@@ -1902,7 +2002,9 @@
     <script defer src="js/components/LevelMap.js"></script>
 
     <!-- 3. Controllers -->
+    <script defer src="js/data/sentenceCurriculum.js"></script>
     <script defer src="js/controllers/quizController.js"></script>
+    <script defer src="js/controllers/sentenceQuizController.js"></script>
     <script defer src="js/controllers/dictationController.js"></script>
     <script defer src="js/controllers/speakingController.js"></script>
     <script defer src="js/controllers/scrambleController.js"></script>

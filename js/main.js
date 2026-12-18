@@ -82,6 +82,11 @@ function cleanupActiveScreen() {
         if (typeof stopSoundSniperGame === 'function') {
             stopSoundSniperGame();
         }
+
+        // Sentence Quiz
+        if (typeof SentenceQuizController !== 'undefined' && typeof SentenceQuizController.cleanup === 'function') {
+            SentenceQuizController.cleanup();
+        }
     } catch (e) {
         console.warn("Controller cleanup error:", e);
     }
@@ -141,9 +146,9 @@ function switchView(fromId, toId, direction = 'forward', pushHistory = true) {
 
     // Oyun ve etkinlik ekranlarında üst çubuğu (Araçlar, Seri, Tema) gizleyerek odak modu aç
     const ACTIVITY_VIEWS = new Set([
-        'quizView', 'resultView', 'dictationView', 'speakingView',
-        'scrambleView', 'speedMatchView', 'typingRushView', 'foxManView',
-        'trapBlitzView', 'soundSniperView'
+        'quizView', 'resultView', 'sentenceQuizView', 'sentenceResultView',
+        'dictationView', 'speakingView', 'scrambleView', 'speedMatchView',
+        'typingRushView', 'foxManView', 'trapBlitzView', 'soundSniperView'
     ]);
     document.body.classList.toggle('in-activity-mode', ACTIVITY_VIEWS.has(toId));
 
